@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "multiline-paste-save-reopen",
+    "kind": "interactive",
+    "goal": "Paste two accented lyric lines in one action, save, reload and reopen, and confirm the newline, accents and punctuation survive",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Press New Song",
+      "Add a song titled Cielo Rojo by Los Lobos with the lyrics Corazón, no llores más! / El cielo es rojo.",
+      "Press Save",
+      "Reload the page",
+      "Open Cielo Rojo"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "assert": "The screen shows \"New Song\""
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Corazón, no llores más!"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "El cielo es rojo."
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Song saved."
+      },
+      {
+        "afterStep": 4,
+        "expectText": "Repertoire Desk"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Corazón, no llores más!"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "El cielo es rojo."
+      }
+    ]
+  }
+}

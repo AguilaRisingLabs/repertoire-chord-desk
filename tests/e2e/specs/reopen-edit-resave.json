@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "reopen-edit-resave",
+    "kind": "interactive",
+    "goal": "Reopen a saved song after signing in again, edit it, save it and see the change in the library",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open the song Cielo Rojo",
+      "Change the title to Cielo Rojo (En Vivo) and press Save",
+      "Press Back to Library"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Cielo Rojo"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Edit Song"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Song saved."
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Cielo Rojo (En Vivo)"
+      }
+    ]
+  }
+}

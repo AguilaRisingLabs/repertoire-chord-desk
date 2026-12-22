@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "second-account-sees-only-its-own-songs",
+    "kind": "interactive",
+    "goal": "A second account sees an empty library and none of the first account's songs",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "persona": "second-member",
+    "steps": [
+      "Sign in"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 0,
+        "expectText": "No songs yet. Add your first song."
+      },
+      {
+        "afterStep": 0,
+        "expectNoText": "Cielo Rojo"
+      }
+    ]
+  }
+}

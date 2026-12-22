@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-22T20:45:52.408Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Back to Library\"",
+        "target": {
+          "role": "link",
+          "name": "Back to Library"
+        }
+      },
+      {
+        "name": "tap",
+        "summary": "tap link \"Corazón Test Ana Paz English\" in \"Corazón Test\"",
+        "target": {
+          "role": "link",
+          "name": "Corazón Test Ana Paz English",
+          "within": "Corazón Test"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "multiline-blank-line-fidelity.e2e.ts::multiline-blank-line-fidelity",
+      "targetId": "web",
+      "instructionDigest": "055c8a6de4e52a857bf06e8c19f8d2b917cbc7e9502e56fc8ef3b01c14b88fe9",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Opened \"Corazón Test\" from the Library; the app navigated to /songs/2 showing the Edit Song page with Title \"Corazón Test\", Artist \"Ana Paz\", and lyrics value \"Corazón, no llores más!\\n\\nEl cielo es rojo.\" (blank line preserved).",
+    "startPath": "/songs/new",
+    "endPath": "/songs/2",
+    "endAnchors": [
+      {
+        "text": "Refine this entry"
+      },
+      {
+        "role": "heading",
+        "name": "Edit Song"
+      },
+      {
+        "role": "textbox",
+        "name": "Title *",
+        "placeholder": "e.g. Hallelujah",
+        "value": "Corazón Test"
+      },
+      {
+        "role": "textbox",
+        "name": "Artist or Composer",
+        "placeholder": "e.g. Leonard Cohen",
+        "value": "Ana Paz"
+      },
+      {
+        "role": "textbox",
+        "name": "Lyrics",
+        "text": "Corazón, no llores más! El cielo es rojo.",
+        "placeholder": "Type or paste the lyrics here…",
+        "value": "Corazón, no llores más! El cielo es rojo."
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Add to your library"
+      },
+      {
+        "role": "heading",
+        "name": "New Song"
+      },
+      {
+        "role": "textbox",
+        "name": "Title *",
+        "placeholder": "e.g. Hallelujah"
+      },
+      {
+        "role": "textbox",
+        "name": "Artist or Composer",
+        "placeholder": "e.g. Leonard Cohen"
+      },
+      {
+        "role": "textbox",
+        "name": "Lyrics",
+        "placeholder": "Type or paste the lyrics here…"
+      }
+    ],
+    "endWaitMs": 10676,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

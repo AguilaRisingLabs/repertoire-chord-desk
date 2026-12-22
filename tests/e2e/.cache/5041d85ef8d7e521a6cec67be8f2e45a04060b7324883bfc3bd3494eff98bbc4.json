@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-22T01:23:45.782Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Cielo Rojo Los Lobos Spanish\" in \"Cielo Rojo\"",
+        "target": {
+          "role": "link",
+          "name": "Cielo Rojo Los Lobos Spanish",
+          "within": "Cielo Rojo"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "create-song-with-lyrics.e2e.ts::create-song-with-lyrics",
+      "targetId": "web",
+      "instructionDigest": "f94ff2ad953902769287a453276f82b885acfecfd20ce97ae5a80b1258e4745e",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "The song Cielo Rojo opened: the app is on /songs/0 showing the \"Edit Song\" page with Title \"Cielo Rojo\", Artist \"Los Lobos\", Language Spanish, and the two-line lyrics \"Corazón, no llores más!\" / \"El cielo es rojo.\"",
+    "startPath": "/",
+    "endPath": "/songs/0",
+    "endAnchors": [
+      {
+        "text": "Refine this entry"
+      },
+      {
+        "role": "heading",
+        "name": "Edit Song"
+      },
+      {
+        "text": "*"
+      },
+      {
+        "role": "textbox",
+        "name": "Title *",
+        "placeholder": "e.g. Hallelujah",
+        "value": "Cielo Rojo"
+      },
+      {
+        "text": "Artist or Composer"
+      },
+      {
+        "role": "textbox",
+        "name": "Artist or Composer",
+        "placeholder": "e.g. Leonard Cohen",
+        "value": "Los Lobos"
+      },
+      {
+        "text": "Language"
+      },
+      {
+        "text": "Lyrics & Chords"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Your songs · 1"
+      },
+      {
+        "role": "heading",
+        "name": "Library"
+      },
+      {
+        "role": "link",
+        "name": "New Song"
+      },
+      {
+        "text": "Cielo Rojo"
+      },
+      {
+        "text": "Los Lobos"
+      },
+      {
+        "role": "listitem",
+        "name": "Cielo Rojo Los Lobos Spanish"
+      },
+      {
+        "role": "link",
+        "name": "Cielo Rojo Los Lobos Spanish"
+      }
+    ],
+    "endWaitMs": 10131,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

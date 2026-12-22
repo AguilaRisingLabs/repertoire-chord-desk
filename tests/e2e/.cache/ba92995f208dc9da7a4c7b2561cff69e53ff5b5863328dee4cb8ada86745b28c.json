@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-22T01:24:21.539Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Back to Library\"",
+        "target": {
+          "role": "link",
+          "name": "Back to Library"
+        }
+      },
+      {
+        "name": "tap",
+        "summary": "tap link \"Cielo Rojo Los Lobos English\" in \"Cielo Rojo\"",
+        "target": {
+          "role": "link",
+          "name": "Cielo Rojo Los Lobos English",
+          "within": "Cielo Rojo"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "multiline-paste-save-reopen.e2e.ts::multiline-paste-save-reopen",
+      "targetId": "web",
+      "instructionDigest": "7cae0158f7d35423bdb3b732264eda3fc3bd977ddf6c7e750bd9aa55e128993f",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Opened \"Cielo Rojo\" from the Library; the app navigated to /songs/0 showing the Edit Song page with Title \"Cielo Rojo\", Artist \"Los Lobos\", and the two-line lyrics \"Corazón, no llores más!\\nEl cielo es rojo.\"",
+    "startPath": "/songs/new",
+    "endPath": "/songs/0",
+    "endAnchors": [
+      {
+        "text": "Refine this entry"
+      },
+      {
+        "role": "heading",
+        "name": "Edit Song"
+      },
+      {
+        "role": "textbox",
+        "name": "Title *",
+        "placeholder": "e.g. Hallelujah",
+        "value": "Cielo Rojo"
+      },
+      {
+        "role": "textbox",
+        "name": "Artist or Composer",
+        "placeholder": "e.g. Leonard Cohen",
+        "value": "Los Lobos"
+      },
+      {
+        "role": "textbox",
+        "name": "Lyrics",
+        "text": "Corazón, no llores más! El cielo es rojo.",
+        "placeholder": "Type or paste the lyrics here…",
+        "value": "Corazón, no llores más! El cielo es rojo."
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Add to your library"
+      },
+      {
+        "role": "heading",
+        "name": "New Song"
+      },
+      {
+        "role": "textbox",
+        "name": "Title *",
+        "placeholder": "e.g. Hallelujah"
+      },
+      {
+        "role": "textbox",
+        "name": "Artist or Composer",
+        "placeholder": "e.g. Leonard Cohen"
+      },
+      {
+        "role": "textbox",
+        "name": "Lyrics",
+        "placeholder": "Type or paste the lyrics here…"
+      }
+    ],
+    "endWaitMs": 10726,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

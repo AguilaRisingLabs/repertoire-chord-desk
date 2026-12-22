@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "empty-title-blocked",
+    "kind": "interactive",
+    "goal": "Saving a song with no title is blocked with a visible message",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Press New Song",
+      "Press Save with the Title left empty, which the app rejects"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Artist or Composer"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Please enter a title before saving."
+      }
+    ]
+  }
+}

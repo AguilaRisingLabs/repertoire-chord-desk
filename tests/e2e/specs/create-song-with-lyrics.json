@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "create-song-with-lyrics",
+    "kind": "interactive",
+    "goal": "Create a song with accented two-line lyrics, see it saved and listed, and find it again after a reload",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Press New Song",
+      "Add a song titled Cielo Rojo by Los Lobos in Spanish with the lyrics Corazón, no llores más! on the first line and El cielo es rojo. on the second line, and press Save",
+      "Press Back to Library",
+      "Reload the page",
+      "Open the song Cielo Rojo"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Artist or Composer"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Lyrics"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Song saved."
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Cielo Rojo"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Los Lobos"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Spanish"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "Repertoire Desk"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Edit Song"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Corazón, no llores más!"
+      },
+      {
+        "afterStep": 5,
+        "assert": "The Lyrics field shows the two entered lines on separate lines, with the accent, comma and exclamation mark unchanged."
+      }
+    ]
+  }
+}

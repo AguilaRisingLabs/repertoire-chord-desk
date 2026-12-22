@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "anchor-second-vuelve",
+    "kind": "interactive",
+    "goal": "Place a G on the second 'vuelve', insert a line above it, save, reload and reopen, and confirm the chord stays on that same occurrence",
+    "requirementIndexes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "acceptanceCriteriaIndexes": [
+      0,
+      1,
+      2,
+      4,
+      5
+    ],
+    "steps": [
+      "Sign in",
+      "Press New Song",
+      "Add a song titled Vuelve Test by Ana Paz with the lyrics Vuelve, vuelve a casa.",
+      "Press Save",
+      "Place a G chord above the second vuelve",
+      "Insert a new lyric line above it so the lyrics read Vuela el viento / Vuelve, vuelve a casa.",
+      "Press Save",
+      "Reload the page",
+      "Open Vuelve Test"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Lyrics & Chords"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Vuelve, vuelve a casa."
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Song saved."
+      },
+      {
+        "afterStep": 4,
+        "expectRole": {
+          "role": "button",
+          "name": "Chord G"
+        }
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Vuela el viento"
+      },
+      {
+        "afterStep": 6,
+        "expectText": "Song saved."
+      },
+      {
+        "afterStep": 7,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 8,
+        "expectRole": {
+          "role": "button",
+          "name": "Chord G"
+        }
+      },
+      {
+        "afterStep": 8,
+        "expectText": "Vuelve, vuelve a casa."
+      }
+    ]
+  }
+}

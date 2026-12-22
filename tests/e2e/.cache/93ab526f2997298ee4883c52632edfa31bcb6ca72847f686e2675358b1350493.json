@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-22T20:45:52.406Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"Corazón Test\" into textbox \"Title *\"",
+        "target": {
+          "role": "textbox",
+          "name": "Title *",
+          "placeholder": "e.g. Hallelujah"
+        },
+        "value": "Corazón Test"
+      },
+      {
+        "name": "type",
+        "summary": "type \"Ana Paz\" into textbox \"Artist or Composer\"",
+        "target": {
+          "role": "textbox",
+          "name": "Artist or Composer",
+          "placeholder": "e.g. Leonard Cohen"
+        },
+        "value": "Ana Paz"
+      },
+      {
+        "name": "type",
+        "summary": "type \"Corazón, no llores más!\\n\\nEl cielo es ro…\" into textbox \"Lyrics\"",
+        "target": {
+          "role": "textbox",
+          "name": "Lyrics",
+          "placeholder": "Type or paste the lyrics here…"
+        },
+        "value": "Corazón, no llores más!\n\nEl cielo es rojo."
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "multiline-blank-line-fidelity.e2e.ts::multiline-blank-line-fidelity",
+      "targetId": "web",
+      "instructionDigest": "5e5caf88401e8bb97b3e2b101873346dcad6486c40c89b426fdc9d8dc20bdd54",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Filled the New Song form: Title \"Corazón Test\", Artist \"Ana Paz\", and lyrics \"Corazón, no llores más!\\n\\nEl cielo es rojo.\" (blank line preserved, value shows the double newline). Save not pressed, as instructed.",
+    "startPath": "/songs/new",
+    "endPath": "/songs/new",
+    "endAnchors": [
+      {
+        "role": "textbox",
+        "name": "Title *",
+        "placeholder": "e.g. Hallelujah",
+        "value": "Corazón Test"
+      },
+      {
+        "role": "textbox",
+        "name": "Artist or Composer",
+        "placeholder": "e.g. Leonard Cohen",
+        "value": "Ana Paz"
+      },
+      {
+        "role": "textbox",
+        "name": "Lyrics",
+        "text": "Corazón, no llores más! El cielo es rojo.",
+        "placeholder": "Type or paste the lyrics here…",
+        "value": "Corazón, no llores más! El cielo es rojo."
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "textbox",
+        "name": "Title *",
+        "placeholder": "e.g. Hallelujah"
+      },
+      {
+        "role": "textbox",
+        "name": "Artist or Composer",
+        "placeholder": "e.g. Leonard Cohen"
+      },
+      {
+        "role": "textbox",
+        "name": "Lyrics",
+        "placeholder": "Type or paste the lyrics here…"
+      }
+    ],
+    "endWaitMs": 10695,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

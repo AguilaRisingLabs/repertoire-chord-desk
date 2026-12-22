@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "sign-in-and-empty-library",
+    "kind": "interactive",
+    "goal": "A signed-in account sees its own empty library with a New Song button, and a signed-out visitor sees the sign-in prompt",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Sign out"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 0,
+        "expectText": "New Song"
+      },
+      {
+        "afterStep": 0,
+        "expectText": "No songs yet. Add your first song."
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Sign in"
+      }
+    ]
+  }
+}

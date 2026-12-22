@@ -1,0 +1,19 @@
+{
+  "overview": "A private song library where each signed-in user saves, reopens and edits their own songs with lyrics.",
+  "features": [
+    "Sign in with Internet Identity",
+    "A private song library for each account, starting empty",
+    "Add a song with a required title, optional artist or composer, a language, and multiline lyrics",
+    "Save with clear success or failure feedback",
+    "Reopen a saved song, edit it and save it again",
+    "Songs stay saved after a refresh and after signing out and back in"
+  ],
+  "category": "music",
+  "tags": [
+    "music",
+    "songwriting",
+    "library",
+    "lyrics"
+  ],
+  "last_updated": "2026-12-22T00:03:46.632Z"
+}

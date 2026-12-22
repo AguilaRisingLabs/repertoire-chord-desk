@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "multiline-blank-line-fidelity",
+    "kind": "interactive",
+    "goal": "Paste accented multiline lyrics with a blank line, save, reload and reopen, and confirm the line breaks, blank line, accents and punctuation survive",
+    "requirementIndexes": [
+      1,
+      3
+    ],
+    "acceptanceCriteriaIndexes": [
+      3,
+      5
+    ],
+    "steps": [
+      "Sign in",
+      "Press New Song",
+      "Add a song titled Corazón Test by Ana Paz with the lyrics Corazón, no llores más! / blank line / El cielo es rojo.",
+      "Press Save",
+      "Reload the page",
+      "Open Corazón Test"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Lyrics & Chords"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Corazón, no llores más!"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Song saved."
+      },
+      {
+        "afterStep": 4,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Corazón, no llores más!"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "El cielo es rojo."
+      }
+    ]
+  }
+}

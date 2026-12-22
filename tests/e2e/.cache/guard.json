@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "flows": {
+    "anchor-second-vuelve": {
+      "plan": [
+        "0529b9a7e1ffa88e",
+        "1cae0be92a726e1a",
+        "242f65aafcf33551",
+        "2d94089b7ee6c36a",
+        "3e966294026b7adb",
+        "3f1fee0913bf55c3",
+        "6458bc1c2dbac908",
+        "999c223a70d65f0e",
+        "e8594c1fd5e70e87"
+      ],
+      "last": "passed"
+    },
+    "create-song-with-lyrics": {
+      "plan": [
+        "b9838e395949697f",
+        "bfaeb80a49a4995b"
+      ],
+      "last": "passed"
+    },
+    "empty-title-blocked": {
+      "plan": [
+        "b9838e395949697f",
+        "bfaeb80a49a4995b"
+      ],
+      "last": "passed"
+    },
+    "enter-newline-and-blank-line": {
+      "plan": [
+        "09551103dd0a0cde",
+        "25b4dfef9c8c4fdb",
+        "443794caf3da10e1",
+        "df7efcf360ec5180"
+      ],
+      "last": "passed"
+    },
+    "existing-songs-unchanged": {
+      "plan": [
+        "0f35feb9d539b6b3",
+        "c1f3dd1447945e61"
+      ],
+      "last": "passed"
+    },
+    "multiline-blank-line-fidelity": {
+      "plan": [
+        "0529b9a7e1ffa88e",
+        "1cae0be92a726e1a",
+        "2a2b727c200bbf3b",
+        "6458bc1c2dbac908"
+      ],
+      "last": "passed"
+    },
+    "multiline-paste-save-reopen": {
+      "plan": [
+        "09551103dd0a0cde",
+        "25b4dfef9c8c4fdb",
+        "443794caf3da10e1",
+        "df7efcf360ec5180"
+      ],
+      "last": "passed"
+    },
+    "reopen-edit-resave": {
+      "plan": [
+        "b9838e395949697f",
+        "bfaeb80a49a4995b"
+      ],
+      "last": "passed"
+    },
+    "second-account-sees-only-its-own-songs": {
+      "plan": [
+        "b9838e395949697f",
+        "bfaeb80a49a4995b"
+      ],
+      "last": "passed"
+    },
+    "sign-in-and-empty-library": {
+      "plan": [
+        "b9838e395949697f",
+        "bfaeb80a49a4995b"
+      ],
+      "last": "passed"
+    }
+  },
+  "order": [
+    "sign-in-and-empty-library",
+    "create-song-with-lyrics",
+    "reopen-edit-resave",
+    "empty-title-blocked",
+    "multiline-paste-save-reopen",
+    "enter-newline-and-blank-line",
+    "existing-songs-unchanged",
+    "second-account-sees-only-its-own-songs",
+    "anchor-second-vuelve",
+    "multiline-blank-line-fidelity"
+  ]
+}

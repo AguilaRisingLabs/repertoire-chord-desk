@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-22T20:45:52.405Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"New Song\"",
+        "target": {
+          "role": "link",
+          "name": "New Song"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "multiline-blank-line-fidelity.e2e.ts::multiline-blank-line-fidelity",
+      "targetId": "web",
+      "instructionDigest": "66a6cdf73bd5444784b0c05e1707cf4f4e513914b5d21766d6d3de44349380bd",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Pressed the \"New Song\" link on the Library page; the app navigated to /songs/new showing the \"New Song\" form with Title, Artist or Composer, Language, Lyrics & Chords editor, Save, and Back to Library. No fields were filled.",
+    "startPath": "/",
+    "endPath": "/songs/new",
+    "endAnchors": [
+      {
+        "text": "Add to your library"
+      },
+      {
+        "role": "heading",
+        "name": "New Song"
+      },
+      {
+        "text": "*"
+      },
+      {
+        "role": "textbox",
+        "name": "Title *",
+        "placeholder": "e.g. Hallelujah"
+      },
+      {
+        "text": "Artist or Composer"
+      },
+      {
+        "role": "textbox",
+        "name": "Artist or Composer",
+        "placeholder": "e.g. Leonard Cohen"
+      },
+      {
+        "text": "Language"
+      },
+      {
+        "text": "Lyrics & Chords"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Your songs · 2"
+      },
+      {
+        "role": "heading",
+        "name": "Library"
+      },
+      {
+        "role": "link",
+        "name": "New Song"
+      },
+      {
+        "text": "Vuelve Test"
+      },
+      {
+        "text": "Ana Paz"
+      },
+      {
+        "role": "listitem",
+        "name": "Vuelve Test Ana Paz English"
+      },
+      {
+        "role": "link",
+        "name": "Vuelve Test Ana Paz English"
+      }
+    ],
+    "endWaitMs": 10701,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

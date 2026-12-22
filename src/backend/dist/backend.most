@@ -1,0 +1,131 @@
+// Version: 4.0.0
+type AccessControlState__204832294 =
+  {
+    var adminAssigned : Bool;
+    userRoles : Map__708614415<Principal, UserRole__256279894>
+  };
+type Chord__28594828 =
+  {
+    anchorText : Text;
+    column : Nat;
+    id : Nat;
+    line : Nat;
+    orphaned : Bool;
+    symbol : Text
+  };
+type Chord__606290540 =
+  {
+    anchorText : Text;
+    column : Nat;
+    id : Nat;
+    line : Nat;
+    orphaned : Bool;
+    symbol : Text
+  };
+type Data__788600287<K, V> =
+  {var count : Nat__402453670; kvs : [var ?(K, V)]};
+type Internal__490304972<K, V> =
+  {children : [var ?Node__431649168<K, V>]; data : Data__788600287<K, V>};
+type Language__1036654522 =
+  {#english; #french; #other; #portuguese; #spanish};
+type Language__22065978 = {#english; #french; #other; #portuguese; #spanish};
+type Language__879487106 = {#english; #french; #other; #portuguese; #spanish};
+type Leaf__980843946<K, V> = {data : Data__788600287<K, V>};
+type Map__708614415<K, V> = Map__971250969<K, V>;
+type Map__89396485<K, V> =
+  {var root : Node__431649168<K, V>; var size : Nat__402453670};
+type Map__971250969<K, V> = Map__89396485<K, V>;
+type Nat__402453670 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__769816496 =
+  {
+    accessControlState : AccessControlState__204832294;
+    songIdCounters : Map__708614415<Principal, Nat>;
+    songStore :
+      Map__708614415<Principal, Map__708614415<Nat, Song__1053014628>>
+  };
+type NewActor__810617156 =
+  {
+    accessControlState : AccessControlState__204832294;
+    songIdCounters : Map__708614415<Principal, Nat>;
+    songStore :
+      Map__708614415<Principal, Map__708614415<Nat, NewSong__578319822>>
+  };
+type NewSong__578319822 =
+  {
+    artist : Text;
+    chords : [Chord__28594828];
+    createdAt : Int;
+    id : Nat;
+    language : Language__1036654522;
+    lyrics : Text;
+    owner : Principal;
+    title : Text;
+    updatedAt : Int;
+    version : Nat
+  };
+type Node__431649168<K, V> =
+  {#internal : Internal__490304972<K, V>; #leaf : Leaf__980843946<K, V>};
+type OldActor__512397517 = {};
+type OldActor__596083101 =
+  {
+    accessControlState : AccessControlState__204832294;
+    songIdCounters : Map__708614415<Principal, Nat>;
+    songStore :
+      Map__708614415<Principal, Map__708614415<Nat, OldSong__664757551>>
+  };
+type OldSong__664757551 =
+  {
+    artist : Text;
+    createdAt : Int;
+    id : Nat;
+    language : Language__1036654522;
+    lyrics : Text;
+    owner : Principal;
+    title : Text;
+    updatedAt : Int
+  };
+type Song__1053014628 =
+  {
+    artist : Text;
+    createdAt : Int;
+    id : Nat;
+    language : Language__879487106;
+    lyrics : Text;
+    owner : Principal;
+    title : Text;
+    updatedAt : Int
+  };
+type Song__231481214 =
+  {
+    artist : Text;
+    chords : [Chord__606290540];
+    createdAt : Int;
+    id : Nat;
+    language : Language__22065978;
+    lyrics : Text;
+    owner : Principal;
+    title : Text;
+    updatedAt : Int;
+    version : Nat
+  };
+type UserRole__256279894 = {#admin; #guest; #user};
+{
+  "00000000_000000" : OldActor__512397517 -> NewActor__769816496;
+  "20261222_000000" : (old : OldActor__596083101) -> NewActor__810617156
+}
+actor  {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__708614415<Principal, UserRole__256279894>
+    };
+  stable songIdCounters :
+    {var root : Node__431649168<Principal, Nat>; var size : Nat__402453670};
+  stable songStore :
+    {
+      var root :
+        Node__431649168<Principal, Map__708614415<Nat, Song__231481214>>;
+      var size : Nat__402453670
+    }
+};

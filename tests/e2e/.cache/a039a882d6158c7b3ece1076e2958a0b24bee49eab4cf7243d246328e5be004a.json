@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-22T20:49:33.159Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Place chord\"",
+        "target": {
+          "role": "button",
+          "name": "Place chord"
+        }
+      },
+      {
+        "name": "type",
+        "summary": "type \"G\" into textbox \"Place chord at line 1, column 23\"",
+        "target": {
+          "role": "textbox",
+          "name": "Place chord at line 1, column 23",
+          "placeholder": "C, Am, G7, D/F#"
+        },
+        "value": "G"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Place\"",
+        "target": {
+          "role": "button",
+          "name": "Place"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "anchor-second-vuelve.e2e.ts::anchor-second-vuelve",
+      "targetId": "web",
+      "instructionDigest": "6b40b77117d9755bde6d497e8ad66db59de389934fc659c1c48739d8c49549a0",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Placed a G chord above the second \"vuelve\" (line 1, column 23) using Place chord → typed \"G\" → Place. The chord lane now shows a G above the second word, and the chord panel lists \"G · line 1, column 23\" with Edit/Move/Remove controls. Not saved yet.",
+    "startPath": "/songs/new",
+    "endPath": "/songs/new",
+    "endAnchors": [
+      {
+        "role": "button",
+        "name": "Chord G",
+        "text": "G",
+        "states": [
+          "pressed"
+        ]
+      },
+      {
+        "text": "G"
+      },
+      {
+        "text": "line 1, column 23"
+      },
+      {
+        "role": "button",
+        "name": "Edit symbol"
+      },
+      {
+        "role": "button",
+        "name": "Move chord left"
+      },
+      {
+        "role": "button",
+        "name": "Move chord right"
+      },
+      {
+        "role": "button",
+        "name": "Move chord up a line"
+      },
+      {
+        "role": "button",
+        "name": "Move chord down a line"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Song saved."
+      }
+    ],
+    "endWaitMs": 10932,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

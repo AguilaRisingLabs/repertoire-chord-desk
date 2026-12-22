@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-display: "Fraunces", serif;
+    --font-body: "General Sans", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --radius: 0.5rem;
+
+    /* Warm parchment neutrals */
+    --background: 0.97 0.012 78;
+    --foreground: 0.23 0.018 68;
+    --card: 0.995 0.006 80;
+    --card-foreground: 0.23 0.018 68;
+    --popover: 0.995 0.006 80;
+    --popover-foreground: 0.23 0.018 68;
+
+    /* Deep pine green primary */
+    --primary: 0.42 0.07 160;
+    --primary-foreground: 0.97 0.01 80;
+
+    --secondary: 0.93 0.014 78;
+    --secondary-foreground: 0.3 0.02 68;
+    --muted: 0.93 0.014 78;
+    --muted-foreground: 0.48 0.018 70;
+
+    /* Muted terracotta accent */
+    --accent: 0.6 0.09 45;
+    --accent-foreground: 0.98 0.008 80;
+
+    --destructive: 0.5 0.18 27;
+    --destructive-foreground: 0.98 0.008 27;
+
+    --success: 0.48 0.1 155;
+    --success-foreground: 0.97 0.01 80;
+    --warning: 0.7 0.13 70;
+    --warning-foreground: 0.22 0.03 70;
+
+    --border: 0.88 0.014 76;
+    --input: 0.86 0.014 76;
+    --ring: 0.42 0.07 160;
+
+    --chart-1: 0.42 0.07 160;
+    --chart-2: 0.6 0.09 45;
+    --chart-3: 0.55 0.06 220;
+    --chart-4: 0.68 0.12 85;
+    --chart-5: 0.5 0.08 320;
+
+    /* Chord editor surfaces */
+    --chord-surface: 0.985 0.008 80;
+    --chord-lane: 0.955 0.012 78;
+    --chord-symbol: 0.36 0.08 160;
+    --chord-caret: 0.6 0.09 45;
+    --chord-flag: 0.62 0.14 55;
+    --chord-flag-foreground: 0.99 0.006 80;
+
+    --sidebar: 0.95 0.012 78;
+    --sidebar-foreground: 0.23 0.018 68;
+    --sidebar-primary: 0.42 0.07 160;
+    --sidebar-primary-foreground: 0.97 0.01 80;
+    --sidebar-accent: 0.93 0.014 78;
+    --sidebar-accent-foreground: 0.3 0.02 68;
+    --sidebar-border: 0.88 0.014 76;
+    --sidebar-ring: 0.42 0.07 160;
+  }
+
+  .dark {
+    /* Deep warm charcoal with pine accents */
+    --background: 0.17 0.012 70;
+    --foreground: 0.92 0.01 78;
+    --card: 0.21 0.014 68;
+    --card-foreground: 0.92 0.01 78;
+    --popover: 0.21 0.014 68;
+    --popover-foreground: 0.92 0.01 78;
+
+    --primary: 0.72 0.08 158;
+    --primary-foreground: 0.17 0.012 70;
+
+    --secondary: 0.25 0.016 68;
+    --secondary-foreground: 0.85 0.01 78;
+    --muted: 0.25 0.016 68;
+    --muted-foreground: 0.62 0.014 72;
+
+    --accent: 0.68 0.09 48;
+    --accent-foreground: 0.17 0.012 70;
+
+    --destructive: 0.62 0.17 27;
+    --destructive-foreground: 0.17 0.012 27;
+
+    --success: 0.7 0.11 155;
+    --success-foreground: 0.17 0.012 70;
+    --warning: 0.78 0.13 72;
+    --warning-foreground: 0.17 0.012 72;
+
+    --border: 0.3 0.014 68;
+    --input: 0.32 0.014 68;
+    --ring: 0.72 0.08 158;
+
+    --chart-1: 0.72 0.08 158;
+    --chart-2: 0.68 0.09 48;
+    --chart-3: 0.65 0.07 220;
+    --chart-4: 0.78 0.12 85;
+    --chart-5: 0.66 0.09 320;
+
+    /* Chord editor surfaces */
+    --chord-surface: 0.2 0.013 68;
+    --chord-lane: 0.25 0.016 68;
+    --chord-symbol: 0.8 0.08 158;
+    --chord-caret: 0.72 0.1 48;
+    --chord-flag: 0.74 0.13 60;
+    --chord-flag-foreground: 0.17 0.012 70;
+
+    --sidebar: 0.21 0.014 68;
+    --sidebar-foreground: 0.92 0.01 78;
+    --sidebar-primary: 0.72 0.08 158;
+    --sidebar-primary-foreground: 0.17 0.012 70;
+    --sidebar-accent: 0.25 0.016 68;
+    --sidebar-accent-foreground: 0.85 0.01 78;
+    --sidebar-border: 0.3 0.014 68;
+    --sidebar-ring: 0.72 0.08 158;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition-property: color, background-color, border-color,
+      text-decoration-color, fill, stroke, outline-color, opacity, box-shadow,
+      transform, filter, backdrop-filter;
+    transition-duration: 0.3s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Preserve lyric line breaks, accents and punctuation exactly */
+  .lyrics-preserve {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    tab-size: 4;
+  }
+
+  .label-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground;
+  }
+
+  /* Chord editor: chord lane and lyric line share one fixed monospace grid
+     so a chord stays above its syllable through wrap and resize. */
+  .chord-grid {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+    tab-size: 4;
+    letter-spacing: 0;
+  }
+
+  .chord-lane {
+    @apply chord-grid text-chord-symbol;
+  }
+
+  .chord-caret {
+    @apply animate-caret-blink text-chord-caret;
+  }
+
+  .chord-selected {
+    @apply outline outline-2 outline-offset-2 outline-accent rounded-sm;
+  }
+
+  .chord-flagged {
+    @apply bg-chord-flag text-chord-flag-foreground;
+  }
+}

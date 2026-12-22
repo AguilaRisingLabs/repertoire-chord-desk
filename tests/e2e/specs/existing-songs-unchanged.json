@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "existing-songs-unchanged",
+    "kind": "interactive",
+    "goal": "Songs created earlier still open with their lyrics and chords intact after the editor change",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open Cielo Rojo"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Cielo Rojo"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Corazón, no llores más!"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "El cielo es rojo."
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "enter-newline-and-blank-line",
+    "kind": "interactive",
+    "goal": "Enter inserts a line break while editing and a blank line between lyric lines survives saving and reopening",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Press New Song",
+      "Add a song titled Luna Azul by Marta Ruiz with the lyrics Bajo la luna azul / (blank line) / Brilla el mar",
+      "Press Save",
+      "Reload the page",
+      "Open Luna Azul"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "assert": "The screen shows \"New Song\""
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Bajo la luna azul"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Brilla el mar"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Song saved."
+      },
+      {
+        "afterStep": 4,
+        "expectText": "Repertoire Desk"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Bajo la luna azul"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Brilla el mar"
+      }
+    ]
+  }
+}
