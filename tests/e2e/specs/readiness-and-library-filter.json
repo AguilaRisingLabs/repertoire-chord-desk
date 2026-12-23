@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "readiness-and-library-filter",
+    "kind": "interactive",
+    "goal": "Change a song to Rehearsing, save, reload, reopen, and find it with the Library readiness filter",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Create a song titled Luna de Xelaju by Paco Perez and press Save",
+      "Set Readiness to Rehearsing",
+      "Press Save",
+      "Reload the page",
+      "Open Luna de Xelaju",
+      "Press Back to Library",
+      "Filter the Library by Rehearsing"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Song saved."
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Rehearsing"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Song saved."
+      },
+      {
+        "afterStep": 4,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Rehearsing"
+      },
+      {
+        "afterStep": 6,
+        "expectText": "Luna de Xelaju"
+      },
+      {
+        "afterStep": 7,
+        "expectText": "Luna de Xelaju"
+      },
+      {
+        "afterStep": 7,
+        "expectNoText": "Cielo Rojo"
+      }
+    ]
+  }
+}

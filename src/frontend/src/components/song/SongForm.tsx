@@ -1,4 +1,6 @@
 import { ChordEditor, transposeDocument } from "@/components/song/ChordEditor";
+import { ReadinessSelect } from "@/components/song/ReadinessSelect";
+import { TechniqueNotes } from "@/components/song/TechniqueNotes";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,8 +17,10 @@ import type { ChordDocument } from "@/lib/chordDocument";
 import {
   LANGUAGE_OPTIONS,
   type Language,
+  type Readiness,
   type SongDraft,
   type SongInput,
+  type TechniqueNoteDraft,
 } from "@/lib/songs";
 import { Link } from "@tanstack/react-router";
 import {
@@ -26,7 +30,7 @@ import {
   RotateCw,
   TriangleAlert,
 } from "lucide-react";
-import { type FormEvent, useCallback, useRef, useState } from "react";
+import { type FormEvent, useCallback, useMemo, useRef, useState } from "react";
 
 export type SaveStatus = "idle" | "success" | "error";
 
@@ -38,7 +42,7 @@ interface SongFormProps {
   onSave: (input: SongInput) => void;
   onEdit: () => void;
   /** Persist a document via autosave; resolves on success, rejects on failure. */
-  onAutosave?: (document: ChordDocument) => Promise<void>;
+  onAutosave?: (document: ChordDocument, draft: SongDraft) => Promise<void>;
   /** True once the song exists on the backend and autosave may run. */
   autosaveEnabled?: boolean;
 }
@@ -84,6 +88,8 @@ export function SongForm({
   const [title, setTitle] = useState(initialDraft.title);
   const [artist, setArtist] = useState(initialDraft.artist);
   const [language, setLanguage] = useState<Language>(initialDraft.language);
+  const [readiness, setReadiness] = useState<Readiness>(initialDraft.readiness);
+  const [notes, setNotes] = useState<TechniqueNoteDraft[]>(initialDraft.notes);
   const [titleError, setTitleError] = useState<string | null>(null);
 
   const history = useChordHistory(
@@ -96,15 +102,43 @@ export function SongForm({
   const documentRef = useRef(document);
   documentRef.current = document;
 
+  // Readiness and notes are ordinary draft fields. They are folded into the
+  // autosave document so a change to either schedules a save, and the latest
+  // values are read at save time.
+  const readinessRef = useRef(readiness);
+  readinessRef.current = readiness;
+  const notesRef = useRef(notes);
+  notesRef.current = notes;
+
+  const autosaveDocument = useMemo<ChordDocument>(() => {
+    // Readiness and notes are not part of the chord document, but a change to
+    // either must schedule an autosave, so they are read here to make this
+    // memo depend on them.
+    void readiness;
+    void notes;
+    return { lyrics: document.lyrics, chords: document.chords };
+  }, [document, readiness, notes]);
+
   const autosaveSave = useCallback(
     async (doc: ChordDocument) => {
-      if (onAutosave) await onAutosave(doc);
+      if (!onAutosave) return;
+      const draft: SongDraft = {
+        title: initialDraft.title,
+        artist: initialDraft.artist,
+        language: initialDraft.language,
+        lyrics: doc.lyrics,
+        chords: doc.chords,
+        readiness: readinessRef.current,
+        notes: notesRef.current,
+        version: initialDraft.version,
+      };
+      await onAutosave(doc, draft);
     },
-    [onAutosave],
+    [onAutosave, initialDraft],
   );
 
   const autosave = useAutosave({
-    document,
+    document: autosaveDocument,
     enabled: autosaveEnabled && onAutosave !== undefined,
     save: autosaveSave,
   });
@@ -166,6 +200,13 @@ export function SongForm({
         column: BigInt(chord.column),
         anchorText: chord.anchorText,
         orphaned: chord.orphaned,
+      })),
+      readiness,
+      notes: notes.map((note, index) => ({
+        id: BigInt(index + 1),
+        text: note.text,
+        kind: note.kind,
+        stageCue: note.stageCue,
       })),
     });
   }
@@ -266,6 +307,14 @@ export function SongForm({
           </Select>
         </div>
 
+        <ReadinessSelect
+          value={readiness}
+          onChange={(next) => {
+            setReadiness(next);
+            markEdited();
+          }}
+        />
+
         <div className="flex flex-col gap-2">
           <Label className="text-sm font-medium">Lyrics &amp; Chords</Label>
           <ChordEditor
@@ -287,6 +336,14 @@ export function SongForm({
             }
           />
         </div>
+
+        <TechniqueNotes
+          notes={notes}
+          onChange={(next) => {
+            setNotes(next);
+            markEdited();
+          }}
+        />
       </div>
 
       <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-border pt-6">

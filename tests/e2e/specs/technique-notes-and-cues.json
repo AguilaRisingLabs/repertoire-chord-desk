@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "technique-notes-and-cues",
+    "kind": "interactive",
+    "goal": "Add two technique notes, cue only one, edit that cue, remove the other, save, reload, reopen the song and see the exact edited cue text in Practice View",
+    "requirementIndexes": [
+      0,
+      1
+    ],
+    "acceptanceCriteriaIndexes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "steps": [
+      "Sign in",
+      "Create a song titled Cielo Rojo by Los Temerarios and press Save",
+      "Add a note reading Intro: arpeggio and press Add note",
+      "Add a note reading Slow down at the chorus and press Add note",
+      "Mark Intro: arpeggio as a stage cue",
+      "Edit Intro: arpeggio and save the note as Intro: fingerpick softly",
+      "Remove Slow down at the chorus",
+      "Press Save",
+      "Reload the page",
+      "Open Cielo Rojo",
+      "Press Practice on Cielo Rojo"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Song saved."
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Intro: arpeggio"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Slow down at the chorus"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "Stage cue"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Intro: fingerpick softly"
+      },
+      {
+        "afterStep": 6,
+        "expectNoText": "Slow down at the chorus"
+      },
+      {
+        "afterStep": 7,
+        "expectText": "Song saved."
+      },
+      {
+        "afterStep": 8,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 9,
+        "expectNoText": "Slow down at the chorus"
+      },
+      {
+        "afterStep": 9,
+        "expectText": "Intro: fingerpick softly"
+      },
+      {
+        "afterStep": 10,
+        "expectText": "Stage cues"
+      },
+      {
+        "afterStep": 10,
+        "expectText": "Intro: fingerpick softly"
+      }
+    ]
+  }
+}

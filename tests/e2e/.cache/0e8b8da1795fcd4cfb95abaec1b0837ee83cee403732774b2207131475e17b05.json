@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-23T23:36:09.193Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"Slow down at the chorus\" into textbox \"Note\"",
+        "target": {
+          "role": "textbox",
+          "name": "Note",
+          "placeholder": "e.g. Palm-mute the verse, open up on the chorus"
+        },
+        "value": "Slow down at the chorus"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Add note\"",
+        "target": {
+          "role": "button",
+          "name": "Add note"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "technique-notes-and-cues.e2e.ts::technique-notes-and-cues",
+      "targetId": "web",
+      "instructionDigest": "19fb516c481f7cf7b4c4ed5d9c8d4f7c188ca06bcace3eff9d9b1c164a58f67f",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Typed \"Slow down at the chorus\" into the Note field and pressed Add note. The Technique notes list now shows both \"Intro: arpeggio\" and \"Slow down at the chorus\" (kind Other), and the Note field is cleared with Add note disabled again.",
+    "startPath": "/songs/new",
+    "endPath": "/songs/new",
+    "endAnchors": [
+      {
+        "text": "Slow down at the chorus"
+      },
+      {
+        "role": "listitem",
+        "name": "Slow down at the chorus Other Edit Remove Stage cue"
+      }
+    ],
+    "endWaitMs": 10666,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

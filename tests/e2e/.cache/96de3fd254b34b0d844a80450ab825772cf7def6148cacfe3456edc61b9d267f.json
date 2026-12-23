@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-23T22:55:47.220Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Cielo Rojo Los Temerarios\" in \"Cielo Rojo\" (1 of 2)",
+        "target": {
+          "role": "link",
+          "name": "Cielo Rojo Los Temerarios",
+          "within": "Cielo Rojo",
+          "position": {
+            "index": 0,
+            "of": 2
+          }
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "existing-song-intact-and-place-chord.e2e.ts::existing-song-intact-and-place-chord",
+      "targetId": "web",
+      "instructionDigest": "4818d822fcce9a63bd1900be4210171e7a33e8448243775483b207660711dd51",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Opened Cielo Rojo from the library; the Edit Song page for /songs/2 loaded with Title \"Cielo Rojo\", Artist \"Los Temerarios\", Language English, Readiness Learning, and a \"Place chord\" button. Did not press Place chord.",
+    "startPath": "/",
+    "endPath": "/songs/2",
+    "endAnchors": [
+      {
+        "text": "Refine this entry"
+      },
+      {
+        "role": "heading",
+        "name": "Edit Song"
+      },
+      {
+        "text": "*"
+      },
+      {
+        "role": "textbox",
+        "name": "Title *",
+        "placeholder": "e.g. Hallelujah",
+        "value": "Cielo Rojo"
+      },
+      {
+        "text": "Artist or Composer"
+      },
+      {
+        "role": "textbox",
+        "name": "Artist or Composer",
+        "placeholder": "e.g. Leonard Cohen",
+        "value": "Los Temerarios"
+      },
+      {
+        "text": "Language"
+      },
+      {
+        "text": "Lyrics & Chords"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Your songs · 3"
+      },
+      {
+        "role": "heading",
+        "name": "Library"
+      },
+      {
+        "role": "link",
+        "name": "New Song"
+      },
+      {
+        "role": "button",
+        "name": "All",
+        "states": [
+          "pressed"
+        ]
+      },
+      {
+        "role": "button",
+        "name": "Learning"
+      },
+      {
+        "role": "button",
+        "name": "Rehearsing"
+      },
+      {
+        "role": "button",
+        "name": "Ready to perform"
+      },
+      {
+        "text": "Cielo Rojo"
+      }
+    ],
+    "endWaitMs": 10727,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

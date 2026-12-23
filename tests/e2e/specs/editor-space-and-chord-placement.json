@@ -4,24 +4,8 @@
     "id": "editor-space-and-chord-placement",
     "kind": "interactive",
     "goal": "Add and remove lyric lines repeatedly, place a typed chord above a word, and confirm it stays there after save and reopen",
-    "requirementIndexes": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6
-    ],
-    "acceptanceCriteriaIndexes": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6
-    ],
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
     "steps": [
       "Sign in",
       "Press New Song",

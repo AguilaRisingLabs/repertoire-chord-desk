@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "practice-view-and-autoscroll",
+    "kind": "interactive",
+    "goal": "Open a saved song's Practice View, see its lyrics and chords, use autoscroll, and return to the Library",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Create a song titled Vuelve by Silvio Rodriguez and press Save",
+      "Press Practice on Vuelve",
+      "Press Play",
+      "Press Pause",
+      "Press Back to Library"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Song saved."
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Vuelve"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Silvio Rodriguez"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Learning"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Paused"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Playing"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "Paused"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Library"
+      }
+    ]
+  }
+}

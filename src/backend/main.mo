@@ -12,6 +12,8 @@ import PrincipalValue "mo:caffeineai-oql/PrincipalValue";
 import IntValue "mo:caffeineai-oql/IntValue";
 import LanguageValue "lib/LanguageValue";
 import ChordListValue "lib/ChordListValue";
+import ReadinessValue "lib/ReadinessValue";
+import NoteListValue "lib/NoteListValue";
 import Types "types/common";
 import SongsLib "lib/songs";
 import SongsApi "mixins/songs-api";
@@ -58,6 +60,8 @@ actor {
           createdAt = 0;
           updatedAt = 0;
           chords = [];
+          readiness = #learning;
+          notes = [];
           version = 0;
         })
         .ownedBy("owner")

@@ -1,14 +1,14 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-22T01:03:33.941Z",
+  "createdAt": "2026-12-23T22:31:58.644Z",
   "payload": {
     "actions": [
       {
         "name": "tap",
-        "summary": "tap link \"Cielo Rojo Los Lobos Spanish\" in \"Cielo Rojo\"",
+        "summary": "tap link \"Cielo Rojo Los Lobos\" in \"Cielo Rojo\"",
         "target": {
           "role": "link",
-          "name": "Cielo Rojo Los Lobos Spanish",
+          "name": "Cielo Rojo Los Lobos",
           "within": "Cielo Rojo"
         }
       }
@@ -29,7 +29,7 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Tapping the song opened its Edit Song page at /songs/0, showing Title \"Cielo Rojo\", Artist \"Los Lobos\", Language Spanish, and a Save button. The step's goal (open the song) is achieved.",
+    "summary": "Tapped the Cielo Rojo song in the library; the Edit Song page for /songs/0 opened showing Title \"Cielo Rojo\", Artist \"Los Lobos\", Language Spanish, Readiness Learning, and a Save button.",
     "startPath": "/",
     "endPath": "/songs/0",
     "endAnchors": [
@@ -78,21 +78,29 @@
         "name": "New Song"
       },
       {
+        "role": "button",
+        "name": "All",
+        "states": [
+          "pressed"
+        ]
+      },
+      {
+        "role": "button",
+        "name": "Learning"
+      },
+      {
+        "role": "button",
+        "name": "Rehearsing"
+      },
+      {
+        "role": "button",
+        "name": "Ready to perform"
+      },
+      {
         "text": "Cielo Rojo"
-      },
-      {
-        "text": "Los Lobos"
-      },
-      {
-        "role": "listitem",
-        "name": "Cielo Rojo Los Lobos Spanish"
-      },
-      {
-        "role": "link",
-        "name": "Cielo Rojo Los Lobos Spanish"
       }
     ],
-    "endWaitMs": 10131,
+    "endWaitMs": 10733,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

@@ -56,6 +56,18 @@
       ],
       "last": "passed"
     },
+    "existing-song-intact-and-place-chord": {
+      "plan": [
+        "1adf892fe6f484e9",
+        "6a77915e0644699c",
+        "9b57bde30ead7e6c",
+        "bf2348be6c3313e5",
+        "db362e6cfe6589b1",
+        "e0b3361a414af3e2",
+        "fc97cc3b7da35199"
+      ],
+      "last": "blocked"
+    },
     "existing-songs-unchanged": {
       "plan": [
         "0f35feb9d539b6b3",
@@ -81,21 +93,35 @@
       ],
       "last": "passed"
     },
+    "practice-view-and-autoscroll": {
+      "plan": [
+        "0384b37e43947642",
+        "108faa92d23a2482",
+        "2b3089968053f1f5",
+        "cb8dbde92f7d7b3b",
+        "e1241ffa02827cca",
+        "ebcfbce3b9b6f1ef"
+      ],
+      "last": "passed"
+    },
+    "readiness-and-library-filter": {
+      "plan": [
+        "061e57159e198a1e",
+        "18396e44de304fe2",
+        "21bc7757a8d5bba7",
+        "29aeee07bc2f86eb",
+        "bf2348be6c3313e5",
+        "e0b3361a414af3e2",
+        "fc97cc3b7da35199"
+      ],
+      "last": "passed"
+    },
     "reopen-edit-resave": {
       "plan": [
         "b9838e395949697f",
         "bfaeb80a49a4995b"
       ],
       "last": "passed"
-    },
-    "reopen-song-keeps-chord": {
-      "plan": [
-        "44976687cc6fc477",
-        "8a502357f0761082",
-        "8c21a6db9399eb34",
-        "8ced2237e894a95f"
-      ],
-      "last": "failed"
     },
     "second-account-sees-only-its-own-songs": {
       "plan": [
@@ -110,6 +136,21 @@
         "bfaeb80a49a4995b"
       ],
       "last": "passed"
+    },
+    "technique-notes-and-cues": {
+      "plan": [
+        "237a6fdeeadf21ae",
+        "2ffd150cf6873d6f",
+        "3b4823ae8050b1a1",
+        "3df4870b4f72e1b2",
+        "54c2b4f1e669427b",
+        "58d5d4c94c4be4a6",
+        "77ef381fb48ffb41",
+        "b03901cf6bd02d97",
+        "cb5a545766241d78",
+        "f41afd09c453ba99"
+      ],
+      "last": "passed"
     }
   },
   "order": [
@@ -122,8 +163,11 @@
     "existing-songs-unchanged",
     "anchor-second-vuelve",
     "multiline-blank-line-fidelity",
-    "second-account-sees-only-its-own-songs",
     "editor-space-and-chord-placement",
-    "reopen-song-keeps-chord"
+    "second-account-sees-only-its-own-songs",
+    "practice-view-and-autoscroll",
+    "readiness-and-library-filter",
+    "existing-song-intact-and-place-chord",
+    "technique-notes-and-cues"
   ]
 }

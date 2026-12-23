@@ -13,6 +13,13 @@ type UserRole =
    guest;
    user;
  };
+type TechniqueNote = 
+ record {
+   id: nat;
+   kind: NoteKind;
+   stageCue: bool;
+   "text": text;
+ };
 type SongInput = 
  record {
    artist: text;
@@ -20,6 +27,8 @@ type SongInput =
    chords: vec Chord;
    language: Language;
    lyrics: text;
+   notes: vec TechniqueNote;
+   readiness: Readiness;
    title: text;
  };
 type Song = 
@@ -30,7 +39,9 @@ type Song =
    id: nat;
    language: Language;
    lyrics: text;
+   notes: vec TechniqueNote;
    owner: principal;
+   readiness: Readiness;
    title: text;
    updatedAt: int;
    version: nat;
@@ -44,6 +55,19 @@ type Result =
  record {
    hasMore: bool;
    rows: vec vec Cell;
+ };
+type Readiness = 
+ variant {
+   learning;
+   readyToPerform;
+   rehearsing;
+ };
+type NoteKind = 
+ variant {
+   arpeggio;
+   other;
+   reminder;
+   strumming;
  };
 type Language = 
  variant {

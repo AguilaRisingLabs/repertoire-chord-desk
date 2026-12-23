@@ -74,6 +74,17 @@
     --chord-flag: 0.62 0.14 55;
     --chord-flag-foreground: 0.99 0.006 80;
 
+    /* Stage 3 — readiness + technique notes */
+    --readiness-learning: 0.66 0.12 70;
+    --readiness-learning-foreground: 0.24 0.03 70;
+    --readiness-rehearsing: 0.55 0.06 220;
+    --readiness-rehearsing-foreground: 0.98 0.006 220;
+    --readiness-ready: 0.48 0.1 155;
+    --readiness-ready-foreground: 0.98 0.006 80;
+    --cue-surface: 0.94 0.05 60;
+    --cue-border: 0.72 0.1 55;
+    --cue-foreground: 0.34 0.07 48;
+
     --sidebar: 0.95 0.012 78;
     --sidebar-foreground: 0.23 0.018 68;
     --sidebar-primary: 0.42 0.07 160;
@@ -129,6 +140,17 @@
     --chord-caret: 0.72 0.1 48;
     --chord-flag: 0.74 0.13 60;
     --chord-flag-foreground: 0.17 0.012 70;
+
+    /* Stage 3 — readiness + technique notes */
+    --readiness-learning: 0.78 0.12 72;
+    --readiness-learning-foreground: 0.2 0.03 72;
+    --readiness-rehearsing: 0.7 0.07 220;
+    --readiness-rehearsing-foreground: 0.17 0.012 220;
+    --readiness-ready: 0.72 0.1 155;
+    --readiness-ready-foreground: 0.17 0.012 70;
+    --cue-surface: 0.28 0.04 55;
+    --cue-border: 0.6 0.1 55;
+    --cue-foreground: 0.9 0.03 70;
 
     --sidebar: 0.21 0.014 68;
     --sidebar-foreground: 0.92 0.01 78;
@@ -195,5 +217,35 @@
 
   .chord-flagged {
     @apply bg-chord-flag text-chord-flag-foreground;
+  }
+
+  /* Stage 3: stage-cue strip — always visible, high contrast, distinct
+     from the parchment lyric surface. */
+  .cue-strip {
+    background-color: oklch(var(--cue-surface));
+    border-left: 3px solid oklch(var(--cue-border));
+    color: oklch(var(--cue-foreground));
+  }
+
+  .cue-chip {
+    background-color: oklch(var(--cue-border));
+    color: oklch(var(--cue-surface));
+  }
+
+  /* Readiness pills — three distinct treatments, one per value */
+  .readiness-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .readiness-learning {
+    background-color: oklch(var(--readiness-learning));
+    color: oklch(var(--readiness-learning-foreground));
+  }
+  .readiness-rehearsing {
+    background-color: oklch(var(--readiness-rehearsing));
+    color: oklch(var(--readiness-rehearsing-foreground));
+  }
+  .readiness-ready {
+    background-color: oklch(var(--readiness-ready));
+    color: oklch(var(--readiness-ready-foreground));
   }
 }

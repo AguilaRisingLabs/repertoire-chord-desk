@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-22T00:10:43.112Z",
+  "createdAt": "2026-12-23T22:31:58.647Z",
   "payload": {
     "actions": [
       {
@@ -28,7 +28,7 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Pressed \"Back to Library\" from the Edit Song page; the Library page (/) now lists the song as \"Cielo Rojo (En Vivo)\" by Los Lobos, Spanish.",
+    "summary": "Pressed \"Back to Library\" from the Edit Song page; the Library page now shows \"Your songs · 1\" with the song listed as \"Cielo Rojo (En Vivo)\" (Los Lobos, Learning, Spanish), confirming the saved title persisted.",
     "startPath": "/songs/0",
     "endPath": "/",
     "endAnchors": [
@@ -44,18 +44,26 @@
         "name": "New Song"
       },
       {
+        "role": "button",
+        "name": "All",
+        "states": [
+          "pressed"
+        ]
+      },
+      {
+        "role": "button",
+        "name": "Learning"
+      },
+      {
+        "role": "button",
+        "name": "Rehearsing"
+      },
+      {
+        "role": "button",
+        "name": "Ready to perform"
+      },
+      {
         "text": "Cielo Rojo (En Vivo)"
-      },
-      {
-        "text": "Los Lobos"
-      },
-      {
-        "role": "listitem",
-        "name": "Cielo Rojo (En Vivo) Los Lobos Spanish"
-      },
-      {
-        "role": "link",
-        "name": "Cielo Rojo (En Vivo) Los Lobos Spanish"
       }
     ],
     "goneAnchors": [
@@ -88,10 +96,10 @@
         "text": "Language"
       },
       {
-        "text": "Lyrics"
+        "text": "Lyrics & Chords"
       }
     ],
-    "endWaitMs": 10647,
+    "endWaitMs": 10121,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-22T01:24:40.996Z",
+  "createdAt": "2026-12-23T22:33:15.003Z",
   "payload": {
     "actions": [
       {
@@ -13,10 +13,10 @@
       },
       {
         "name": "tap",
-        "summary": "tap link \"Luna Azul Marta Ruiz English\" in \"Luna Azul\"",
+        "summary": "tap link \"Luna Azul Marta Ruiz\" in \"Luna Azul\"",
         "target": {
           "role": "link",
-          "name": "Luna Azul Marta Ruiz English",
+          "name": "Luna Azul Marta Ruiz",
           "within": "Luna Azul"
         }
       }
@@ -37,9 +37,9 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Opened Luna Azul from the library; the app navigated to /songs/1 showing the \"Edit Song\" page with Title \"Luna Azul\", Artist \"Marta Ruiz\", and lyrics value \"Bajo la luna azul\\n\\nBrilla el mar\" (blank line preserved).",
+    "summary": "Opened Luna Azul from the library; the app navigated to /songs/2 showing the Edit Song page with Title \"Luna Azul\", Artist \"Marta Ruiz\", and lyrics \"Bajo la luna azul\\n\\nBrilla el mar\" (blank line preserved).",
     "startPath": "/songs/new",
-    "endPath": "/songs/1",
+    "endPath": "/songs/2",
     "endAnchors": [
       {
         "text": "Refine this entry"
@@ -92,7 +92,7 @@
         "placeholder": "Type or paste the lyrics here…"
       }
     ],
-    "endWaitMs": 10673,
+    "endWaitMs": 10748,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

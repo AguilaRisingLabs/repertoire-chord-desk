@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-23T23:36:09.196Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Edit\" in \"Intro: arpeggio\"",
+        "target": {
+          "role": "button",
+          "name": "Edit",
+          "within": "Intro: arpeggio"
+        }
+      },
+      {
+        "name": "type",
+        "summary": "type \"Intro: fingerpick softly\" into textbox \"Edit note\" in \"Intro: arpeggio\"",
+        "target": {
+          "role": "textbox",
+          "name": "Edit note",
+          "text": "Intro: arpeggio",
+          "within": "Intro: arpeggio"
+        },
+        "value": "Intro: fingerpick softly"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Save note\" in \"Intro: fingerpick softly\"",
+        "target": {
+          "role": "button",
+          "name": "Save note",
+          "within": "Intro: fingerpick softly"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "technique-notes-and-cues.e2e.ts::technique-notes-and-cues",
+      "targetId": "web",
+      "instructionDigest": "387ec8586ede54026395c4f54468a7f05048d23c157ec954562a5b8e596b1293",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Opened Edit on the \"Intro: arpeggio\" technique note, changed the text to \"Intro: fingerpick softly\" and pressed Save note. The list now shows \"Intro: fingerpick softly\" (kind Other, Stage cue still checked) alongside \"Slow down at the chorus\".",
+    "startPath": "/songs/new",
+    "endPath": "/songs/new",
+    "endAnchors": [
+      {
+        "text": "Intro: fingerpick softly"
+      },
+      {
+        "role": "listitem",
+        "name": "Intro: fingerpick softly Other Edit Remove Stage cue"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Intro: arpeggio"
+      },
+      {
+        "role": "listitem",
+        "name": "Intro: arpeggio Other Edit Remove Stage cue"
+      }
+    ],
+    "endWaitMs": 10721,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

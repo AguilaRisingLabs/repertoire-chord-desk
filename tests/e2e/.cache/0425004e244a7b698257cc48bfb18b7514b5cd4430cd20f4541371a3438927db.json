@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-23T22:55:47.222Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Place chord\"",
+        "target": {
+          "role": "button",
+          "name": "Place chord"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "existing-song-intact-and-place-chord.e2e.ts::existing-song-intact-and-place-chord",
+      "targetId": "web",
+      "instructionDigest": "126523c8330dc0fc48441a4eb70d9c2e3bcd6ed64831217cbaf7be31300ad1cd",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Pressed \"Place chord\" on the Cielo Rojo edit page; a chord placement panel opened with a \"Chord\" textbox plus \"Place\" and \"Cancel\" buttons. Did not enter a chord or press Place.",
+    "startPath": "/songs/2",
+    "endPath": "/songs/2",
+    "endAnchors": [
+      {
+        "text": "Chord"
+      },
+      {
+        "role": "textbox",
+        "name": "Chord"
+      },
+      {
+        "role": "button",
+        "name": "Place"
+      },
+      {
+        "role": "button",
+        "name": "Cancel"
+      }
+    ],
+    "endWaitMs": 10753,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

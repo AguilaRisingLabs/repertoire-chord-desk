@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "existing-song-intact-and-place-chord",
+    "kind": "interactive",
+    "goal": "Confirm a song made earlier keeps its lyrics and chords and that Place chord opens with an empty field",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open Cielo Rojo",
+      "Press Place chord",
+      "Press Practice on Cielo Rojo"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Cielo Rojo"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Watch the tempo"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Chord"
+      },
+      {
+        "afterStep": 2,
+        "expectNoText": "C, Am, G7"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Cielo Rojo"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Stage cues"
+      }
+    ]
+  }
+}

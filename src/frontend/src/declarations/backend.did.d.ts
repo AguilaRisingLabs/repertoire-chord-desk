@@ -39,6 +39,13 @@ export type Language = { 'other' : null } |
   { 'spanish' : null } |
   { 'french' : null } |
   { 'english' : null };
+export type NoteKind = { 'strumming' : null } |
+  { 'reminder' : null } |
+  { 'other' : null } |
+  { 'arpeggio' : null };
+export type Readiness = { 'rehearsing' : null } |
+  { 'learning' : null } |
+  { 'readyToPerform' : null };
 export interface Result { 'hasMore' : boolean, 'rows' : Array<Array<Cell>> }
 export type Result__1 = { 'ok' : null } |
   { 'err' : Error };
@@ -51,16 +58,26 @@ export interface Song {
   'language' : Language,
   'version' : bigint,
   'updatedAt' : bigint,
+  'notes' : Array<TechniqueNote>,
   'artist' : string,
   'chords' : Array<Chord>,
+  'readiness' : Readiness,
 }
 export interface SongInput {
   'title' : string,
   'lyrics' : string,
   'language' : Language,
+  'notes' : Array<TechniqueNote>,
   'artist' : string,
   'chords' : Array<Chord>,
   'baseVersion' : [] | [bigint],
+  'readiness' : Readiness,
+}
+export interface TechniqueNote {
+  'id' : bigint,
+  'kind' : NoteKind,
+  'text' : string,
+  'stageCue' : boolean,
 }
 export type UserRole = { 'admin' : null } |
   { 'user' : null } |

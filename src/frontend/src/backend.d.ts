@@ -83,16 +83,26 @@ export interface Song {
     language: Language;
     version: bigint;
     updatedAt: bigint;
+    notes: Array<TechniqueNote>;
     artist: string;
     chords: Array<Chord>;
+    readiness: Readiness;
 }
 export interface SongInput {
     title: string;
     lyrics: string;
     language: Language;
+    notes: Array<TechniqueNote>;
     artist: string;
     chords: Array<Chord>;
     baseVersion?: bigint;
+    readiness: Readiness;
+}
+export interface TechniqueNote {
+    id: bigint;
+    kind: NoteKind;
+    text: string;
+    stageCue: boolean;
 }
 export type Value = {
     __kind__: "int";
@@ -119,6 +129,17 @@ export enum Language {
     spanish = "spanish",
     french = "french",
     english = "english"
+}
+export enum NoteKind {
+    strumming = "strumming",
+    reminder = "reminder",
+    other = "other",
+    arpeggio = "arpeggio"
+}
+export enum Readiness {
+    rehearsing = "rehearsing",
+    learning = "learning",
+    readyToPerform = "readyToPerform"
 }
 export enum UserRole {
     admin = "admin",

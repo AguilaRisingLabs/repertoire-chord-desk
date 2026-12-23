@@ -1,14 +1,14 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-22T01:25:56.079Z",
+  "createdAt": "2026-12-23T22:33:44.492Z",
   "payload": {
     "actions": [
       {
         "name": "tap",
-        "summary": "tap link \"Cielo Rojo Los Lobos English\" in \"Cielo Rojo\"",
+        "summary": "tap link \"Cielo Rojo Los Lobos\" in \"Cielo Rojo\"",
         "target": {
           "role": "link",
-          "name": "Cielo Rojo Los Lobos English",
+          "name": "Cielo Rojo Los Lobos",
           "within": "Cielo Rojo"
         }
       }
@@ -29,9 +29,9 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Tapped the \"Cielo Rojo\" entry in the library; the app opened the Edit Song page at /songs/0 showing Title \"Cielo Rojo\", Artist \"Los Lobos\", Language English, and the lyrics \"Corazón, no llores más! / El cielo es rojo.\"",
+    "summary": "Tapped the \"Cielo Rojo\" song link in the library; the app opened its Edit Song page at /songs/1 showing Title \"Cielo Rojo\", Artist \"Los Lobos\", Language English, Readiness Learning, and the existing lyrics.",
     "startPath": "/",
-    "endPath": "/songs/0",
+    "endPath": "/songs/1",
     "endAnchors": [
       {
         "text": "Refine this entry"
@@ -78,22 +78,29 @@
         "name": "New Song"
       },
       {
-        "text": "Rio Claro"
+        "role": "button",
+        "name": "All",
+        "states": [
+          "pressed"
+        ]
       },
       {
-        "text": "Ana Paz"
+        "role": "button",
+        "name": "Learning"
+      },
+      {
+        "role": "button",
+        "name": "Rehearsing"
+      },
+      {
+        "role": "button",
+        "name": "Ready to perform"
       },
       {
         "text": "Luna Azul"
-      },
-      {
-        "text": "Marta Ruiz"
-      },
-      {
-        "text": "Cielo Rojo"
       }
     ],
-    "endWaitMs": 10714,
+    "endWaitMs": 11411,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

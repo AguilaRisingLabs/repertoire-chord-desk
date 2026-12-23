@@ -1,5 +1,7 @@
 /// Shared data contract for the private song library with anchored chord
-/// placement (features wi-song-library, wi-chord-editor).
+/// placement (features wi-song-library, wi-chord-editor) plus Stage 3
+/// readiness status and technique notes with stage cues
+/// (features cap-readiness, cap-technique-notes, cap-practice-view).
 ///
 /// This module is self-contained: it imports nothing and is safe to import from
 /// `main.mo`, `lib/*.mo`, and `mixins/*.mo`.
@@ -18,20 +20,40 @@
 ///   only the caller's own songs are ever returned or mutated.
 /// - `createSong` assigns a fresh `id`, sets `owner = caller`, stamps
 ///   `createdAt` and `updatedAt` with `Time.now()` (Int nanoseconds), stores the
-///   supplied `chords`, and sets `version = 0`. `baseVersion` is ignored on
-///   create.
-/// - `updateSong` replaces the editable fields (including `chords`) of the
-///   caller's own song, refreshes `updatedAt`, and increments `version` by one.
-///   It preserves `id`, `owner`, and `createdAt`. When `baseVersion` is
-///   non-null and does not equal the stored `version`, the write is rejected
-///   with `#staleVersion` and nothing changes (an earlier save cannot overwrite
-///   a newer edit). A null `baseVersion` on update is treated as an
-///   unconditional write.
+///   supplied `chords`, `readiness`, and `notes`, and sets `version = 0`.
+///   `baseVersion` is ignored on create. When the caller supplies an empty
+///   `readiness`/`notes` (i.e. the client omits them), the backend defaults
+///   `readiness` to `#learning` and `notes` to `[]`.
+/// - `updateSong` replaces the editable fields (including `chords`,
+///   `readiness`, and `notes`) of the caller's own song, refreshes `updatedAt`,
+///   and increments `version` by one. It preserves `id`, `owner`, and
+///   `createdAt`. When `baseVersion` is non-null and does not equal the stored
+///   `version`, the write is rejected with `#staleVersion` and nothing changes
+///   (an earlier save cannot overwrite a newer edit). A null `baseVersion` on
+///   update is treated as an unconditional write.
 /// - `listSongs` returns only the caller's songs.
 /// - `getSong` returns the caller's own song, or `null` when it does not exist
 ///   or is not owned by the caller.
-/// - `lyrics` is stored and returned verbatim: line breaks, accents, and
-///   punctuation are never trimmed or normalised.
+/// - `lyrics` is stored and returned verbatim: line breaks (including
+///   intentional blank lines), accents, and punctuation are never trimmed or
+///   normalised.
+///
+/// Stage 3 migration contract (enhanced migration chain):
+/// - Every existing Stage-2 song must be mapped to `readiness = #learning` and
+///   `notes = []`, preserving `lyrics`, `chords`, and `version` exactly. No
+///   existing field changes meaning.
+/// - `readiness` is a plain variant with `#learning` as the default for both
+///   existing and new songs.
+/// - `notes` is an ordered array: array order is the user's add order. Note
+///   `id`s are assigned by the frontend and are stable within a song; the
+///   backend stores them exactly as given (no renumbering, no reordering).
+///
+/// OQL row-mapping consequence:
+/// - The song entity's row projection (the `LanguageValue`-style helpers and
+///   the OQL entity adapter) must keep working with the two new fields. The
+///   develop task updates those helpers so `readiness` maps to a nullary
+///   variant column and `notes` maps to a nested/array column (or is omitted
+///   from the row projection) without breaking existing columns.
 module {
   /// Supported song languages.
   public type Language = {
@@ -71,6 +93,41 @@ module {
     orphaned : Bool;
   };
 
+  /// A song's practice readiness. `#learning` is the default for existing and
+  /// new songs.
+  public type Readiness = {
+    /// Still learning the song.
+    #learning;
+    /// Rehearsing; mostly known.
+    #rehearsing;
+    /// Ready to perform.
+    #readyToPerform;
+  };
+
+  /// The kind/label of a technique note.
+  public type NoteKind = {
+    #strumming;
+    #arpeggio;
+    #reminder;
+    #other;
+  };
+
+  /// A short free-text technique note attached to a song.
+  ///
+  /// Notes are ordered as the user adds them: the array order in
+  /// `Song.notes` is the display order. `id` is assigned by the frontend and is
+  /// stable within a song; the backend stores it as given.
+  public type TechniqueNote = {
+    /// Stable identifier of this note within its song, assigned by the client.
+    id : Nat;
+    /// The note text, stored verbatim.
+    text : Text;
+    /// Optional label for the note's kind.
+    kind : NoteKind;
+    /// True when this note is a Stage cue, shown prominently in Practice View.
+    stageCue : Bool;
+  };
+
   /// A persisted song owned by exactly one account.
   public type Song = {
     id : Nat;
@@ -84,6 +141,12 @@ module {
     /// Chords anchored to `lyrics`. Empty for songs created before chord
     /// support (Stage 1 songs load with `chords = []`).
     chords : [Chord];
+    /// Practice readiness. Songs created before Stage 3 load with
+    /// `readiness = #learning`.
+    readiness : Readiness;
+    /// Technique notes in the user's add order. Songs created before Stage 3
+    /// load with `notes = []`.
+    notes : [TechniqueNote];
     /// Monotonically increasing save version, starting at 0 for a new song and
     /// incremented on every successful update. Used to reject stale writes.
     version : Nat;
@@ -97,6 +160,12 @@ module {
     lyrics : Text;
     /// The full chord set for the song. Replaces the stored chords on update.
     chords : [Chord];
+    /// The song's readiness. Replaces the stored readiness on update; defaults
+    /// to `#learning` on create when the caller supplies it empty.
+    readiness : Readiness;
+    /// The full technique-note set for the song, in display order. Replaces the
+    /// stored notes on update; defaults to `[]` on create when empty.
+    notes : [TechniqueNote];
     /// The `version` the client last read, for optimistic concurrency on
     /// update. Null on create; null on update means an unconditional write.
     baseVersion : ?Nat;

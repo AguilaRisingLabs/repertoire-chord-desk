@@ -1,6 +1,7 @@
 import { AuthenticatedApp } from "@/components/InternetIdentity";
 import { Layout } from "@/components/Layout";
 import LibraryPage from "@/pages/LibraryPage";
+import PracticePage from "@/pages/PracticePage";
 import SongFormPage from "@/pages/SongFormPage";
 import {
   Outlet,
@@ -43,10 +44,17 @@ const editSongRoute = createRoute({
   component: SongFormPage,
 });
 
+const practiceRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/songs/$id/practice",
+  component: PracticePage,
+});
+
 const routeTree = rootRoute.addChildren([
   libraryRoute,
   newSongRoute,
   editSongRoute,
+  practiceRoute,
 ]);
 
 const router = createRouter({ routeTree });

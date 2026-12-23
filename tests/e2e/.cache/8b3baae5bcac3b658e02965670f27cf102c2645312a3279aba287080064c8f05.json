@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-22T20:49:33.163Z",
+  "createdAt": "2026-12-23T22:34:34.850Z",
   "payload": {
     "actions": [
       {
@@ -13,10 +13,10 @@
       },
       {
         "name": "tap",
-        "summary": "tap link \"Vuelve Test Ana Paz English\" in \"Vuelve Test\" (1 of 2)",
+        "summary": "tap link \"Vuelve Test Ana Paz\" in \"Vuelve Test\" (1 of 2)",
         "target": {
           "role": "link",
-          "name": "Vuelve Test Ana Paz English",
+          "name": "Vuelve Test Ana Paz",
           "within": "Vuelve Test",
           "position": {
             "index": 0,
@@ -41,9 +41,9 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Opened \"Vuelve Test\" from the Library; the app navigated to /songs/1 showing the Edit Song page with Title \"Vuelve Test\", Artist \"Ana Paz\", lyrics \"Vuela el viento / Vuelve, vuelve a casa.\" and the G chord (Chord G) present.",
+    "summary": "Opened the \"Vuelve Test\" song from the library; the app navigated to /songs/4 showing the Edit Song page with Title \"Vuelve Test\", Artist \"Ana Paz\", lyrics \"Vuela el viento / Vuelve, vuelve a casa.\" and the G chord chip.",
     "startPath": "/songs/new",
-    "endPath": "/songs/1",
+    "endPath": "/songs/4",
     "endAnchors": [
       {
         "text": "Refine this entry"
@@ -65,16 +65,16 @@
         "value": "Ana Paz"
       },
       {
-        "role": "button",
-        "name": "Chord G",
-        "text": "G"
-      },
-      {
         "role": "textbox",
         "name": "Lyrics",
         "text": "Vuela el viento Vuelve, vuelve a casa.",
         "placeholder": "Type or paste the lyrics here…",
         "value": "Vuela el viento Vuelve, vuelve a casa."
+      },
+      {
+        "role": "button",
+        "name": "Chord G",
+        "text": "G"
       }
     ],
     "goneAnchors": [
@@ -101,7 +101,7 @@
         "placeholder": "Type or paste the lyrics here…"
       }
     ],
-    "endWaitMs": 10701,
+    "endWaitMs": 10729,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

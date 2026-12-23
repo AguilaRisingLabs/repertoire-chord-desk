@@ -2,7 +2,7 @@ mixin () {
   public query func getApiDoc() : async Text {
     "# Song Library Backend\n" #
     "\n" #
-    "A private, per-account song library with anchored chord placement. Every song belongs to exactly one Internet Identity principal, and every song method is caller-scoped: a caller can only ever read or modify their own songs.\n" #
+    "A private, per-account song library with anchored chord placement, a practice readiness status, and technique notes with stage cues. Every song belongs to exactly one Internet Identity principal, and every song method is caller-scoped: a caller can only ever read or modify their own songs.\n" #
     "\n" #
     "## Authentication and identity\n" #
     "\n" #
@@ -14,11 +14,11 @@ mixin () {
     "\n" #
     "### `createSong(input : SongInput) : async Song`\n" #
     "\n" #
-    "Creates a song owned by the caller. `input` has `title` (required), `artist` (optional, may be empty), `language` (one of `english`, `spanish`, `portuguese`, `french`, `other`), `lyrics` (free text), `chords` (the initial chord set, may be empty), and `baseVersion` (ignored on create). A blank or whitespace-only `title` traps with `Song title is required`. On success the backend assigns a fresh `id`, sets `owner` to the caller, stamps `createdAt` and `updatedAt` with the current time in nanoseconds, stores the supplied `chords`, and sets `version = 0`. Returns the stored song.\n" #
+    "Creates a song owned by the caller. `input` has `title` (required), `artist` (optional, may be empty), `language` (one of `english`, `spanish`, `portuguese`, `french`, `other`), `lyrics` (free text), `chords` (the initial chord set, may be empty), `readiness` (one of `learning`, `rehearsing`, `readyToPerform`), `notes` (the initial technique-note set, may be empty), and `baseVersion` (ignored on create). A blank or whitespace-only `title` traps with `Song title is required`. On success the backend assigns a fresh `id`, sets `owner` to the caller, stamps `createdAt` and `updatedAt` with the current time in nanoseconds, stores the supplied `chords`, `readiness`, and `notes`, and sets `version = 0`. Returns the stored song.\n" #
     "\n" #
     "### `updateSong(id : Nat, input : SongInput) : async Song`\n" #
     "\n" #
-    "Replaces the editable fields (`title`, `artist`, `language`, `lyrics`, `chords`) of the caller's own song `id`, refreshes `updatedAt`, and increments `version` by one, preserving `id`, `owner`, and `createdAt`. Traps with `Song not found` when the caller has no song with that id (including another principal's song), and with `Song title is required` for a blank title. When `input.baseVersion` is non-null and does not equal the stored `version`, the write is rejected with `This song was changed elsewhere. Reload and try again.` and nothing changes, so an earlier save can never overwrite a newer edit. A null `baseVersion` is an unconditional write.\n" #
+    "Replaces the editable fields (`title`, `artist`, `language`, `lyrics`, `chords`, `readiness`, `notes`) of the caller's own song `id`, refreshes `updatedAt`, and increments `version` by one, preserving `id`, `owner`, and `createdAt`. Traps with `Song not found` when the caller has no song with that id (including another principal's song), and with `Song title is required` for a blank title. When `input.baseVersion` is non-null and does not equal the stored `version`, the write is rejected with `This song was changed elsewhere. Reload and try again.` and nothing changes, so an earlier save can never overwrite a newer edit. A null `baseVersion` is an unconditional write.\n" #
     "\n" #
     "### `listSongs() : async [Song]`\n" #
     "\n" #
@@ -30,7 +30,7 @@ mixin () {
     "\n" #
     "## Data model\n" #
     "\n" #
-    "`Song` = `{ id : Nat; title : Text; artist : Text; language : Language; lyrics : Text; owner : Principal; createdAt : Int; updatedAt : Int; chords : [Chord]; version : Nat }`. Timestamps are nanoseconds since the Unix epoch (signed `Int`). `lyrics` is stored and returned verbatim: line breaks, accents, and punctuation are preserved exactly.\n" #
+    "`Song` = `{ id : Nat; title : Text; artist : Text; language : Language; lyrics : Text; owner : Principal; createdAt : Int; updatedAt : Int; chords : [Chord]; readiness : Readiness; notes : [TechniqueNote]; version : Nat }`. Timestamps are nanoseconds since the Unix epoch (signed `Int`). `lyrics` is stored and returned verbatim: line breaks (including intentional blank lines), accents, and punctuation are preserved exactly.\n" #
     "\n" #
     "`Chord` = `{ id : Nat; symbol : Text; line : Nat; column : Nat; anchorText : Text; orphaned : Bool }`. Chords are anchored to lyric text, not to pixels, so they survive text inserted before them, line wrapping, and window resize:\n" #
     "\n" #
@@ -41,7 +41,18 @@ mixin () {
     "- `anchorText` is the short lyric substring the chord is attached to (the text starting at `column` on `line`). It is used to re-anchor the chord when text is inserted before it and to detect orphaning. It may be empty when the chord is at end-of-line or orphaned.\n" #
     "- `orphaned` is `true` when the lyric text carrying the chord was deleted. An orphaned chord is kept (never silently dropped) so the user can reposition it; the UI flags it as needing placement.\n" #
     "\n" #
-    "Songs created before chord support load with `chords = []` and `version = 0`.\n" #
+    "`Readiness` is a variant with exactly three values: `learning`, `rehearsing`, and `readyToPerform`. `learning` is the default for both existing and new songs.\n" #
+    "\n" #
+    "`TechniqueNote` = `{ id : Nat; text : Text; kind : NoteKind; stageCue : Bool }`:\n" #
+    "\n" #
+    "- `id` is a stable identifier of the note within its song, assigned by the client and stored as given (never renumbered).\n" #
+    "- `text` is the short free-text note, stored verbatim.\n" #
+    "- `kind` is the note's label: one of `strumming`, `arpeggio`, `reminder`, `other`.\n" #
+    "- `stageCue` is `true` when the note is a Stage cue, shown prominently in Practice View.\n" #
+    "\n" #
+    "`notes` is an ordered array: array order is the user's add order and is preserved exactly. The backend stores notes and their `stageCue` flags as given; it never reorders or renumbers them.\n" #
+    "\n" #
+    "Songs created before chord support load with `chords = []` and `version = 0`. Songs created before Stage 3 load with `readiness = learning` and `notes = []`, with their `lyrics`, `chords`, and `version` preserved exactly.\n" #
     "\n" #
     "## Errors and retry safety\n" #
     "\n" #
@@ -51,6 +62,6 @@ mixin () {
     "\n" #
     "## OQL\n" #
     "\n" #
-    "`schema()` and `execute(qJson)` expose the `song` entity scoped per user: a caller reads only their own songs through OQL, and anonymous callers read none."
+    "`schema()` and `execute(qJson)` expose the `song` entity scoped per user: a caller reads only their own songs through OQL, and anonymous callers read none. The `readiness` column is the readiness tag as text (`learning`, `rehearsing`, `readyToPerform`), and the `notes` column is the note texts joined by newlines."
   };
 };

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-23T22:54:54.281Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"Strum down on the chorus\" into textbox \"Note\"",
+        "target": {
+          "role": "textbox",
+          "name": "Note",
+          "placeholder": "e.g. Palm-mute the verse, open up on the chorus"
+        },
+        "value": "Strum down on the chorus"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Add note\"",
+        "target": {
+          "role": "button",
+          "name": "Add note"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "technique-notes-and-cues.e2e.ts::technique-notes-and-cues",
+      "targetId": "web",
+      "instructionDigest": "233976300aeee42e3d4242c836fb6bddcd64a11fbf5dbf04949bc0a68836601b",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Typed \"Strum down on the chorus\" into the Note field and pressed Add note; the technique notes list now shows the note (kind Other) with Edit/Remove/Stage cue controls, and the Note field is cleared.",
+    "startPath": "/songs/new",
+    "endPath": "/songs/new",
+    "endAnchors": [
+      {
+        "text": "Strum down on the chorus"
+      },
+      {
+        "role": "button",
+        "name": "Edit"
+      },
+      {
+        "role": "button",
+        "name": "Remove"
+      },
+      {
+        "text": "Stage cue"
+      },
+      {
+        "role": "listitem",
+        "name": "Strum down on the chorus Other Edit Remove Stage cue"
+      },
+      {
+        "role": "switch",
+        "name": "Stage cue"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "No technique notes yet."
+      },
+      {
+        "text": "Song saved."
+      }
+    ],
+    "endWaitMs": 10704,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

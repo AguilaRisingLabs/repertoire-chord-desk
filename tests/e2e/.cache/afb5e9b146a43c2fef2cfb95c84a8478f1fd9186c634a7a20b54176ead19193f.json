@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-22T22:11:29.559Z",
+  "createdAt": "2026-12-23T22:35:58.874Z",
   "payload": {
     "actions": [
       {
@@ -29,7 +29,7 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Signed in with Internet Identity; the library page now shows \"Your songs · 0\", a Sign out button, and New Song links.",
+    "summary": "Sign-in completed: the library page shows \"Your songs · 6\" with a Sign out button, confirming a signed-in session.",
     "startPath": "/",
     "endPath": "/",
     "endAnchors": [
@@ -41,7 +41,7 @@
         "name": "Sign out"
       },
       {
-        "text": "Your songs · 0"
+        "text": "Your songs · 6"
       },
       {
         "role": "heading",
@@ -52,15 +52,18 @@
         "name": "New Song"
       },
       {
-        "text": "No songs yet. Add your first song."
+        "text": "Readiness"
       },
       {
-        "role": "link",
-        "name": "caffeine.ai"
+        "role": "button",
+        "name": "All",
+        "states": [
+          "pressed"
+        ]
       },
       {
-        "role": "link",
-        "name": "Repertoire Desk"
+        "role": "button",
+        "name": "Learning"
       }
     ],
     "goneAnchors": [
@@ -80,7 +83,7 @@
         "name": "Sign in"
       }
     ],
-    "endWaitMs": 20853,
+    "endWaitMs": 10147,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

@@ -132,16 +132,26 @@ export interface Song {
     language: Language;
     version: bigint;
     updatedAt: bigint;
+    notes: Array<TechniqueNote>;
     artist: string;
     chords: Array<Chord>;
+    readiness: Readiness;
 }
 export interface SongInput {
     title: string;
     lyrics: string;
     language: Language;
+    notes: Array<TechniqueNote>;
     artist: string;
     chords: Array<Chord>;
     baseVersion?: bigint;
+    readiness: Readiness;
+}
+export interface TechniqueNote {
+    id: bigint;
+    kind: NoteKind;
+    text: string;
+    stageCue: boolean;
 }
 export type Value = {
     __kind__: "int";
@@ -169,6 +179,17 @@ export enum Language {
     french = "french",
     english = "english"
 }
+export enum NoteKind {
+    strumming = "strumming",
+    reminder = "reminder",
+    other = "other",
+    arpeggio = "arpeggio"
+}
+export enum Readiness {
+    rehearsing = "rehearsing",
+    learning = "learning",
+    readyToPerform = "readyToPerform"
+}
 export enum UserRole {
     admin = "admin",
     user = "user",
@@ -189,7 +210,7 @@ export interface backendInterface {
     schema(): Promise<string>;
     updateSong(id: bigint, input: SongInput): Promise<Song>;
 }
-import type { Cell as _Cell, Chord as _Chord, Error as _Error, Language as _Language, Result as _Result, Result__1 as _Result__1, Song as _Song, SongInput as _SongInput, UserRole as _UserRole, Value as _Value } from "./declarations/backend.did.d.ts";
+import type { Cell as _Cell, Chord as _Chord, Error as _Error, Language as _Language, NoteKind as _NoteKind, Readiness as _Readiness, Result as _Result, Result__1 as _Result__1, Song as _Song, SongInput as _SongInput, TechniqueNote as _TechniqueNote, UserRole as _UserRole, Value as _Value } from "./declarations/backend.did.d.ts";
 export class Backend implements backendInterface {
     constructor(private actor: ActorSubclass<_SERVICE>, private _uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, private _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, private processError?: (error: unknown) => never){}
     async _initialize_access_control(): Promise<void> {
@@ -252,28 +273,28 @@ export class Backend implements backendInterface {
         if (this.processError) {
             try {
                 const result = await this.actor.createSong(to_candid_SongInput_n6(this._uploadFile, this._downloadFile, arg0));
-                return from_candid_Song_n9(this._uploadFile, this._downloadFile, result);
+                return from_candid_Song_n14(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.createSong(to_candid_SongInput_n6(this._uploadFile, this._downloadFile, arg0));
-            return from_candid_Song_n9(this._uploadFile, this._downloadFile, result);
+            return from_candid_Song_n14(this._uploadFile, this._downloadFile, result);
         }
     }
     async execute(arg0: string): Promise<Result> {
         if (this.processError) {
             try {
                 const result = await this.actor.execute(arg0);
-                return from_candid_Result_n12(this._uploadFile, this._downloadFile, result);
+                return from_candid_Result_n22(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.execute(arg0);
-            return from_candid_Result_n12(this._uploadFile, this._downloadFile, result);
+            return from_candid_Result_n22(this._uploadFile, this._downloadFile, result);
         }
     }
     async getApiDoc(): Promise<string> {
@@ -294,28 +315,28 @@ export class Backend implements backendInterface {
         if (this.processError) {
             try {
                 const result = await this.actor.getCallerUserRole();
-                return from_candid_UserRole_n20(this._uploadFile, this._downloadFile, result);
+                return from_candid_UserRole_n30(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.getCallerUserRole();
-            return from_candid_UserRole_n20(this._uploadFile, this._downloadFile, result);
+            return from_candid_UserRole_n30(this._uploadFile, this._downloadFile, result);
         }
     }
     async getSong(arg0: bigint): Promise<Song | null> {
         if (this.processError) {
             try {
                 const result = await this.actor.getSong(arg0);
-                return from_candid_opt_n21(this._uploadFile, this._downloadFile, result);
+                return from_candid_opt_n31(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.getSong(arg0);
-            return from_candid_opt_n21(this._uploadFile, this._downloadFile, result);
+            return from_candid_opt_n31(this._uploadFile, this._downloadFile, result);
         }
     }
     async isCallerAdmin(): Promise<boolean> {
@@ -336,14 +357,14 @@ export class Backend implements backendInterface {
         if (this.processError) {
             try {
                 const result = await this.actor.listSongs();
-                return from_candid_vec_n22(this._uploadFile, this._downloadFile, result);
+                return from_candid_vec_n32(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.listSongs();
-            return from_candid_vec_n22(this._uploadFile, this._downloadFile, result);
+            return from_candid_vec_n32(this._uploadFile, this._downloadFile, result);
         }
     }
     async schema(): Promise<string> {
@@ -364,45 +385,54 @@ export class Backend implements backendInterface {
         if (this.processError) {
             try {
                 const result = await this.actor.updateSong(arg0, to_candid_SongInput_n6(this._uploadFile, this._downloadFile, arg1));
-                return from_candid_Song_n9(this._uploadFile, this._downloadFile, result);
+                return from_candid_Song_n14(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
             const result = await this.actor.updateSong(arg0, to_candid_SongInput_n6(this._uploadFile, this._downloadFile, arg1));
-            return from_candid_Song_n9(this._uploadFile, this._downloadFile, result);
+            return from_candid_Song_n14(this._uploadFile, this._downloadFile, result);
         }
     }
 }
-function from_candid_Cell_n16(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Cell): Cell {
-    return from_candid_record_n17(_uploadFile, _downloadFile, value);
+function from_candid_Cell_n26(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Cell): Cell {
+    return from_candid_record_n27(_uploadFile, _downloadFile, value);
 }
 function from_candid_Error_n3(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Error): Error_ {
     return from_candid_variant_n4(_uploadFile, _downloadFile, value);
 }
-function from_candid_Language_n11(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Language): Language {
+function from_candid_Language_n16(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Language): Language {
     return has_variant_tag(value, "other") ? Language.other : has_variant_tag(value, "portuguese") ? Language.portuguese : has_variant_tag(value, "spanish") ? Language.spanish : has_variant_tag(value, "french") ? Language.french : has_variant_tag(value, "english") ? Language.english : value;
+}
+function from_candid_NoteKind_n20(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _NoteKind): NoteKind {
+    return has_variant_tag(value, "strumming") ? NoteKind.strumming : has_variant_tag(value, "reminder") ? NoteKind.reminder : has_variant_tag(value, "other") ? NoteKind.other : has_variant_tag(value, "arpeggio") ? NoteKind.arpeggio : value;
+}
+function from_candid_Readiness_n21(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Readiness): Readiness {
+    return has_variant_tag(value, "rehearsing") ? Readiness.rehearsing : has_variant_tag(value, "learning") ? Readiness.learning : has_variant_tag(value, "readyToPerform") ? Readiness.readyToPerform : value;
 }
 function from_candid_Result__1_n1(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Result__1): Result__1 {
     return from_candid_variant_n2(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_n12(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Result): Result {
-    return from_candid_record_n13(_uploadFile, _downloadFile, value);
+function from_candid_Result_n22(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Result): Result {
+    return from_candid_record_n23(_uploadFile, _downloadFile, value);
 }
-function from_candid_Song_n9(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Song): Song {
-    return from_candid_record_n10(_uploadFile, _downloadFile, value);
+function from_candid_Song_n14(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Song): Song {
+    return from_candid_record_n15(_uploadFile, _downloadFile, value);
 }
-function from_candid_UserRole_n20(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _UserRole): UserRole {
+function from_candid_TechniqueNote_n18(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _TechniqueNote): TechniqueNote {
+    return from_candid_record_n19(_uploadFile, _downloadFile, value);
+}
+function from_candid_UserRole_n30(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _UserRole): UserRole {
     return has_variant_tag(value, "admin") ? UserRole.admin : has_variant_tag(value, "user") ? UserRole.user : has_variant_tag(value, "guest") ? UserRole.guest : value;
 }
-function from_candid_Value_n18(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Value): Value {
-    return from_candid_variant_n19(_uploadFile, _downloadFile, value);
+function from_candid_Value_n28(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Value): Value {
+    return from_candid_variant_n29(_uploadFile, _downloadFile, value);
 }
-function from_candid_opt_n21(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_Song]): Song | null {
-    return value.length === 0 ? null : from_candid_Song_n9(_uploadFile, _downloadFile, value[0]);
+function from_candid_opt_n31(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_Song]): Song | null {
+    return value.length === 0 ? null : from_candid_Song_n14(_uploadFile, _downloadFile, value[0]);
 }
-function from_candid_record_n10(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function from_candid_record_n15(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     id: bigint;
     title: string;
     lyrics: string;
@@ -411,8 +441,10 @@ function from_candid_record_n10(_uploadFile: (file: ExternalBlob) => Promise<Uin
     language: _Language;
     version: bigint;
     updatedAt: bigint;
+    notes: Array<_TechniqueNote>;
     artist: string;
     chords: Array<_Chord>;
+    readiness: _Readiness;
 }): {
     id: bigint;
     title: string;
@@ -422,8 +454,10 @@ function from_candid_record_n10(_uploadFile: (file: ExternalBlob) => Promise<Uin
     language: Language;
     version: bigint;
     updatedAt: bigint;
+    notes: Array<TechniqueNote>;
     artist: string;
     chords: Array<Chord>;
+    readiness: Readiness;
 } {
     return {
         id: value.id,
@@ -431,14 +465,34 @@ function from_candid_record_n10(_uploadFile: (file: ExternalBlob) => Promise<Uin
         lyrics: value.lyrics,
         owner: value.owner,
         createdAt: value.createdAt,
-        language: from_candid_Language_n11(_uploadFile, _downloadFile, value.language),
+        language: from_candid_Language_n16(_uploadFile, _downloadFile, value.language),
         version: value.version,
         updatedAt: value.updatedAt,
+        notes: from_candid_vec_n17(_uploadFile, _downloadFile, value.notes),
         artist: value.artist,
-        chords: value.chords
+        chords: value.chords,
+        readiness: from_candid_Readiness_n21(_uploadFile, _downloadFile, value.readiness)
     };
 }
-function from_candid_record_n13(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function from_candid_record_n19(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    id: bigint;
+    kind: _NoteKind;
+    text: string;
+    stageCue: boolean;
+}): {
+    id: bigint;
+    kind: NoteKind;
+    text: string;
+    stageCue: boolean;
+} {
+    return {
+        id: value.id,
+        kind: from_candid_NoteKind_n20(_uploadFile, _downloadFile, value.kind),
+        text: value.text,
+        stageCue: value.stageCue
+    };
+}
+function from_candid_record_n23(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     hasMore: boolean;
     rows: Array<Array<_Cell>>;
 }): {
@@ -447,10 +501,10 @@ function from_candid_record_n13(_uploadFile: (file: ExternalBlob) => Promise<Uin
 } {
     return {
         hasMore: value.hasMore,
-        rows: from_candid_vec_n14(_uploadFile, _downloadFile, value.rows)
+        rows: from_candid_vec_n24(_uploadFile, _downloadFile, value.rows)
     };
 }
-function from_candid_record_n17(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function from_candid_record_n27(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     value: _Value;
     name: string;
 }): {
@@ -458,11 +512,30 @@ function from_candid_record_n17(_uploadFile: (file: ExternalBlob) => Promise<Uin
     name: string;
 } {
     return {
-        value: from_candid_Value_n18(_uploadFile, _downloadFile, value.value),
+        value: from_candid_Value_n28(_uploadFile, _downloadFile, value.value),
         name: value.name
     };
 }
-function from_candid_variant_n19(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+function from_candid_variant_n2(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    ok: null;
+} | {
+    err: _Error;
+}): {
+    __kind__: "ok";
+    ok: null;
+} | {
+    __kind__: "err";
+    err: Error_;
+} {
+    return has_variant_tag(value, "ok") ? {
+        __kind__: "ok",
+        ok: value.ok
+    } : has_variant_tag(value, "err") ? {
+        __kind__: "err",
+        err: from_candid_Error_n3(_uploadFile, _downloadFile, value.err)
+    } : value;
+}
+function from_candid_variant_n29(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     int: bigint;
 } | {
     nat: bigint;
@@ -511,25 +584,6 @@ function from_candid_variant_n19(_uploadFile: (file: ExternalBlob) => Promise<Ui
     } : has_variant_tag(value, "text") ? {
         __kind__: "text",
         text: value.text
-    } : value;
-}
-function from_candid_variant_n2(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
-    ok: null;
-} | {
-    err: _Error;
-}): {
-    __kind__: "ok";
-    ok: null;
-} | {
-    __kind__: "err";
-    err: Error_;
-} {
-    return has_variant_tag(value, "ok") ? {
-        __kind__: "ok",
-        ok: value.ok
-    } : has_variant_tag(value, "err") ? {
-        __kind__: "err",
-        err: from_candid_Error_n3(_uploadFile, _downloadFile, value.err)
     } : value;
 }
 function from_candid_variant_n4(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
@@ -641,14 +695,17 @@ function from_candid_variant_n4(_uploadFile: (file: ExternalBlob) => Promise<Uin
         FrontendOriginMismatch: value.FrontendOriginMismatch
     } : value;
 }
-function from_candid_vec_n14(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<Array<_Cell>>): Array<Array<Cell>> {
-    return value.map((x)=>from_candid_vec_n15(_uploadFile, _downloadFile, x));
+function from_candid_vec_n17(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_TechniqueNote>): Array<TechniqueNote> {
+    return value.map((x)=>from_candid_TechniqueNote_n18(_uploadFile, _downloadFile, x));
 }
-function from_candid_vec_n15(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Cell>): Array<Cell> {
-    return value.map((x)=>from_candid_Cell_n16(_uploadFile, _downloadFile, x));
+function from_candid_vec_n24(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<Array<_Cell>>): Array<Array<Cell>> {
+    return value.map((x)=>from_candid_vec_n25(_uploadFile, _downloadFile, x));
 }
-function from_candid_vec_n22(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Song>): Array<Song> {
-    return value.map((x)=>from_candid_Song_n9(_uploadFile, _downloadFile, x));
+function from_candid_vec_n25(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Cell>): Array<Cell> {
+    return value.map((x)=>from_candid_Cell_n26(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n32(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Song>): Array<Song> {
+    return value.map((x)=>from_candid_Song_n14(_uploadFile, _downloadFile, x));
 }
 function to_candid_Language_n8(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Language): _Language {
     return value == Language.other ? {
@@ -663,8 +720,31 @@ function to_candid_Language_n8(_uploadFile: (file: ExternalBlob) => Promise<Uint
         english: null
     } : value;
 }
+function to_candid_NoteKind_n12(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: NoteKind): _NoteKind {
+    return value == NoteKind.strumming ? {
+        strumming: null
+    } : value == NoteKind.reminder ? {
+        reminder: null
+    } : value == NoteKind.other ? {
+        other: null
+    } : value == NoteKind.arpeggio ? {
+        arpeggio: null
+    } : value;
+}
+function to_candid_Readiness_n13(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Readiness): _Readiness {
+    return value == Readiness.rehearsing ? {
+        rehearsing: null
+    } : value == Readiness.learning ? {
+        learning: null
+    } : value == Readiness.readyToPerform ? {
+        readyToPerform: null
+    } : value;
+}
 function to_candid_SongInput_n6(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: SongInput): _SongInput {
     return to_candid_record_n7(_uploadFile, _downloadFile, value);
+}
+function to_candid_TechniqueNote_n10(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: TechniqueNote): _TechniqueNote {
+    return to_candid_record_n11(_uploadFile, _downloadFile, value);
 }
 function to_candid_UserRole_n5(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: UserRole): _UserRole {
     return value == UserRole.admin ? {
@@ -675,29 +755,56 @@ function to_candid_UserRole_n5(_uploadFile: (file: ExternalBlob) => Promise<Uint
         guest: null
     } : value;
 }
+function to_candid_record_n11(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    id: bigint;
+    kind: NoteKind;
+    text: string;
+    stageCue: boolean;
+}): {
+    id: bigint;
+    kind: _NoteKind;
+    text: string;
+    stageCue: boolean;
+} {
+    return {
+        id: value.id,
+        kind: to_candid_NoteKind_n12(_uploadFile, _downloadFile, value.kind),
+        text: value.text,
+        stageCue: value.stageCue
+    };
+}
 function to_candid_record_n7(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
     title: string;
     lyrics: string;
     language: Language;
+    notes: Array<TechniqueNote>;
     artist: string;
     chords: Array<Chord>;
     baseVersion?: bigint;
+    readiness: Readiness;
 }): {
     title: string;
     lyrics: string;
     language: _Language;
+    notes: Array<_TechniqueNote>;
     artist: string;
     chords: Array<_Chord>;
     baseVersion: [] | [bigint];
+    readiness: _Readiness;
 } {
     return {
         title: value.title,
         lyrics: value.lyrics,
         language: to_candid_Language_n8(_uploadFile, _downloadFile, value.language),
+        notes: to_candid_vec_n9(_uploadFile, _downloadFile, value.notes),
         artist: value.artist,
         chords: value.chords,
-        baseVersion: value.baseVersion != null ? candid_some(value.baseVersion) : candid_none()
+        baseVersion: value.baseVersion != null ? candid_some(value.baseVersion) : candid_none(),
+        readiness: to_candid_Readiness_n13(_uploadFile, _downloadFile, value.readiness)
     };
+}
+function to_candid_vec_n9(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<TechniqueNote>): Array<_TechniqueNote> {
+    return value.map((x)=>to_candid_TechniqueNote_n10(_uploadFile, _downloadFile, x));
 }
 export interface CreateActorOptions {
     agent?: Agent;

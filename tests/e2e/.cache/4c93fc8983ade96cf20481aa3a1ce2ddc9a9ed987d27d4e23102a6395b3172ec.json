@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-22T20:45:52.408Z",
+  "createdAt": "2026-12-23T22:35:09.909Z",
   "payload": {
     "actions": [
       {
@@ -12,12 +12,22 @@
         }
       },
       {
-        "name": "tap",
-        "summary": "tap link \"Corazón Test Ana Paz English\" in \"Corazón Test\"",
-        "target": {
-          "role": "link",
-          "name": "Corazón Test Ana Paz English",
-          "within": "Corazón Test"
+        "name": "tapAt",
+        "summary": "tap the point (367, 300) on node \"Corazón Test\"",
+        "point": {
+          "x": 367,
+          "y": 300
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "within": {
+          "target": {
+            "text": "Corazón Test"
+          },
+          "fx": 0.1601,
+          "fy": 0.4286
         }
       }
     ],
@@ -37,9 +47,9 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Opened \"Corazón Test\" from the Library; the app navigated to /songs/2 showing the Edit Song page with Title \"Corazón Test\", Artist \"Ana Paz\", and lyrics value \"Corazón, no llores más!\\n\\nEl cielo es rojo.\" (blank line preserved).",
+    "summary": "Opened \"Corazón Test\" from the Library; the app navigated to /songs/5 showing the Edit Song page with Title \"Corazón Test\", Artist \"Ana Paz\", and lyrics value \"Corazón, no llores más!\\n\\nEl cielo es rojo.\" (blank line preserved).",
     "startPath": "/songs/new",
-    "endPath": "/songs/2",
+    "endPath": "/songs/5",
     "endAnchors": [
       {
         "text": "Refine this entry"
@@ -92,7 +102,7 @@
         "placeholder": "Type or paste the lyrics here…"
       }
     ],
-    "endWaitMs": 10676,
+    "endWaitMs": 10962,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

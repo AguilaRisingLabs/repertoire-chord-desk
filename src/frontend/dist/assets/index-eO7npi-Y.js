@@ -37739,12 +37739,43 @@ var Music = createLucideIcon("music", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Pause = createLucideIcon("pause", [["rect", {
+	x: "14",
+	y: "4",
+	width: "4",
+	height: "16",
+	rx: "1",
+	key: "zuxfzm"
+}], ["rect", {
+	x: "6",
+	y: "4",
+	width: "4",
+	height: "16",
+	rx: "1",
+	key: "1okwgv"
+}]]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Pencil = createLucideIcon("pencil", [["path", {
 	d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
 	key: "1a8usu"
 }], ["path", {
 	d: "m15 5 4 4",
 	key: "1mk7zo"
+}]]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Play = createLucideIcon("play", [["polygon", {
+	points: "6 3 20 12 6 21 6 3",
+	key: "1oa8hb"
 }]]);
 /**
 * @license lucide-react v0.511.0 - ISC
@@ -40482,6 +40513,17 @@ var Language$1 = Variant({
 	"french": Null,
 	"english": Null
 });
+var TechniqueNote = Record({
+	"id": Nat,
+	"kind": Variant({
+		"strumming": Null,
+		"reminder": Null,
+		"other": Null,
+		"arpeggio": Null
+	}),
+	"text": Text,
+	"stageCue": Bool
+});
 var Chord = Record({
 	"id": Nat,
 	"orphaned": Bool,
@@ -40490,13 +40532,20 @@ var Chord = Record({
 	"column": Nat,
 	"symbol": Text
 });
+var Readiness$1 = Variant({
+	"rehearsing": Null,
+	"learning": Null,
+	"readyToPerform": Null
+});
 var SongInput = Record({
 	"title": Text,
 	"lyrics": Text,
 	"language": Language$1,
+	"notes": Vec(TechniqueNote),
 	"artist": Text,
 	"chords": Vec(Chord),
-	"baseVersion": Opt(Nat)
+	"baseVersion": Opt(Nat),
+	"readiness": Readiness$1
 });
 var Song = Record({
 	"id": Nat,
@@ -40507,8 +40556,10 @@ var Song = Record({
 	"language": Language$1,
 	"version": Nat,
 	"updatedAt": Int,
+	"notes": Vec(TechniqueNote),
 	"artist": Text,
-	"chords": Vec(Chord)
+	"chords": Vec(Chord),
+	"readiness": Readiness$1
 });
 var Result = Record({
 	"hasMore": Bool,
@@ -40577,6 +40628,18 @@ var idlFactory = ({ IDL }) => {
 		"french": IDL.Null,
 		"english": IDL.Null
 	});
+	const NoteKind = IDL.Variant({
+		"strumming": IDL.Null,
+		"reminder": IDL.Null,
+		"other": IDL.Null,
+		"arpeggio": IDL.Null
+	});
+	const TechniqueNote = IDL.Record({
+		"id": IDL.Nat,
+		"kind": NoteKind,
+		"text": IDL.Text,
+		"stageCue": IDL.Bool
+	});
 	const Chord = IDL.Record({
 		"id": IDL.Nat,
 		"orphaned": IDL.Bool,
@@ -40585,13 +40648,20 @@ var idlFactory = ({ IDL }) => {
 		"column": IDL.Nat,
 		"symbol": IDL.Text
 	});
+	const Readiness = IDL.Variant({
+		"rehearsing": IDL.Null,
+		"learning": IDL.Null,
+		"readyToPerform": IDL.Null
+	});
 	const SongInput = IDL.Record({
 		"title": IDL.Text,
 		"lyrics": IDL.Text,
 		"language": Language,
+		"notes": IDL.Vec(TechniqueNote),
 		"artist": IDL.Text,
 		"chords": IDL.Vec(Chord),
-		"baseVersion": IDL.Opt(IDL.Nat)
+		"baseVersion": IDL.Opt(IDL.Nat),
+		"readiness": Readiness
 	});
 	const Song = IDL.Record({
 		"id": IDL.Nat,
@@ -40602,8 +40672,10 @@ var idlFactory = ({ IDL }) => {
 		"language": Language,
 		"version": IDL.Nat,
 		"updatedAt": IDL.Int,
+		"notes": IDL.Vec(TechniqueNote),
 		"artist": IDL.Text,
-		"chords": IDL.Vec(Chord)
+		"chords": IDL.Vec(Chord),
+		"readiness": Readiness
 	});
 	const Value = IDL.Variant({
 		"int": IDL.Int,
@@ -40655,6 +40727,19 @@ var Language = /* @__PURE__ */ function(Language) {
 	Language["french"] = "french";
 	Language["english"] = "english";
 	return Language;
+}({});
+var NoteKind = /* @__PURE__ */ function(NoteKind) {
+	NoteKind["strumming"] = "strumming";
+	NoteKind["reminder"] = "reminder";
+	NoteKind["other"] = "other";
+	NoteKind["arpeggio"] = "arpeggio";
+	return NoteKind;
+}({});
+var Readiness = /* @__PURE__ */ function(Readiness) {
+	Readiness["rehearsing"] = "rehearsing";
+	Readiness["learning"] = "learning";
+	Readiness["readyToPerform"] = "readyToPerform";
+	return Readiness;
 }({});
 var Backend = class {
 	actor;
@@ -40710,27 +40795,27 @@ var Backend = class {
 	async createSong(arg0) {
 		if (this.processError) try {
 			const result = await this.actor.createSong(to_candid_SongInput_n6(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Song_n9(this._uploadFile, this._downloadFile, result);
+			return from_candid_Song_n14(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.createSong(to_candid_SongInput_n6(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Song_n9(this._uploadFile, this._downloadFile, result);
+			return from_candid_Song_n14(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async execute(arg0) {
 		if (this.processError) try {
 			const result = await this.actor.execute(arg0);
-			return from_candid_Result_n12(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_n22(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.execute(arg0);
-			return from_candid_Result_n12(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_n22(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async getApiDoc() {
@@ -40745,27 +40830,27 @@ var Backend = class {
 	async getCallerUserRole() {
 		if (this.processError) try {
 			const result = await this.actor.getCallerUserRole();
-			return from_candid_UserRole_n20(this._uploadFile, this._downloadFile, result);
+			return from_candid_UserRole_n30(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.getCallerUserRole();
-			return from_candid_UserRole_n20(this._uploadFile, this._downloadFile, result);
+			return from_candid_UserRole_n30(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async getSong(arg0) {
 		if (this.processError) try {
 			const result = await this.actor.getSong(arg0);
-			return from_candid_opt_n21(this._uploadFile, this._downloadFile, result);
+			return from_candid_opt_n31(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.getSong(arg0);
-			return from_candid_opt_n21(this._uploadFile, this._downloadFile, result);
+			return from_candid_opt_n31(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async isCallerAdmin() {
@@ -40780,14 +40865,14 @@ var Backend = class {
 	async listSongs() {
 		if (this.processError) try {
 			const result = await this.actor.listSongs();
-			return from_candid_vec_n22(this._uploadFile, this._downloadFile, result);
+			return from_candid_vec_n32(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.listSongs();
-			return from_candid_vec_n22(this._uploadFile, this._downloadFile, result);
+			return from_candid_vec_n32(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async schema() {
@@ -40802,71 +40887,99 @@ var Backend = class {
 	async updateSong(arg0, arg1) {
 		if (this.processError) try {
 			const result = await this.actor.updateSong(arg0, to_candid_SongInput_n6(this._uploadFile, this._downloadFile, arg1));
-			return from_candid_Song_n9(this._uploadFile, this._downloadFile, result);
+			return from_candid_Song_n14(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.updateSong(arg0, to_candid_SongInput_n6(this._uploadFile, this._downloadFile, arg1));
-			return from_candid_Song_n9(this._uploadFile, this._downloadFile, result);
+			return from_candid_Song_n14(this._uploadFile, this._downloadFile, result);
 		}
 	}
 };
-function from_candid_Cell_n16(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n17(_uploadFile, _downloadFile, value);
+function from_candid_Cell_n26(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n27(_uploadFile, _downloadFile, value);
 }
 function from_candid_Error_n3(_uploadFile, _downloadFile, value) {
 	return from_candid_variant_n4(_uploadFile, _downloadFile, value);
 }
-function from_candid_Language_n11(_uploadFile, _downloadFile, value) {
+function from_candid_Language_n16(_uploadFile, _downloadFile, value) {
 	return has_variant_tag(value, "other") ? "other" : has_variant_tag(value, "portuguese") ? "portuguese" : has_variant_tag(value, "spanish") ? "spanish" : has_variant_tag(value, "french") ? "french" : has_variant_tag(value, "english") ? "english" : value;
+}
+function from_candid_NoteKind_n20(_uploadFile, _downloadFile, value) {
+	return has_variant_tag(value, "strumming") ? "strumming" : has_variant_tag(value, "reminder") ? "reminder" : has_variant_tag(value, "other") ? "other" : has_variant_tag(value, "arpeggio") ? "arpeggio" : value;
+}
+function from_candid_Readiness_n21(_uploadFile, _downloadFile, value) {
+	return has_variant_tag(value, "rehearsing") ? "rehearsing" : has_variant_tag(value, "learning") ? "learning" : has_variant_tag(value, "readyToPerform") ? "readyToPerform" : value;
 }
 function from_candid_Result__1_n1(_uploadFile, _downloadFile, value) {
 	return from_candid_variant_n2(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_n12(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n13(_uploadFile, _downloadFile, value);
+function from_candid_Result_n22(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n23(_uploadFile, _downloadFile, value);
 }
-function from_candid_Song_n9(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n10(_uploadFile, _downloadFile, value);
+function from_candid_Song_n14(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n15(_uploadFile, _downloadFile, value);
 }
-function from_candid_UserRole_n20(_uploadFile, _downloadFile, value) {
+function from_candid_TechniqueNote_n18(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n19(_uploadFile, _downloadFile, value);
+}
+function from_candid_UserRole_n30(_uploadFile, _downloadFile, value) {
 	return has_variant_tag(value, "admin") ? "admin" : has_variant_tag(value, "user") ? "user" : has_variant_tag(value, "guest") ? "guest" : value;
 }
-function from_candid_Value_n18(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n19(_uploadFile, _downloadFile, value);
+function from_candid_Value_n28(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n29(_uploadFile, _downloadFile, value);
 }
-function from_candid_opt_n21(_uploadFile, _downloadFile, value) {
-	return value.length === 0 ? null : from_candid_Song_n9(_uploadFile, _downloadFile, value[0]);
+function from_candid_opt_n31(_uploadFile, _downloadFile, value) {
+	return value.length === 0 ? null : from_candid_Song_n14(_uploadFile, _downloadFile, value[0]);
 }
-function from_candid_record_n10(_uploadFile, _downloadFile, value) {
+function from_candid_record_n15(_uploadFile, _downloadFile, value) {
 	return {
 		id: value.id,
 		title: value.title,
 		lyrics: value.lyrics,
 		owner: value.owner,
 		createdAt: value.createdAt,
-		language: from_candid_Language_n11(_uploadFile, _downloadFile, value.language),
+		language: from_candid_Language_n16(_uploadFile, _downloadFile, value.language),
 		version: value.version,
 		updatedAt: value.updatedAt,
+		notes: from_candid_vec_n17(_uploadFile, _downloadFile, value.notes),
 		artist: value.artist,
-		chords: value.chords
+		chords: value.chords,
+		readiness: from_candid_Readiness_n21(_uploadFile, _downloadFile, value.readiness)
 	};
 }
-function from_candid_record_n13(_uploadFile, _downloadFile, value) {
+function from_candid_record_n19(_uploadFile, _downloadFile, value) {
+	return {
+		id: value.id,
+		kind: from_candid_NoteKind_n20(_uploadFile, _downloadFile, value.kind),
+		text: value.text,
+		stageCue: value.stageCue
+	};
+}
+function from_candid_record_n23(_uploadFile, _downloadFile, value) {
 	return {
 		hasMore: value.hasMore,
-		rows: from_candid_vec_n14(_uploadFile, _downloadFile, value.rows)
+		rows: from_candid_vec_n24(_uploadFile, _downloadFile, value.rows)
 	};
 }
-function from_candid_record_n17(_uploadFile, _downloadFile, value) {
+function from_candid_record_n27(_uploadFile, _downloadFile, value) {
 	return {
-		value: from_candid_Value_n18(_uploadFile, _downloadFile, value.value),
+		value: from_candid_Value_n28(_uploadFile, _downloadFile, value.value),
 		name: value.name
 	};
 }
-function from_candid_variant_n19(_uploadFile, _downloadFile, value) {
+function from_candid_variant_n2(_uploadFile, _downloadFile, value) {
+	return has_variant_tag(value, "ok") ? {
+		__kind__: "ok",
+		ok: value.ok
+	} : has_variant_tag(value, "err") ? {
+		__kind__: "err",
+		err: from_candid_Error_n3(_uploadFile, _downloadFile, value.err)
+	} : value;
+}
+function from_candid_variant_n29(_uploadFile, _downloadFile, value) {
 	return has_variant_tag(value, "int") ? {
 		__kind__: "int",
 		int: value.int
@@ -40885,15 +40998,6 @@ function from_candid_variant_n19(_uploadFile, _downloadFile, value) {
 	} : has_variant_tag(value, "text") ? {
 		__kind__: "text",
 		text: value.text
-	} : value;
-}
-function from_candid_variant_n2(_uploadFile, _downloadFile, value) {
-	return has_variant_tag(value, "ok") ? {
-		__kind__: "ok",
-		ok: value.ok
-	} : has_variant_tag(value, "err") ? {
-		__kind__: "err",
-		err: from_candid_Error_n3(_uploadFile, _downloadFile, value.err)
 	} : value;
 }
 function from_candid_variant_n4(_uploadFile, _downloadFile, value) {
@@ -40929,33 +41033,58 @@ function from_candid_variant_n4(_uploadFile, _downloadFile, value) {
 		FrontendOriginMismatch: value.FrontendOriginMismatch
 	} : value;
 }
-function from_candid_vec_n14(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_vec_n15(_uploadFile, _downloadFile, x));
+function from_candid_vec_n17(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_TechniqueNote_n18(_uploadFile, _downloadFile, x));
 }
-function from_candid_vec_n15(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_Cell_n16(_uploadFile, _downloadFile, x));
+function from_candid_vec_n24(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_vec_n25(_uploadFile, _downloadFile, x));
 }
-function from_candid_vec_n22(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_Song_n9(_uploadFile, _downloadFile, x));
+function from_candid_vec_n25(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_Cell_n26(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n32(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_Song_n14(_uploadFile, _downloadFile, x));
 }
 function to_candid_Language_n8(_uploadFile, _downloadFile, value) {
 	return value == "other" ? { other: null } : value == "portuguese" ? { portuguese: null } : value == "spanish" ? { spanish: null } : value == "french" ? { french: null } : value == "english" ? { english: null } : value;
 }
+function to_candid_NoteKind_n12(_uploadFile, _downloadFile, value) {
+	return value == "strumming" ? { strumming: null } : value == "reminder" ? { reminder: null } : value == "other" ? { other: null } : value == "arpeggio" ? { arpeggio: null } : value;
+}
+function to_candid_Readiness_n13(_uploadFile, _downloadFile, value) {
+	return value == "rehearsing" ? { rehearsing: null } : value == "learning" ? { learning: null } : value == "readyToPerform" ? { readyToPerform: null } : value;
+}
 function to_candid_SongInput_n6(_uploadFile, _downloadFile, value) {
 	return to_candid_record_n7(_uploadFile, _downloadFile, value);
 }
+function to_candid_TechniqueNote_n10(_uploadFile, _downloadFile, value) {
+	return to_candid_record_n11(_uploadFile, _downloadFile, value);
+}
 function to_candid_UserRole_n5(_uploadFile, _downloadFile, value) {
 	return value == "admin" ? { admin: null } : value == "user" ? { user: null } : value == "guest" ? { guest: null } : value;
+}
+function to_candid_record_n11(_uploadFile, _downloadFile, value) {
+	return {
+		id: value.id,
+		kind: to_candid_NoteKind_n12(_uploadFile, _downloadFile, value.kind),
+		text: value.text,
+		stageCue: value.stageCue
+	};
 }
 function to_candid_record_n7(_uploadFile, _downloadFile, value) {
 	return {
 		title: value.title,
 		lyrics: value.lyrics,
 		language: to_candid_Language_n8(_uploadFile, _downloadFile, value.language),
+		notes: to_candid_vec_n9(_uploadFile, _downloadFile, value.notes),
 		artist: value.artist,
 		chords: value.chords,
-		baseVersion: value.baseVersion != null ? candid_some(value.baseVersion) : candid_none()
+		baseVersion: value.baseVersion != null ? candid_some(value.baseVersion) : candid_none(),
+		readiness: to_candid_Readiness_n13(_uploadFile, _downloadFile, value.readiness)
 	};
+}
+function to_candid_vec_n9(_uploadFile, _downloadFile, value) {
+	return value.map((x) => to_candid_TechniqueNote_n10(_uploadFile, _downloadFile, x));
 }
 function createActor(canisterId, _uploadFile, _downloadFile, options = {}) {
 	const agent = options.agent || HttpAgent.createSync({ ...options.agentOptions });
@@ -41241,6 +41370,50 @@ var LANGUAGE_OPTIONS = [
 function languageLabel(language) {
 	return LANGUAGE_OPTIONS.find((option) => option.value === language)?.label ?? "Other";
 }
+/** Canonical Readiness choices, in the order the brief lists them. */
+var READINESS_OPTIONS = [
+	{
+		value: Readiness.learning,
+		label: "Learning"
+	},
+	{
+		value: Readiness.rehearsing,
+		label: "Rehearsing"
+	},
+	{
+		value: Readiness.readyToPerform,
+		label: "Ready to perform"
+	}
+];
+/** Render a backend Readiness value as its human-readable label. */
+function readinessLabel(readiness) {
+	return READINESS_OPTIONS.find((option) => option.value === readiness)?.label ?? "Learning";
+}
+/** Readiness for a brand-new song and the fallback for older songs. */
+var DEFAULT_READINESS = Readiness.learning;
+/** Canonical NoteKind choices, in the order the brief lists them. */
+var NOTE_KIND_OPTIONS = [
+	{
+		value: NoteKind.strumming,
+		label: "Strumming"
+	},
+	{
+		value: NoteKind.arpeggio,
+		label: "Arpeggio"
+	},
+	{
+		value: NoteKind.reminder,
+		label: "Reminder"
+	},
+	{
+		value: NoteKind.other,
+		label: "Other"
+	}
+];
+/** Render a backend NoteKind value as its human-readable label. */
+function noteKindLabel(kind) {
+	return NOTE_KIND_OPTIONS.find((option) => option.value === kind)?.label ?? "Other";
+}
 /** A blank draft; Language defaults to English as the design specifies. */
 var EMPTY_SONG_DRAFT = {
 	title: "",
@@ -41248,12 +41421,15 @@ var EMPTY_SONG_DRAFT = {
 	language: Language.english,
 	lyrics: "",
 	chords: [],
+	readiness: DEFAULT_READINESS,
+	notes: [],
 	version: 0
 };
 /**
 * Build a backend `SongInput` from a draft. Chords are converted to the
 * backend shape and `baseVersion` carries the draft's version so a stale write
 * is rejected. Pass `null` for `baseVersion` to force an unconditional write.
+* Note ids are derived from their position and the user's text is kept verbatim.
 */
 function buildSongInput(draft, options = {}) {
 	const document = {
@@ -41267,42 +41443,77 @@ function buildSongInput(draft, options = {}) {
 		language: draft.language,
 		lyrics: draft.lyrics,
 		chords: toBackendChords(document),
+		readiness: draft.readiness,
+		notes: draft.notes.map((note, index) => ({
+			id: BigInt(index + 1),
+			text: note.text,
+			kind: note.kind,
+			stageCue: note.stageCue
+		})),
 		...baseVersion === null ? {} : { baseVersion: BigInt(baseVersion) }
 	};
 }
 //#endregion
 //#region src/components/library/SongRow.tsx
-/** One song in the library: serif title, artist/composer, language pill. */
+/** Readiness pill class per backend value, using the Stage 3 tokens. */
+var READINESS_CLASS$1 = {
+	learning: "readiness-learning",
+	rehearsing: "readiness-rehearsing",
+	readyToPerform: "readiness-ready"
+};
+/**
+* One song in the library: serif title, artist/composer, language pill,
+* readiness badge, and a separate Practice action beside the editor link.
+*/
 function SongRow({ song, index }) {
 	const hasArtist = song.artist.trim() !== "";
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
-		className: "border-b border-border last:border-b-0",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
-			to: "/songs/$id",
-			params: { id: song.id.toString() },
-			"data-ocid": `library.row.${index + 1}`,
-			className: "group relative flex items-center justify-between gap-6 px-6 py-5 transition-smooth hover:bg-muted/40 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					"aria-hidden": "true",
-					className: "absolute inset-y-0 left-0 w-1 bg-primary opacity-0 transition-smooth group-hover:opacity-100"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-					className: "min-w-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "block truncate font-display text-lg font-semibold text-foreground",
-						children: song.title
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "mt-0.5 block truncate text-sm text-muted-foreground",
-						children: hasArtist ? song.artist : "No artist or composer"
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					className: "shrink-0 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground",
-					children: languageLabel(song.language)
-				})
-			]
-		})
+	const readinessClass = READINESS_CLASS$1[song.readiness] ?? READINESS_CLASS$1.learning;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+		"data-ocid": `library.row.${index + 1}`,
+		className: "group relative flex items-center justify-between gap-4 px-6 py-5 transition-smooth hover:bg-muted/40",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				"aria-hidden": "true",
+				className: "absolute inset-y-0 left-0 w-1 bg-primary opacity-0 transition-smooth group-hover:opacity-100"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+				to: "/songs/$id",
+				params: { id: song.id.toString() },
+				"data-ocid": `library.open_link.${index + 1}`,
+				className: "min-w-0 flex-1 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "block truncate font-display text-lg font-semibold text-foreground",
+					children: song.title
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "mt-0.5 block truncate text-sm text-muted-foreground",
+					children: hasArtist ? song.artist : "No artist or composer"
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex shrink-0 items-center gap-3",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						"data-ocid": `library.readiness.${index + 1}`,
+						className: `readiness-pill ${readinessClass}`,
+						children: readinessLabel(song.readiness)
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground",
+						children: languageLabel(song.language)
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+						to: "/songs/$id/practice",
+						params: { id: song.id.toString() },
+						"data-ocid": `library.practice_link.${index + 1}`,
+						className: "inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground shadow-xs transition-smooth hover:border-primary/40 hover:bg-primary/5 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, {
+							className: "size-3.5",
+							"aria-hidden": "true"
+						}), "Practice"]
+					})
+				]
+			})
+		]
 	});
 }
 //#endregion
@@ -41408,103 +41619,77 @@ function useUpdateSong() {
 }
 //#endregion
 //#region src/pages/LibraryPage.tsx
+var FILTER_OPTIONS = [{
+	value: "all",
+	label: "All"
+}, ...READINESS_OPTIONS.map((option) => ({
+	value: option.value,
+	label: option.label
+}))];
 /** The signed-in account's private song library. */
 function LibraryPage() {
 	const { data: songs, isPending, isError } = useSongs();
-	const count = songs?.length ?? 0;
+	const [filter, setFilter] = (0, import_react.useState)("all");
+	const allSongs = songs ?? [];
+	const totalCount = allSongs.length;
+	const visibleSongs = filter === "all" ? allSongs : allSongs.filter((song) => song.readiness === filter);
+	const shownCount = visibleSongs.length;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		"data-ocid": "library.page",
 		className: "mx-auto max-w-3xl px-8 py-12",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "flex items-end justify-between gap-6",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "space-y-2",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "label-eyebrow",
-					children: ["Your songs · ", count]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-					className: "font-display text-4xl font-semibold tracking-tight text-foreground",
-					children: "Library"
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-end justify-between gap-6",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "label-eyebrow",
+						children: ["Your songs · ", shownCount]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+						className: "font-display text-4xl font-semibold tracking-tight text-foreground",
+						children: "Library"
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+					to: "/songs/new",
+					"data-ocid": "library.new_song_button",
+					className: "inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-xs transition-smooth hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, {
+						className: "size-4",
+						"aria-hidden": "true"
+					}), "New Song"]
 				})]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
-				to: "/songs/new",
-				"data-ocid": "library.new_song_button",
-				className: "inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-xs transition-smooth hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, {
-					className: "size-4",
-					"aria-hidden": "true"
-				}), "New Song"]
-			})]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-			className: "mt-8",
-			children: isPending ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LibrarySkeleton, {}) : isError ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				"data-ocid": "library.error_state",
-				className: "rounded-lg border border-destructive/40 bg-card px-6 py-5 text-sm text-destructive shadow-subtle",
-				children: "We couldn't load your songs. Please refresh and try again."
-			}) : count === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LibraryEmptyState, {}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SongList, { songs: songs ?? [] })
-		})]
-	});
-}
-//#endregion
-//#region src/components/song/ChordLane.tsx
-/**
-* The chord lane above one lyric line. Chords are absolutely positioned on the
-* same monospace `ch` grid as the lyric text, so a chord stays above its
-* syllable through wrapping and resizing. Each chord is a real button for
-* keyboard and pointer selection, and is draggable to a new position.
-*
-* The lane itself is pointer-transparent so the lyric textarea underneath keeps
-* receiving clicks. Only the chord buttons and a thin guide strip at the top of
-* each visual row (the space above the lyric text) capture pointer events, so
-* clicking above a word still opens the chord popover at that lyric column.
-*/
-function ChordLane({ chords, rows, columnsPerRow, lineHeight, selectedId, onSelect, onDragStart, onDragEnd, onPlace }) {
-	const guideHeight = Math.max(8, Math.round(lineHeight * .4));
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "chord-lane pointer-events-none relative select-none",
-		style: {
-			height: `${rows * lineHeight}px`,
-			width: `${columnsPerRow}ch`
-		},
-		children: [Array.from({ length: rows }, (_, row) => `lane-row-${row}`).map((rowId, row) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-			type: "button",
-			tabIndex: -1,
-			"aria-hidden": "true",
-			"data-ocid": `chord_editor.lane_row.${row + 1}`,
-			onClick: (event) => {
-				const rect = event.currentTarget.getBoundingClientRect();
-				const cellWidth = rect.width / columnsPerRow;
-				const column = row * columnsPerRow + Math.round((event.clientX - rect.left) / cellWidth);
-				onPlace(Math.max(0, column));
-			},
-			className: "pointer-events-auto absolute inset-x-0 cursor-text rounded-sm",
-			style: {
-				top: `${row * lineHeight}px`,
-				height: `${guideHeight}px`
-			}
-		}, rowId)), chords.map(({ chord, row, column }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-			type: "button",
-			draggable: true,
-			"data-ocid": `chord_editor.chord.${chord.id}`,
-			"aria-label": `Chord ${chord.symbol}${chord.orphaned ? ", needs placement" : ""}`,
-			"aria-pressed": selectedId === chord.id,
-			onClick: (event) => {
-				event.stopPropagation();
-				onSelect(chord.id);
-			},
-			onDragStart: (event) => {
-				event.dataTransfer.effectAllowed = "move";
-				event.dataTransfer.setData("text/plain", chord.id);
-				onDragStart(chord.id);
-			},
-			onDragEnd,
-			className: cn("pointer-events-auto absolute cursor-grab whitespace-nowrap rounded-sm px-0.5 text-left font-semibold leading-none transition-smooth hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:cursor-grabbing", selectedId === chord.id && "chord-selected", chord.orphaned && "chord-flagged animate-flag-pulse"),
-			style: {
-				top: `${row * lineHeight}px`,
-				left: `${column}ch`
-			},
-			children: chord.symbol
-		}, chord.id))]
+			}),
+			!isPending && !isError && totalCount > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-ocid": "library.filter",
+				className: "mt-8 flex flex-wrap items-center gap-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "label-eyebrow mr-1",
+					children: "Readiness"
+				}), FILTER_OPTIONS.map((option) => {
+					const active = filter === option.value;
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						"data-ocid": `library.filter.${option.value}`,
+						"aria-pressed": active,
+						onClick: () => setFilter(option.value),
+						className: active ? "rounded-full border border-primary bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground transition-smooth focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" : "rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground transition-smooth hover:border-primary/40 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+						children: option.label
+					}, option.value);
+				})]
+			}) : null,
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "mt-8",
+				children: isPending ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LibrarySkeleton, {}) : isError ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					"data-ocid": "library.error_state",
+					className: "rounded-lg border border-destructive/40 bg-card px-6 py-5 text-sm text-destructive shadow-subtle",
+					children: "We couldn't load your songs. Please refresh and try again."
+				}) : totalCount === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LibraryEmptyState, {}) : shownCount === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					"data-ocid": "library.filter_empty_state",
+					className: "rounded-lg border border-dashed border-border bg-card px-6 py-10 text-center text-sm text-muted-foreground shadow-subtle",
+					children: "No songs match this filter."
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SongList, { songs: visibleSongs })
+			})
+		]
 	});
 }
 //#endregion
@@ -41713,6 +41898,459 @@ function Button({ className, variant, size, asChild = false, ...props }) {
 			className
 		})),
 		...props
+	});
+}
+//#endregion
+//#region src/components/practice/AutoscrollControls.tsx
+/** Pixels per second scrolled at each speed. */
+var SPEED_PX_PER_SECOND = {
+	slow: 18,
+	medium: 36,
+	fast: 72
+};
+var SPEED_OPTIONS = [
+	{
+		value: "slow",
+		label: "Slow"
+	},
+	{
+		value: "medium",
+		label: "Medium"
+	},
+	{
+		value: "fast",
+		label: "Fast"
+	}
+];
+/**
+* A simple autoscroll bar for the practice sheet. It starts paused; Play
+* scrolls the page smoothly downward at the chosen speed, Pause stops it, and
+* changing speed while playing takes effect on the next frame. The animation
+* loop is cancelled on unmount.
+*/
+function AutoscrollControls() {
+	const [playing, setPlaying] = (0, import_react.useState)(false);
+	const [speed, setSpeed] = (0, import_react.useState)("medium");
+	const speedRef = (0, import_react.useRef)(speed);
+	speedRef.current = speed;
+	(0, import_react.useEffect)(() => {
+		if (!playing) return;
+		let frame = 0;
+		let last = performance.now();
+		const step = (now) => {
+			const elapsed = (now - last) / 1e3;
+			last = now;
+			const delta = SPEED_PX_PER_SECOND[speedRef.current] * elapsed;
+			const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+			if (window.scrollY >= maxScroll - 1) {
+				setPlaying(false);
+				return;
+			}
+			window.scrollBy(0, delta);
+			frame = requestAnimationFrame(step);
+		};
+		frame = requestAnimationFrame(step);
+		return () => cancelAnimationFrame(frame);
+	}, [playing]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		"data-ocid": "practice.autoscroll_bar",
+		className: "flex flex-wrap items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 shadow-subtle",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				className: "label-eyebrow",
+				children: "Autoscroll"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center gap-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+					type: "button",
+					size: "sm",
+					"data-ocid": "practice.autoscroll_play_button",
+					onClick: () => setPlaying(true),
+					disabled: playing,
+					className: "h-9 rounded-md",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, {
+						className: "size-4",
+						"aria-hidden": "true"
+					}), "Play"]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+					type: "button",
+					variant: "outline",
+					size: "sm",
+					"data-ocid": "practice.autoscroll_pause_button",
+					onClick: () => setPlaying(false),
+					disabled: !playing,
+					className: "h-9 rounded-md",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, {
+						className: "size-4",
+						"aria-hidden": "true"
+					}), "Pause"]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("fieldset", {
+				className: "flex items-center gap-1 rounded-md border border-border bg-background p-0.5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("legend", {
+					className: "sr-only",
+					children: "Autoscroll speed"
+				}), SPEED_OPTIONS.map((option) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					"data-ocid": `practice.autoscroll_speed.${option.value}`,
+					"aria-pressed": speed === option.value,
+					onClick: () => setSpeed(option.value),
+					className: speed === option.value ? "rounded-sm bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground transition-smooth" : "rounded-sm px-2.5 py-1 text-xs font-medium text-muted-foreground transition-smooth hover:text-foreground",
+					children: option.label
+				}, option.value))]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				"data-ocid": "practice.autoscroll_state",
+				"aria-live": "polite",
+				className: "ml-auto text-sm font-medium text-foreground",
+				children: playing ? "Playing" : "Paused"
+			})
+		]
+	});
+}
+//#endregion
+//#region src/components/practice/PracticeNotes.tsx
+/**
+* Technique notes for the practice sheet. Stage cues are always visible in a
+* distinct strip at the top so they can be read at a glance; the remaining
+* notes sit behind a "Show all notes" toggle. The cue strip is never hidden by
+* the toggle.
+*/
+function PracticeNotes({ notes }) {
+	const [showAll, setShowAll] = (0, import_react.useState)(false);
+	const cues = notes.filter((note) => note.stageCue);
+	const others = notes.filter((note) => !note.stageCue);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+		"data-ocid": "practice.notes_section",
+		className: "rounded-lg border border-border bg-card p-6 shadow-subtle",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "cue-strip rounded-md px-4 py-3",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "label-eyebrow text-primary",
+				children: "Stage cues"
+			}), cues.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+				"data-ocid": "practice.cue_list",
+				className: "mt-2 space-y-1.5",
+				children: cues.map((note, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+					"data-ocid": `practice.cue.${index + 1}`,
+					className: "flex items-start gap-2 text-sm font-medium text-primary",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						"aria-hidden": "true",
+						className: "cue-chip mt-0.5 rounded-full px-1.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide",
+						children: noteKindLabel(note.kind)
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "min-w-0 break-words",
+						children: note.text
+					})]
+				}, note.id.toString()))
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				"data-ocid": "practice.cues_empty_state",
+				className: "mt-1 text-sm text-primary",
+				children: "No stage cues."
+			})]
+		}), notes.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+			"data-ocid": "practice.notes_empty_state",
+			className: "mt-4 text-sm text-muted-foreground",
+			children: "No technique notes."
+		}) : others.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "mt-4",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				type: "button",
+				"data-ocid": "practice.notes_toggle",
+				"aria-expanded": showAll,
+				onClick: () => setShowAll((current) => !current),
+				className: "inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground shadow-xs transition-smooth hover:border-primary/40 hover:bg-primary/5 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+				children: [showAll ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronUp, {
+					className: "size-4",
+					"aria-hidden": "true"
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, {
+					className: "size-4",
+					"aria-hidden": "true"
+				}), showAll ? "Hide all notes" : "Show all notes"]
+			}), showAll ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+				"data-ocid": "practice.notes_list",
+				className: "mt-3 space-y-2",
+				children: others.map((note, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+					"data-ocid": `practice.note.${index + 1}`,
+					className: "flex items-start gap-2 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "mt-0.5 shrink-0 rounded-full bg-muted px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-muted-foreground",
+						children: noteKindLabel(note.kind)
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "min-w-0 break-words",
+						children: note.text
+					})]
+				}, note.id.toString()))
+			}) : null]
+		}) : null]
+	});
+}
+//#endregion
+//#region src/components/practice/PracticeSheet.tsx
+/** Fallback character cell width in pixels, used before the font is measured. */
+var FALLBACK_CELL_WIDTH$1 = 8.4;
+/** Minimum columns per visual row before a lyric line wraps. */
+var MIN_COLUMNS$1 = 24;
+/** Minimum width of the sheet surface, in pixels. */
+var MIN_WIDTH$1 = 320;
+/** Line height of the lyric text, in pixels (matches leading-[1.6] at 16px). */
+var LINE_HEIGHT$1 = 25.6;
+/** Height reserved above each lyric line for its chord row, in pixels. */
+var CHORD_ROW_HEIGHT = 22;
+/** Readiness pill class per backend value, using the Stage 3 tokens. */
+var READINESS_CLASS = {
+	learning: "readiness-learning",
+	rehearsing: "readiness-rehearsing",
+	readyToPerform: "readiness-ready"
+};
+/**
+* The read-only practice sheet: title, artist and readiness, then the lyrics
+* with chords sitting above their intended words on the same fixed monospace
+* character grid the editor uses. Each lyric line is a block of one chord row
+* plus its wrapped lyric rows, so a chord stays above its syllable through
+* wrapping and resizing, intentional blank lines keep their height, and no
+* space accumulates above the first lyric line. There are no editing controls.
+*/
+function PracticeSheet({ song }) {
+	const containerRef = (0, import_react.useRef)(null);
+	const measureRef = (0, import_react.useRef)(null);
+	const [columnsPerRow, setColumnsPerRow] = (0, import_react.useState)(72);
+	const document = (0, import_react.useMemo)(() => fromBackendChords(song), [song]);
+	const lines = (0, import_react.useMemo)(() => splitLines(document.lyrics), [document.lyrics]);
+	const lineIds = (0, import_react.useMemo)(() => {
+		let offset = 0;
+		return lines.map((text) => {
+			const id = `line-${offset}`;
+			offset += text.length + 1;
+			return id;
+		});
+	}, [lines]);
+	(0, import_react.useEffect)(() => {
+		const element = containerRef.current;
+		if (!element) return;
+		const measure = () => {
+			const span = measureRef.current;
+			const cellWidth = span && span.offsetWidth > 0 ? span.offsetWidth : FALLBACK_CELL_WIDTH$1;
+			const width = Math.max(element.clientWidth, MIN_WIDTH$1);
+			setColumnsPerRow(Math.max(MIN_COLUMNS$1, Math.floor(width / cellWidth)));
+		};
+		measure();
+		const observer = new ResizeObserver(measure);
+		observer.observe(element);
+		if (globalThis.document.fonts) globalThis.document.fonts.ready.then(measure);
+		return () => observer.disconnect();
+	}, []);
+	function rowsForLine(line) {
+		const length = (lines[line] ?? "").length;
+		return Math.max(1, Math.floor(length / columnsPerRow) + 1);
+	}
+	function laneForLine(line) {
+		return chordsForLine(document, line).map((chord) => {
+			const position = layoutPosition(lines[line] ?? "", chord.column, columnsPerRow);
+			return {
+				chord,
+				row: position.row,
+				column: position.column
+			};
+		});
+	}
+	const hasArtist = song.artist.trim() !== "";
+	const readinessClass = READINESS_CLASS[song.readiness] ?? READINESS_CLASS.learning;
+	const hasLyrics = document.lyrics.trim() !== "";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
+		"data-ocid": "practice.sheet",
+		className: "rounded-lg border border-border bg-card p-6 shadow-subtle sm:p-8",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
+			className: "border-b border-border pb-5",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "label-eyebrow",
+					children: "Practice sheet"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+					className: "mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl",
+					children: song.title
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "mt-3 flex flex-wrap items-center gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-sm text-muted-foreground",
+						children: hasArtist ? song.artist : "No artist or composer"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						"data-ocid": "practice.readiness",
+						className: `readiness-pill ${readinessClass}`,
+						children: readinessLabel(song.readiness)
+					})]
+				})
+			]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			ref: containerRef,
+			className: "relative mt-6",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				ref: measureRef,
+				"aria-hidden": "true",
+				className: "chord-grid invisible absolute top-0 left-0 h-0",
+				style: { width: "1ch" },
+				children: "0"
+			}), hasLyrics ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "chord-grid select-text",
+				children: lineIds.map((lineId, line) => {
+					const lane = laneForLine(line);
+					const rows = rowsForLine(line);
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						"data-ocid": `practice.line.${line + 1}`,
+						className: "relative",
+						style: { height: `${CHORD_ROW_HEIGHT + rows * LINE_HEIGHT$1}px` },
+						children: [lane.map(({ chord, row, column }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							"data-ocid": `practice.chord.${chord.id}`,
+							className: "absolute whitespace-nowrap text-sm font-semibold leading-none text-chord-symbol",
+							style: {
+								top: `${row * LINE_HEIGHT$1}px`,
+								left: `${column}ch`
+							},
+							children: chord.symbol
+						}, chord.id)), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "lyrics-preserve absolute inset-x-0 m-0 text-base leading-[1.6] text-foreground",
+							style: { top: `${CHORD_ROW_HEIGHT}px` },
+							children: (lines[line] ?? "") === "" ? "\xA0" : lines[line]
+						})]
+					}, lineId);
+				})
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				"data-ocid": "practice.lyrics_empty_state",
+				className: "rounded-md border border-dashed border-border bg-muted/40 px-4 py-6 text-center text-sm text-muted-foreground",
+				children: "This song has no lyrics yet."
+			})]
+		})]
+	});
+}
+//#endregion
+//#region src/pages/PracticePage.tsx
+var BACK_LINK_CLASS$1 = "inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-muted-foreground transition-smooth hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+/**
+* Read-only Practice View for a single song. It composes the header with a way
+* back to the Library, the autoscroll bar, the stage-cue strip and notes, and
+* the practice sheet. Nothing here edits or saves the song.
+*/
+function PracticePage() {
+	const rawId = useParams({ strict: false }).id;
+	const songQuery = useSong(rawId !== void 0 ? BigInt(rawId) : void 0);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+		"data-ocid": "practice.page",
+		className: "mx-auto max-w-4xl px-6 py-10 sm:px-8 sm:py-12",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+			to: "/",
+			"data-ocid": "practice.back_link",
+			className: BACK_LINK_CLASS$1,
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, {
+				className: "size-4",
+				"aria-hidden": "true"
+			}), "Back to Library"]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "mt-6",
+			children: songQuery.isLoading ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-ocid": "practice.loading_state",
+				className: "space-y-3",
+				"aria-busy": "true",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-9 w-2/3 animate-pulse rounded-md bg-muted" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-4 w-1/3 animate-pulse rounded-md bg-muted" }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-64 w-full animate-pulse rounded-lg bg-muted" })
+				]
+			}) : songQuery.isError ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-ocid": "practice.error_state",
+				className: "rounded-lg border border-border bg-card p-8 text-center shadow-subtle",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "font-display text-xl font-semibold text-foreground",
+					children: "We couldn't load this song."
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "mt-2 text-sm text-muted-foreground",
+					children: "It may have been removed, or it belongs to another account."
+				})]
+			}) : !songQuery.data ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-ocid": "practice.empty_state",
+				className: "rounded-lg border border-border bg-card p-8 text-center shadow-subtle",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "font-display text-xl font-semibold text-foreground",
+					children: "Song not found."
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "mt-2 text-sm text-muted-foreground",
+					children: "This song isn't in your library."
+				})]
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-ocid": "practice.shell",
+				className: "space-y-6",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AutoscrollControls, {}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PracticeNotes, { notes: songQuery.data.notes }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PracticeSheet, { song: songQuery.data })
+				]
+			})
+		})]
+	});
+}
+//#endregion
+//#region src/components/song/ChordLane.tsx
+/**
+* The chord lane above one lyric line. Chords are absolutely positioned on the
+* same monospace `ch` grid as the lyric text, so a chord stays above its
+* syllable through wrapping and resizing. Each chord is a real button for
+* keyboard and pointer selection, and is draggable to a new position.
+*
+* The lane itself is pointer-transparent so the lyric textarea underneath keeps
+* receiving clicks. Only the chord buttons and a thin guide strip at the top of
+* each visual row (the space above the lyric text) capture pointer events, so
+* clicking above a word still opens the chord popover at that lyric column.
+*/
+function ChordLane({ chords, rows, columnsPerRow, lineHeight, selectedId, onSelect, onDragStart, onDragEnd, onPlace }) {
+	const guideHeight = Math.max(8, Math.round(lineHeight * .4));
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "chord-lane pointer-events-none relative select-none",
+		style: {
+			height: `${rows * lineHeight}px`,
+			width: `${columnsPerRow}ch`
+		},
+		children: [Array.from({ length: rows }, (_, row) => `lane-row-${row}`).map((rowId, row) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+			type: "button",
+			tabIndex: -1,
+			"aria-hidden": "true",
+			"data-ocid": `chord_editor.lane_row.${row + 1}`,
+			onClick: (event) => {
+				const rect = event.currentTarget.getBoundingClientRect();
+				const cellWidth = rect.width / columnsPerRow;
+				const column = row * columnsPerRow + Math.round((event.clientX - rect.left) / cellWidth);
+				onPlace(Math.max(0, column));
+			},
+			className: "pointer-events-auto absolute inset-x-0 cursor-text rounded-sm",
+			style: {
+				top: `${row * lineHeight}px`,
+				height: `${guideHeight}px`
+			}
+		}, rowId)), chords.map(({ chord, row, column }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+			type: "button",
+			draggable: true,
+			"data-ocid": `chord_editor.chord.${chord.id}`,
+			"aria-label": `Chord ${chord.symbol}${chord.orphaned ? ", needs placement" : ""}`,
+			"aria-pressed": selectedId === chord.id,
+			onClick: (event) => {
+				event.stopPropagation();
+				onSelect(chord.id);
+			},
+			onDragStart: (event) => {
+				event.dataTransfer.effectAllowed = "move";
+				event.dataTransfer.setData("text/plain", chord.id);
+				onDragStart(chord.id);
+			},
+			onDragEnd,
+			className: cn("pointer-events-auto absolute cursor-grab whitespace-nowrap rounded-sm px-0.5 text-left font-semibold leading-none transition-smooth hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:cursor-grabbing", selectedId === chord.id && "chord-selected", chord.orphaned && "chord-flagged animate-flag-pulse"),
+			style: {
+				top: `${row * lineHeight}px`,
+				left: `${column}ch`
+			},
+			children: chord.symbol
+		}, chord.id))]
 	});
 }
 //#endregion
@@ -42525,11 +43163,11 @@ var Label$1 = import_react.forwardRef((props, forwardedRef) => {
 	});
 });
 Label$1.displayName = NAME$2;
-var Root$1 = Label$1;
+var Root$2 = Label$1;
 //#endregion
 //#region src/components/ui/label.tsx
 function Label({ className, ...props }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$1, {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$2, {
 		"data-slot": "label",
 		className: cn("flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50", className),
 		...props
@@ -44904,7 +45542,7 @@ var Arrow$1 = import_react.forwardRef((props, forwardedRef) => {
 	});
 });
 Arrow$1.displayName = NAME$1;
-var Root = Arrow$1;
+var Root$1 = Arrow$1;
 //#endregion
 //#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-use-size@1.1.1_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-use-size/dist/index.mjs
 function useSize(element) {
@@ -45125,7 +45763,7 @@ var PopperArrow = import_react.forwardRef(function PopperArrow2(props, forwarded
 			}[contentContext.placedSide],
 			visibility: contentContext.shouldHideArrow ? "hidden" : void 0
 		},
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root, {
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$1, {
 			...arrowProps,
 			ref: forwardedRef,
 			style: {
@@ -46979,7 +47617,7 @@ var SelectArrow = import_react.forwardRef((props, forwardedRef) => {
 	}) : null;
 });
 SelectArrow.displayName = ARROW_NAME;
-var BUBBLE_INPUT_NAME = "SelectBubbleInput";
+var BUBBLE_INPUT_NAME$1 = "SelectBubbleInput";
 var SelectBubbleInput = import_react.forwardRef(({ __scopeSelect, value, ...props }, forwardedRef) => {
 	const ref = import_react.useRef(null);
 	const composedRefs = useComposedRefs(forwardedRef, ref);
@@ -47005,7 +47643,7 @@ var SelectBubbleInput = import_react.forwardRef(({ __scopeSelect, value, ...prop
 		defaultValue: value
 	});
 });
-SelectBubbleInput.displayName = BUBBLE_INPUT_NAME;
+SelectBubbleInput.displayName = BUBBLE_INPUT_NAME$1;
 function shouldShowPlaceholder(value) {
 	return value === "" || value === void 0;
 }
@@ -47125,6 +47763,413 @@ function SelectScrollDownButton({ className, ...props }) {
 		className: cn("flex cursor-default items-center justify-center py-1", className),
 		...props,
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "size-4" })
+	});
+}
+//#endregion
+//#region src/components/song/ReadinessSelect.tsx
+/**
+* The song's readiness status. Learning is the default for new songs and for
+* songs created before readiness existed; changing it marks the draft dirty so
+* autosave and Save persist it.
+*/
+function ReadinessSelect({ value, onChange }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex flex-col gap-2",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
+			htmlFor: "song-readiness",
+			className: "text-sm font-medium",
+			children: "Readiness"
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+			value,
+			onValueChange: (next) => onChange(next),
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, {
+				id: "song-readiness",
+				"data-ocid": "song_form.readiness_select",
+				className: "h-11 w-full rounded-md border-input bg-card text-base shadow-xs",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, { placeholder: "Choose a readiness" })
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: READINESS_OPTIONS.map((option) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+				value: option.value,
+				children: option.label
+			}, option.value)) })]
+		})]
+	});
+}
+//#endregion
+//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-switch@1.2.6_@types+react-dom@19.1.11_@types+react@19.1.17__@types+reac_d28b9ab4436ff6508f78f61d6091c188/node_modules/@radix-ui/react-switch/dist/index.mjs
+var SWITCH_NAME = "Switch";
+var [createSwitchContext, createSwitchScope] = createContextScope(SWITCH_NAME);
+var [SwitchProvider, useSwitchContext] = createSwitchContext(SWITCH_NAME);
+var Switch$1 = import_react.forwardRef((props, forwardedRef) => {
+	const { __scopeSwitch, name, checked: checkedProp, defaultChecked, required, disabled, value = "on", onCheckedChange, form, ...switchProps } = props;
+	const [button, setButton] = import_react.useState(null);
+	const composedRefs = useComposedRefs(forwardedRef, (node) => setButton(node));
+	const hasConsumerStoppedPropagationRef = import_react.useRef(false);
+	const isFormControl = button ? form || !!button.closest("form") : true;
+	const [checked, setChecked] = useControllableState({
+		prop: checkedProp,
+		defaultProp: defaultChecked ?? false,
+		onChange: onCheckedChange,
+		caller: SWITCH_NAME
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SwitchProvider, {
+		scope: __scopeSwitch,
+		checked,
+		disabled,
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.button, {
+			type: "button",
+			role: "switch",
+			"aria-checked": checked,
+			"aria-required": required,
+			"data-state": getState(checked),
+			"data-disabled": disabled ? "" : void 0,
+			disabled,
+			value,
+			...switchProps,
+			ref: composedRefs,
+			onClick: composeEventHandlers(props.onClick, (event) => {
+				setChecked((prevChecked) => !prevChecked);
+				if (isFormControl) {
+					hasConsumerStoppedPropagationRef.current = event.isPropagationStopped();
+					if (!hasConsumerStoppedPropagationRef.current) event.stopPropagation();
+				}
+			})
+		}), isFormControl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SwitchBubbleInput, {
+			control: button,
+			bubbles: !hasConsumerStoppedPropagationRef.current,
+			name,
+			value,
+			checked,
+			required,
+			disabled,
+			form,
+			style: { transform: "translateX(-100%)" }
+		})]
+	});
+});
+Switch$1.displayName = SWITCH_NAME;
+var THUMB_NAME = "SwitchThumb";
+var SwitchThumb = import_react.forwardRef((props, forwardedRef) => {
+	const { __scopeSwitch, ...thumbProps } = props;
+	const context = useSwitchContext(THUMB_NAME, __scopeSwitch);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Primitive.span, {
+		"data-state": getState(context.checked),
+		"data-disabled": context.disabled ? "" : void 0,
+		...thumbProps,
+		ref: forwardedRef
+	});
+});
+SwitchThumb.displayName = THUMB_NAME;
+var BUBBLE_INPUT_NAME = "SwitchBubbleInput";
+var SwitchBubbleInput = import_react.forwardRef(({ __scopeSwitch, control, checked, bubbles = true, ...props }, forwardedRef) => {
+	const ref = import_react.useRef(null);
+	const composedRefs = useComposedRefs(ref, forwardedRef);
+	const prevChecked = usePrevious(checked);
+	const controlSize = useSize(control);
+	import_react.useEffect(() => {
+		const input = ref.current;
+		if (!input) return;
+		const inputProto = window.HTMLInputElement.prototype;
+		const setChecked = Object.getOwnPropertyDescriptor(inputProto, "checked").set;
+		if (prevChecked !== checked && setChecked) {
+			const event = new Event("click", { bubbles });
+			setChecked.call(input, checked);
+			input.dispatchEvent(event);
+		}
+	}, [
+		prevChecked,
+		checked,
+		bubbles
+	]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+		type: "checkbox",
+		"aria-hidden": true,
+		defaultChecked: checked,
+		...props,
+		tabIndex: -1,
+		ref: composedRefs,
+		style: {
+			...props.style,
+			...controlSize,
+			position: "absolute",
+			pointerEvents: "none",
+			opacity: 0,
+			margin: 0
+		}
+	});
+});
+SwitchBubbleInput.displayName = BUBBLE_INPUT_NAME;
+function getState(checked) {
+	return checked ? "checked" : "unchecked";
+}
+var Root = Switch$1;
+var Thumb = SwitchThumb;
+//#endregion
+//#region src/components/ui/switch.tsx
+function Switch({ className, ...props }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root, {
+		"data-slot": "switch",
+		className: cn("peer data-[state=checked]:bg-primary data-[state=unchecked]:bg-input focus-visible:border-ring focus-visible:ring-ring/50 dark:data-[state=unchecked]:bg-input/80 inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50", className),
+		...props,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Thumb, {
+			"data-slot": "switch-thumb",
+			className: cn("bg-background dark:data-[state=unchecked]:bg-foreground dark:data-[state=checked]:bg-primary-foreground pointer-events-none block size-4 rounded-full ring-0 transition-transform data-[state=checked]:translate-x-[calc(100%-2px)] data-[state=unchecked]:translate-x-0")
+		})
+	});
+}
+//#endregion
+//#region src/components/ui/textarea.tsx
+function Textarea({ className, ...props }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+		"data-slot": "textarea",
+		className: cn("border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-[invalid=true]:ring-destructive/20 dark:aria-[invalid=true]:ring-destructive/40 aria-[invalid=true]:border-destructive dark:bg-input/30 flex [field-sizing:content] min-h-16 w-full rounded-md border bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm", className),
+		...props
+	});
+}
+//#endregion
+//#region src/components/song/TechniqueNotes.tsx
+var FIELD_CLASS$1 = "h-11 rounded-md border-input bg-card text-base shadow-xs focus-visible:ring-ring/40";
+/**
+* Technique notes for a song: short free-text notes with a kind label and a
+* Stage cue toggle. Notes keep the order they were added and stable ids across
+* edits; text is trimmed only at its edges and otherwise kept verbatim.
+*/
+function TechniqueNotes({ notes, onChange }) {
+	const [draftText, setDraftText] = (0, import_react.useState)("");
+	const [draftKind, setDraftKind] = (0, import_react.useState)(NoteKind.other);
+	const [editingId, setEditingId] = (0, import_react.useState)(null);
+	const [editText, setEditText] = (0, import_react.useState)("");
+	const [editKind, setEditKind] = (0, import_react.useState)(NoteKind.other);
+	function handleAdd() {
+		const text = draftText.trim();
+		if (text === "") return;
+		const id = `note-${Date.now()}-${notes.length}`;
+		onChange([...notes, {
+			id,
+			text,
+			kind: draftKind,
+			stageCue: false
+		}]);
+		setDraftText("");
+		setDraftKind(NoteKind.other);
+	}
+	function handleNoteKeyDown(event) {
+		if (event.key !== "Enter") return;
+		event.preventDefault();
+		handleAdd();
+	}
+	function handleRemove(id) {
+		onChange(notes.filter((note) => note.id !== id));
+		if (editingId === id) setEditingId(null);
+	}
+	function handleToggleCue(id, stageCue) {
+		onChange(notes.map((note) => note.id === id ? {
+			...note,
+			stageCue
+		} : note));
+	}
+	function startEdit(note) {
+		setEditingId(note.id);
+		setEditText(note.text);
+		setEditKind(note.kind);
+	}
+	function cancelEdit() {
+		setEditingId(null);
+		setEditText("");
+	}
+	function commitEdit(id) {
+		const text = editText.trim();
+		if (text === "") return;
+		onChange(notes.map((note) => note.id === id ? {
+			...note,
+			text,
+			kind: editKind
+		} : note));
+		setEditingId(null);
+		setEditText("");
+	}
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+		"data-ocid": "technique_notes.section",
+		className: "flex flex-col gap-4 rounded-lg border border-border bg-card p-5 shadow-subtle",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col gap-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+					className: "font-display text-lg font-semibold tracking-tight text-foreground",
+					children: "Technique notes"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-sm text-muted-foreground",
+					children: "Short reminders for strumming, arpeggios or performance. Mark the ones you want pinned as Stage cues in Practice View."
+				})]
+			}),
+			notes.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				"data-ocid": "technique_notes.empty_state",
+				className: "rounded-md border border-dashed border-border bg-muted/40 px-4 py-6 text-center text-sm text-muted-foreground",
+				children: "No technique notes yet."
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+				"data-ocid": "technique_notes.list",
+				className: "flex flex-col gap-2",
+				children: notes.map((note, index) => {
+					const isEditing = editingId === note.id;
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+						"data-ocid": `technique_notes.item.${index + 1}`,
+						className: "flex flex-col gap-3 rounded-md border border-border bg-background p-3",
+						children: [isEditing ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-col gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Textarea, {
+								value: editText,
+								"data-ocid": `technique_notes.edit_textarea.${index + 1}`,
+								"aria-label": "Edit note",
+								onChange: (event) => setEditText(event.target.value),
+								className: "min-h-16 rounded-md border-input bg-card text-base shadow-xs"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-wrap items-center gap-2",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+										value: editKind,
+										onValueChange: (next) => setEditKind(next),
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, {
+											"data-ocid": `technique_notes.edit_kind_select.${index + 1}`,
+											"aria-label": "Edit kind",
+											className: "h-9 w-40 rounded-md border-input bg-card text-sm shadow-xs",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {})
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: NOTE_KIND_OPTIONS.map((option) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+											value: option.value,
+											children: option.label
+										}, option.value)) })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+										type: "button",
+										size: "sm",
+										"data-ocid": `technique_notes.save_edit_button.${index + 1}`,
+										onClick: () => commitEdit(note.id),
+										disabled: editText.trim() === "",
+										className: "h-9 rounded-md",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, {
+											className: "size-4",
+											"aria-hidden": "true"
+										}), "Save note"]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+										type: "button",
+										variant: "ghost",
+										size: "sm",
+										"data-ocid": `technique_notes.cancel_edit_button.${index + 1}`,
+										onClick: cancelEdit,
+										className: "h-9 rounded-md",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, {
+											className: "size-4",
+											"aria-hidden": "true"
+										}), "Cancel"]
+									})
+								]
+							})]
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-start gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "min-w-0 flex-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "whitespace-pre-wrap break-words text-base text-foreground",
+									children: note.text
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "mt-1 inline-flex items-center rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground",
+									children: noteKindLabel(note.kind)
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+									type: "button",
+									variant: "outline",
+									size: "sm",
+									"data-ocid": `technique_notes.edit_button.${index + 1}`,
+									onClick: () => startEdit(note),
+									className: "h-8 rounded-md",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, {
+										className: "size-3.5",
+										"aria-hidden": "true"
+									}), "Edit"]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+									type: "button",
+									variant: "destructive",
+									size: "sm",
+									"data-ocid": `technique_notes.delete_button.${index + 1}`,
+									onClick: () => handleRemove(note.id),
+									className: "h-8 rounded-md",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, {
+										className: "size-3.5",
+										"aria-hidden": "true"
+									}), "Remove"]
+								})]
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2 border-t border-border pt-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Switch, {
+								id: `note-cue-${note.id}`,
+								"data-ocid": `technique_notes.cue_toggle.${index + 1}`,
+								checked: note.stageCue,
+								onCheckedChange: (checked) => handleToggleCue(note.id, checked)
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
+								htmlFor: `note-cue-${note.id}`,
+								className: "text-sm font-medium text-foreground",
+								children: "Stage cue"
+							})]
+						})]
+					}, note.id);
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-ocid": "technique_notes.add_form",
+				className: "flex flex-col gap-3 border-t border-border pt-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-col gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
+						htmlFor: "note-text",
+						className: "text-sm font-medium",
+						children: "Note"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+						id: "note-text",
+						"data-ocid": "technique_notes.note_input",
+						value: draftText,
+						onChange: (event) => setDraftText(event.target.value),
+						onKeyDown: handleNoteKeyDown,
+						placeholder: "e.g. Palm-mute the verse, open up on the chorus",
+						autoComplete: "off",
+						className: FIELD_CLASS$1
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-end gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-col gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
+							htmlFor: "note-kind",
+							className: "text-sm font-medium",
+							children: "Kind"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Select, {
+							value: draftKind,
+							onValueChange: (next) => setDraftKind(next),
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectTrigger, {
+								id: "note-kind",
+								"data-ocid": "technique_notes.kind_select",
+								className: "h-11 w-44 rounded-md border-input bg-card text-base shadow-xs",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {})
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectContent, { children: NOTE_KIND_OPTIONS.map((option) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItem, {
+								value: option.value,
+								children: option.label
+							}, option.value)) })]
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						type: "button",
+						"data-ocid": "technique_notes.add_button",
+						onClick: handleAdd,
+						disabled: draftText.trim() === "",
+						className: "h-11 rounded-md px-5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, {
+							className: "size-4",
+							"aria-hidden": "true"
+						}), "Add note"]
+					})]
+				})]
+			})
+		]
 	});
 }
 //#endregion
@@ -47332,6 +48377,8 @@ function SongForm({ mode, initialDraft, isSaving, status, onSave, onEdit, onAuto
 	const [title, setTitle] = (0, import_react.useState)(initialDraft.title);
 	const [artist, setArtist] = (0, import_react.useState)(initialDraft.artist);
 	const [language, setLanguage] = (0, import_react.useState)(initialDraft.language);
+	const [readiness, setReadiness] = (0, import_react.useState)(initialDraft.readiness);
+	const [notes, setNotes] = (0, import_react.useState)(initialDraft.notes);
 	const [titleError, setTitleError] = (0, import_react.useState)(null);
 	const history = useChordHistory(withOffset({
 		lyrics: initialDraft.lyrics,
@@ -47341,11 +48388,35 @@ function SongForm({ mode, initialDraft, isSaving, status, onSave, onEdit, onAuto
 	const transposeOffset = readOffset(document);
 	const documentRef = (0, import_react.useRef)(document);
 	documentRef.current = document;
-	const autosaveSave = (0, import_react.useCallback)(async (doc) => {
-		if (onAutosave) await onAutosave(doc);
-	}, [onAutosave]);
-	const autosave = useAutosave({
+	const readinessRef = (0, import_react.useRef)(readiness);
+	readinessRef.current = readiness;
+	const notesRef = (0, import_react.useRef)(notes);
+	notesRef.current = notes;
+	const autosaveDocument = (0, import_react.useMemo)(() => {
+		return {
+			lyrics: document.lyrics,
+			chords: document.chords
+		};
+	}, [
 		document,
+		readiness,
+		notes
+	]);
+	const autosaveSave = (0, import_react.useCallback)(async (doc) => {
+		if (!onAutosave) return;
+		await onAutosave(doc, {
+			title: initialDraft.title,
+			artist: initialDraft.artist,
+			language: initialDraft.language,
+			lyrics: doc.lyrics,
+			chords: doc.chords,
+			readiness: readinessRef.current,
+			notes: notesRef.current,
+			version: initialDraft.version
+		});
+	}, [onAutosave, initialDraft]);
+	const autosave = useAutosave({
+		document: autosaveDocument,
 		enabled: autosaveEnabled && onAutosave !== void 0,
 		save: autosaveSave
 	});
@@ -47391,6 +48462,13 @@ function SongForm({ mode, initialDraft, isSaving, status, onSave, onEdit, onAuto
 				column: BigInt(chord.column),
 				anchorText: chord.anchorText,
 				orphaned: chord.orphaned
+			})),
+			readiness,
+			notes: notes.map((note, index) => ({
+				id: BigInt(index + 1),
+				text: note.text,
+				kind: note.kind,
+				stageCue: note.stageCue
 			}))
 		});
 	}
@@ -47493,6 +48571,13 @@ function SongForm({ mode, initialDraft, isSaving, status, onSave, onEdit, onAuto
 							}, option.value)) })]
 						})]
 					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ReadinessSelect, {
+						value: readiness,
+						onChange: (next) => {
+							setReadiness(next);
+							markEdited();
+						}
+					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-col gap-2",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
@@ -47512,6 +48597,13 @@ function SongForm({ mode, initialDraft, isSaving, status, onSave, onEdit, onAuto
 								onRetry: autosave.retry
 							}) : null
 						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TechniqueNotes, {
+						notes,
+						onChange: (next) => {
+							setNotes(next);
+							markEdited();
+						}
 					})
 				]
 			}),
@@ -47722,6 +48814,13 @@ function EditSongForm({ id }) {
 			language: song.language,
 			lyrics: song.lyrics,
 			chords: fromBackendChords(song).chords,
+			readiness: song.readiness,
+			notes: song.notes.map((note) => ({
+				id: note.id.toString(),
+				text: note.text,
+				kind: note.kind,
+				stageCue: note.stageCue
+			})),
 			version: Number(song.version)
 		},
 		updateSong,
@@ -47736,9 +48835,9 @@ function EditSongForm({ id }) {
 */
 function LoadedSongForm({ songId, initialDraft, updateSong, status, setStatus }) {
 	const versionRef = (0, import_react.useRef)(initialDraft.version);
-	const persist = (0, import_react.useCallback)(async (document) => {
+	const persist = (0, import_react.useCallback)(async (document, draft) => {
 		const input = buildSongInput({
-			...initialDraft,
+			...draft,
 			lyrics: document.lyrics,
 			chords: document.chords
 		}, { baseVersion: versionRef.current });
@@ -47747,11 +48846,7 @@ function LoadedSongForm({ songId, initialDraft, updateSong, status, setStatus })
 			input
 		});
 		versionRef.current = Number(saved.version);
-	}, [
-		initialDraft,
-		songId,
-		updateSong
-	]);
+	}, [songId, updateSong]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SongForm, {
 		mode: "edit",
 		initialDraft,
@@ -47802,10 +48897,16 @@ var editSongRoute = createRoute({
 	path: "/songs/$id",
 	component: SongFormPage
 });
+var practiceRoute = createRoute({
+	getParentRoute: () => rootRoute,
+	path: "/songs/$id/practice",
+	component: PracticePage
+});
 var router = createRouter({ routeTree: rootRoute.addChildren([
 	libraryRoute,
 	newSongRoute,
-	editSongRoute
+	editSongRoute,
+	practiceRoute
 ]) });
 function App() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RouterProvider, { router });

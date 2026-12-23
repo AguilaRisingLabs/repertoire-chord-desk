@@ -1,4 +1,4 @@
-// Generated from tests/e2e/specs/reopen-song-keeps-chord.json (spec edbca5487d650774). Edit the spec, not this file.
+// Generated from tests/e2e/specs/readiness-and-library-filter.json (spec 5404c9aab333569d). Edit the spec, not this file.
 import { test } from "@e2e-dev/web";
 import type { Locator, Screen } from "e2e";
 import { expect } from "e2e";
@@ -82,22 +82,35 @@ async function waitForSignInControl(browser) {
   }
 }
 
-test("reopen-song-keeps-chord", async ({ app, agent, screen, browser }) => {
+test("readiness-and-library-filter", async ({ app, agent, screen, browser }) => {
   const flow = flowChecks();
   await app.open("/");
 
   if (!skippedSteps.includes(0)) {
     await waitForSignInControl(browser);
-    await agent.act("Sign in\nDo not do the next step yet: Open the song Vuelve Test");
+    await agent.act("Sign in\nDo not do the next step yet: Create a song titled Luna de Xelaju by Paco Perez and press Save");
   }
   await flow.check(0, async () => { await expect(await shownText(screen, "Library")).toBeVisible({ timeout: 15000 }); }, async () => (await shownText(screen, "Library")).isVisible());
 
-  if (!skippedSteps.includes(1)) await agent.act("Open the song Vuelve Test\nDo not do the next step yet: Open the song Vuelve Test", { maxModelCalls: 20 });
-  await flow.check(1, async () => { await expect(await shownText(screen, "Vuelve Test", true)).toBeVisible(); }, async () => (await shownText(screen, "Vuelve Test", true)).isVisible());
+  if (!skippedSteps.includes(1)) await agent.act("Create a song titled Luna de Xelaju by Paco Perez and press Save\nDo not do the next step yet: Set Readiness to Rehearsing", { maxModelCalls: 20 });
+  await flow.check(1, async () => { await expect(await shownText(screen, "Song saved.")).toBeVisible(); }, async () => (await shownText(screen, "Song saved.")).isVisible());
+
+  if (!skippedSteps.includes(2)) await agent.act("Set Readiness to Rehearsing\nDo not do the next step yet: Press Save", { maxModelCalls: 20 });
+  await flow.check(2, async () => { await expect(await shownText(screen, "Rehearsing", true)).toBeVisible(); }, async () => (await shownText(screen, "Rehearsing", true)).isVisible());
+
+  if (!skippedSteps.includes(3)) await agent.act("Press Save\nDo not do the next step yet: Open Luna de Xelaju", { maxModelCalls: 20 });
+  await flow.check(3, async () => { await expect(await shownText(screen, "Song saved.")).toBeVisible(); }, async () => (await shownText(screen, "Song saved.")).isVisible());
 
   await browser.reload();
-  await flow.check(2, async () => { await expect(await shownText(screen, "Vuelve, vuelve a casa.")).toBeVisible(); }, async () => (await shownText(screen, "Vuelve, vuelve a casa.")).isVisible());
+  await flow.check(4, async () => { await expect(await shownText(screen, "Library")).toBeVisible(); }, async () => (await shownText(screen, "Library")).isVisible());
 
-  if (!skippedSteps.includes(3)) await agent.act("Open the song Vuelve Test", { maxModelCalls: 20 });
-  await flow.check(3, async () => { await expect(await shownText(screen, "Vuelve, vuelve a casa.")).toBeVisible(); }, async () => (await shownText(screen, "Vuelve, vuelve a casa.")).isVisible());
+  if (!skippedSteps.includes(5)) await agent.act("Open Luna de Xelaju\nDo not do the next step yet: Press Back to Library", { maxModelCalls: 20 });
+  await flow.check(5, async () => { await expect(await shownText(screen, "Rehearsing")).toBeVisible(); }, async () => (await shownText(screen, "Rehearsing")).isVisible());
+
+  if (!skippedSteps.includes(6)) await agent.act("Press Back to Library\nDo not do the next step yet: Filter the Library by Rehearsing", { maxModelCalls: 20 });
+  await flow.check(6, async () => { await expect(await shownText(screen, "Luna de Xelaju")).toBeVisible(); }, async () => (await shownText(screen, "Luna de Xelaju")).isVisible());
+
+  if (!skippedSteps.includes(7)) await agent.act("Filter the Library by Rehearsing", { maxModelCalls: 20 });
+  await flow.check(7, async () => { await expect(await shownText(screen, "Luna de Xelaju")).toBeVisible(); }, async () => (await shownText(screen, "Luna de Xelaju")).isVisible());
+  await flow.check(8, async () => { await expect(screen.getByText(spacedText("Cielo Rojo"), { exact: false, visible: true })).toHaveCount(0); }, async () => (await screen.getByText(spacedText("Cielo Rojo"), { exact: false, visible: true }).count()) === 0);
 });

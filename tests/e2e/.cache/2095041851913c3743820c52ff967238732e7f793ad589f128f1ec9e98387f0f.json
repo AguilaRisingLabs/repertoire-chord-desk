@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-22T22:34:08.401Z",
+  "createdAt": "2026-12-23T22:57:21.299Z",
   "payload": {
     "actions": [
       {
@@ -18,9 +18,9 @@
       "version": "2"
     },
     "recordedFor": {
-      "testId": "reopen-song-keeps-chord.e2e.ts::reopen-song-keeps-chord",
+      "testId": "readiness-and-library-filter.e2e.ts::readiness-and-library-filter",
       "targetId": "web",
-      "instructionDigest": "a9dd2421fed48dd8f7ba54eed997f91190a71772222865b9dbc7d8648d0a17a3",
+      "instructionDigest": "71779f8a4d022d8a323e5b332b73a90fd9fc5392d7b165e0f201713e7f8ebfed",
       "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "callIndex": 0,
       "agent": "default"
@@ -29,7 +29,7 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Sign-in completed: the library page shows a \"Sign out\" control and the user's songs (\"Your songs · 2\", Library with two Draft Space Test entries).",
+    "summary": "Sign-in completed: the app now shows the signed-in Library page with a \"Sign out\" button, 3 songs listed, and readiness filters (All, Learning, Rehearsing, Ready to perform).",
     "startPath": "/",
     "endPath": "/",
     "endAnchors": [
@@ -41,7 +41,7 @@
         "name": "Sign out"
       },
       {
-        "text": "Your songs · 2"
+        "text": "Your songs · 3"
       },
       {
         "role": "heading",
@@ -52,13 +52,18 @@
         "name": "New Song"
       },
       {
-        "text": "Draft Space Test"
+        "text": "Readiness"
       },
       {
-        "text": "No artist or composer"
+        "role": "button",
+        "name": "All",
+        "states": [
+          "pressed"
+        ]
       },
       {
-        "text": "English"
+        "role": "button",
+        "name": "Learning"
       }
     ],
     "goneAnchors": [

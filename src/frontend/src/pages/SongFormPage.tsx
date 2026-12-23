@@ -121,6 +121,13 @@ function EditSongForm({ id }: { id: bigint }) {
         language: song.language,
         lyrics: song.lyrics,
         chords: fromBackendChords(song).chords,
+        readiness: song.readiness,
+        notes: song.notes.map((note) => ({
+          id: note.id.toString(),
+          text: note.text,
+          kind: note.kind,
+          stageCue: note.stageCue,
+        })),
         version: Number(song.version),
       }}
       updateSong={updateSong}
@@ -153,10 +160,10 @@ function LoadedSongForm({
   const versionRef = useRef(initialDraft.version);
 
   const persist = useCallback(
-    async (document: ChordDocument) => {
+    async (document: ChordDocument, draft: SongDraft) => {
       const input = buildSongInput(
         {
-          ...initialDraft,
+          ...draft,
           lyrics: document.lyrics,
           chords: document.chords,
         },
@@ -165,7 +172,7 @@ function LoadedSongForm({
       const saved = await updateSong.mutateAsync({ id: songId, input });
       versionRef.current = Number(saved.version);
     },
-    [initialDraft, songId, updateSong],
+    [songId, updateSong],
   );
 
   return (

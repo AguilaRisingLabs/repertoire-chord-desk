@@ -42,6 +42,18 @@ export const Language = IDL.Variant({
   'french' : IDL.Null,
   'english' : IDL.Null,
 });
+export const NoteKind = IDL.Variant({
+  'strumming' : IDL.Null,
+  'reminder' : IDL.Null,
+  'other' : IDL.Null,
+  'arpeggio' : IDL.Null,
+});
+export const TechniqueNote = IDL.Record({
+  'id' : IDL.Nat,
+  'kind' : NoteKind,
+  'text' : IDL.Text,
+  'stageCue' : IDL.Bool,
+});
 export const Chord = IDL.Record({
   'id' : IDL.Nat,
   'orphaned' : IDL.Bool,
@@ -50,13 +62,20 @@ export const Chord = IDL.Record({
   'column' : IDL.Nat,
   'symbol' : IDL.Text,
 });
+export const Readiness = IDL.Variant({
+  'rehearsing' : IDL.Null,
+  'learning' : IDL.Null,
+  'readyToPerform' : IDL.Null,
+});
 export const SongInput = IDL.Record({
   'title' : IDL.Text,
   'lyrics' : IDL.Text,
   'language' : Language,
+  'notes' : IDL.Vec(TechniqueNote),
   'artist' : IDL.Text,
   'chords' : IDL.Vec(Chord),
   'baseVersion' : IDL.Opt(IDL.Nat),
+  'readiness' : Readiness,
 });
 export const Song = IDL.Record({
   'id' : IDL.Nat,
@@ -67,8 +86,10 @@ export const Song = IDL.Record({
   'language' : Language,
   'version' : IDL.Nat,
   'updatedAt' : IDL.Int,
+  'notes' : IDL.Vec(TechniqueNote),
   'artist' : IDL.Text,
   'chords' : IDL.Vec(Chord),
+  'readiness' : Readiness,
 });
 export const Value = IDL.Variant({
   'int' : IDL.Int,
@@ -137,6 +158,18 @@ export const idlFactory = ({ IDL }) => {
     'french' : IDL.Null,
     'english' : IDL.Null,
   });
+  const NoteKind = IDL.Variant({
+    'strumming' : IDL.Null,
+    'reminder' : IDL.Null,
+    'other' : IDL.Null,
+    'arpeggio' : IDL.Null,
+  });
+  const TechniqueNote = IDL.Record({
+    'id' : IDL.Nat,
+    'kind' : NoteKind,
+    'text' : IDL.Text,
+    'stageCue' : IDL.Bool,
+  });
   const Chord = IDL.Record({
     'id' : IDL.Nat,
     'orphaned' : IDL.Bool,
@@ -145,13 +178,20 @@ export const idlFactory = ({ IDL }) => {
     'column' : IDL.Nat,
     'symbol' : IDL.Text,
   });
+  const Readiness = IDL.Variant({
+    'rehearsing' : IDL.Null,
+    'learning' : IDL.Null,
+    'readyToPerform' : IDL.Null,
+  });
   const SongInput = IDL.Record({
     'title' : IDL.Text,
     'lyrics' : IDL.Text,
     'language' : Language,
+    'notes' : IDL.Vec(TechniqueNote),
     'artist' : IDL.Text,
     'chords' : IDL.Vec(Chord),
     'baseVersion' : IDL.Opt(IDL.Nat),
+    'readiness' : Readiness,
   });
   const Song = IDL.Record({
     'id' : IDL.Nat,
@@ -162,8 +202,10 @@ export const idlFactory = ({ IDL }) => {
     'language' : Language,
     'version' : IDL.Nat,
     'updatedAt' : IDL.Int,
+    'notes' : IDL.Vec(TechniqueNote),
     'artist' : IDL.Text,
     'chords' : IDL.Vec(Chord),
+    'readiness' : Readiness,
   });
   const Value = IDL.Variant({
     'int' : IDL.Int,

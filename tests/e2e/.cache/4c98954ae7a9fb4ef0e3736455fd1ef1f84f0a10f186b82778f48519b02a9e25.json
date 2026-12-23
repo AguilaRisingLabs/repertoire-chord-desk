@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-22T00:10:25.809Z",
+  "createdAt": "2026-12-23T22:31:14.277Z",
   "payload": {
     "actions": [
       {
@@ -28,7 +28,7 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Pressed \"Back to Library\" on the saved-song form; the app returned to the Library page showing \"Your songs · 1\" with the song \"Cielo Rojo\" by Los Lobos (Spanish) listed.",
+    "summary": "The app is on the Library page (path /) showing \"Your songs · 1\" with the song \"Cielo Rojo\" by Los Lobos (Learning, Spanish) listed. The Back to Library navigation took effect.",
     "startPath": "/songs/new",
     "endPath": "/",
     "endAnchors": [
@@ -44,18 +44,26 @@
         "name": "New Song"
       },
       {
+        "role": "button",
+        "name": "All",
+        "states": [
+          "pressed"
+        ]
+      },
+      {
+        "role": "button",
+        "name": "Learning"
+      },
+      {
+        "role": "button",
+        "name": "Rehearsing"
+      },
+      {
+        "role": "button",
+        "name": "Ready to perform"
+      },
+      {
         "text": "Cielo Rojo"
-      },
-      {
-        "text": "Los Lobos"
-      },
-      {
-        "role": "listitem",
-        "name": "Cielo Rojo Los Lobos Spanish"
-      },
-      {
-        "role": "link",
-        "name": "Cielo Rojo Los Lobos Spanish"
       }
     ],
     "goneAnchors": [
@@ -88,10 +96,10 @@
         "text": "Language"
       },
       {
-        "text": "Lyrics"
+        "text": "Lyrics & Chords"
       }
     ],
-    "endWaitMs": 10620,
+    "endWaitMs": 10136,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

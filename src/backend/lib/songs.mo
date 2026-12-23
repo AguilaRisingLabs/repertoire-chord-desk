@@ -54,6 +54,8 @@ module {
       createdAt = now;
       updatedAt = now;
       chords = input.chords;
+      readiness = input.readiness;
+      notes = input.notes;
       version = 0;
     };
     songsOf(store, caller).add(id, song);
@@ -97,6 +99,8 @@ module {
           createdAt = existing.createdAt;
           updatedAt = Time.now();
           chords = input.chords;
+          readiness = input.readiness;
+          notes = input.notes;
           version = existing.version + 1;
         };
         songs.add(id, updated);

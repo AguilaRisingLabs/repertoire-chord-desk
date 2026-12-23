@@ -13,6 +13,15 @@ type Chord__28594828 =
     orphaned : Bool;
     symbol : Text
   };
+type Chord__511709646 =
+  {
+    anchorText : Text;
+    column : Nat;
+    id : Nat;
+    line : Nat;
+    orphaned : Bool;
+    symbol : Text
+  };
 type Chord__606290540 =
   {
     anchorText : Text;
@@ -29,6 +38,7 @@ type Internal__490304972<K, V> =
 type Language__1036654522 =
   {#english; #french; #other; #portuguese; #spanish};
 type Language__22065978 = {#english; #french; #other; #portuguese; #spanish};
+type Language__32080163 = {#english; #french; #other; #portuguese; #spanish};
 type Language__879487106 = {#english; #french; #other; #portuguese; #spanish};
 type Leaf__980843946<K, V> = {data : Data__788600287<K, V>};
 type Map__708614415<K, V> = Map__971250969<K, V>;
@@ -51,6 +61,13 @@ type NewActor__810617156 =
     songStore :
       Map__708614415<Principal, Map__708614415<Nat, NewSong__578319822>>
   };
+type NewActor__883842177 =
+  {
+    accessControlState : AccessControlState__204832294;
+    songIdCounters : Map__708614415<Principal, Nat>;
+    songStore :
+      Map__708614415<Principal, Map__708614415<Nat, NewSong__88768371>>
+  };
 type NewSong__578319822 =
   {
     artist : Text;
@@ -64,8 +81,25 @@ type NewSong__578319822 =
     updatedAt : Int;
     version : Nat
   };
+type NewSong__88768371 =
+  {
+    artist : Text;
+    chords : [Chord__511709646];
+    createdAt : Int;
+    id : Nat;
+    language : Language__32080163;
+    lyrics : Text;
+    notes : [TechniqueNote__164109297];
+    owner : Principal;
+    readiness : Readiness__29542848;
+    title : Text;
+    updatedAt : Int;
+    version : Nat
+  };
 type Node__431649168<K, V> =
   {#internal : Internal__490304972<K, V>; #leaf : Leaf__980843946<K, V>};
+type NoteKind__318868113 = {#arpeggio; #other; #reminder; #strumming};
+type NoteKind__639815864 = {#arpeggio; #other; #reminder; #strumming};
 type OldActor__512397517 = {};
 type OldActor__596083101 =
   {
@@ -73,6 +107,26 @@ type OldActor__596083101 =
     songIdCounters : Map__708614415<Principal, Nat>;
     songStore :
       Map__708614415<Principal, Map__708614415<Nat, OldSong__664757551>>
+  };
+type OldActor__864070022 =
+  {
+    accessControlState : AccessControlState__204832294;
+    songIdCounters : Map__708614415<Principal, Nat>;
+    songStore :
+      Map__708614415<Principal, Map__708614415<Nat, OldSong__16019341>>
+  };
+type OldSong__16019341 =
+  {
+    artist : Text;
+    chords : [Chord__511709646];
+    createdAt : Int;
+    id : Nat;
+    language : Language__32080163;
+    lyrics : Text;
+    owner : Principal;
+    title : Text;
+    updatedAt : Int;
+    version : Nat
   };
 type OldSong__664757551 =
   {
@@ -85,6 +139,8 @@ type OldSong__664757551 =
     title : Text;
     updatedAt : Int
   };
+type Readiness__29542848 = {#learning; #readyToPerform; #rehearsing};
+type Readiness__814227757 = {#learning; #readyToPerform; #rehearsing};
 type Song__1053014628 =
   {
     artist : Text;
@@ -104,15 +160,22 @@ type Song__231481214 =
     id : Nat;
     language : Language__22065978;
     lyrics : Text;
+    notes : [TechniqueNote__279701054];
     owner : Principal;
+    readiness : Readiness__814227757;
     title : Text;
     updatedAt : Int;
     version : Nat
   };
+type TechniqueNote__164109297 =
+  {id : Nat; kind : NoteKind__318868113; stageCue : Bool; text : Text};
+type TechniqueNote__279701054 =
+  {id : Nat; kind : NoteKind__639815864; stageCue : Bool; text : Text};
 type UserRole__256279894 = {#admin; #guest; #user};
 {
   "00000000_000000" : OldActor__512397517 -> NewActor__769816496;
-  "20261222_000000" : (old : OldActor__596083101) -> NewActor__810617156
+  "20261222_000000" : (old : OldActor__596083101) -> NewActor__810617156;
+  "20261223_000000" : (old : OldActor__864070022) -> NewActor__883842177
 }
 actor  {
   stable accessControlState :
