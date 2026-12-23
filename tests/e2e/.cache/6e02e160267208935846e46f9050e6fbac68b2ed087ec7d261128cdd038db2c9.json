@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-22T22:29:56.286Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap textbox \"Lyrics\"",
+        "target": {
+          "role": "textbox",
+          "name": "Lyrics",
+          "text": "Hello world",
+          "placeholder": "Type or paste the lyrics here…"
+        }
+      },
+      {
+        "name": "press",
+        "summary": "press \"Enter\" on textbox \"Lyrics\"",
+        "target": {
+          "role": "textbox",
+          "name": "Lyrics",
+          "text": "Hello world",
+          "placeholder": "Type or paste the lyrics here…"
+        },
+        "key": "Enter"
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "editor-space-and-chord-placement.e2e.ts::editor-space-and-chord-placement",
+      "targetId": "web",
+      "instructionDigest": "c875d88aeb5d9b2d553cb2478c8e33bd600582921875283b7ef6a348ea228223",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Pressed Enter in the Lyrics field; the value became \"Hello world\\n\", adding a second line. The existing chord G now shows \"Needs placement\" since its lyric text moved to line 1.",
+    "startPath": "/songs/new",
+    "endPath": "/songs/new",
+    "endAnchors": [
+      {
+        "role": "button",
+        "name": "Chord G, needs placement",
+        "text": "G",
+        "states": [
+          "pressed"
+        ]
+      },
+      {
+        "text": "Needs placement"
+      },
+      {
+        "role": "button",
+        "name": "G"
+      },
+      {
+        "text": "These chords lost their lyric text. Select one, then use the arrow keys or drag it back above a syllable."
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "button",
+        "name": "Chord G",
+        "text": "G",
+        "states": [
+          "pressed"
+        ]
+      }
+    ],
+    "endWaitMs": 10727,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

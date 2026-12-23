@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-22T22:11:29.562Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"Draft Space Test\" into textbox \"Title *\"",
+        "target": {
+          "role": "textbox",
+          "name": "Title *",
+          "placeholder": "e.g. Hallelujah"
+        },
+        "value": "Draft Space Test"
+      },
+      {
+        "name": "type",
+        "summary": "type \"Hello world\" into textbox \"Lyrics\"",
+        "target": {
+          "role": "textbox",
+          "name": "Lyrics",
+          "placeholder": "Type or paste the lyrics here…"
+        },
+        "value": "Hello world"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Save\"",
+        "target": {
+          "role": "button",
+          "name": "Save"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "editor-space-and-chord-placement.e2e.ts::editor-space-and-chord-placement",
+      "targetId": "web",
+      "instructionDigest": "2b76f8722ae850c44e8013c6617d2f2df6bc9f41f05e689e8a23f24b5d5357a9",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Filled Title \"Draft Space Test\" and lyrics \"Hello world\", then pressed Save (the Create Song control). The app showed \"Song saved.\" and the Save button re-enabled.",
+    "startPath": "/songs/new",
+    "endPath": "/songs/new",
+    "endAnchors": [
+      {
+        "role": "textbox",
+        "name": "Title *",
+        "placeholder": "e.g. Hallelujah",
+        "value": "Draft Space Test"
+      },
+      {
+        "role": "textbox",
+        "name": "Lyrics",
+        "text": "Hello world",
+        "placeholder": "Type or paste the lyrics here…",
+        "value": "Hello world"
+      },
+      {
+        "text": "Song saved."
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "textbox",
+        "name": "Title *",
+        "placeholder": "e.g. Hallelujah"
+      },
+      {
+        "role": "textbox",
+        "name": "Lyrics",
+        "placeholder": "Type or paste the lyrics here…"
+      }
+    ],
+    "endWaitMs": 11004,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

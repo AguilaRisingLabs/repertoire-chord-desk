@@ -192,7 +192,7 @@ export function ChordEditor({
     const normalized = normalizeChordSymbol(symbolInput);
     if (normalized === "" || !isValidChordSymbol(normalized)) {
       setRejection(
-        `“${symbolInput.trim() || "…"}” isn't a chord. Try C, Am, G7 or D/F#.`,
+        `“${symbolInput.trim() || "…"}” isn't a valid chord. Check the spelling and try again.`,
       );
       return;
     }
@@ -243,8 +243,10 @@ export function ChordEditor({
   }
 
   function handlePlaceAtCaret() {
+    // Always open a fresh, empty placement at the caret. Editing an existing
+    // chord stays available through the selected-chord panel's "Edit symbol".
     const caret = readCaret();
-    openAt(caret.line, caret.column);
+    openEditor({ line: caret.line, column: caret.column, chordId: null }, "");
   }
 
   function handleChordSelect(id: string) {
@@ -325,8 +327,10 @@ export function ChordEditor({
     return Math.max(1, Math.floor(length / columnsPerRow) + 1);
   }
 
-  // The textarea scrolls internally; offset the lane stack so each line's lane
-  // stays aligned with its lyric line as the user scrolls.
+  // One source of truth for the editor's vertical geometry: the lyric textarea
+  // content height. The chord guide overlay is pinned to exactly this height so
+  // the space above the first lyric line can never drift or accumulate as lines
+  // are added and removed.
   const textareaHeight =
     Math.max(lines.length, 1) * LINE_HEIGHT + TEXTAREA_PAD_Y * 2;
 
@@ -388,32 +392,9 @@ export function ChordEditor({
           0
         </span>
 
-        <div className="flex flex-col">
-          {lineIds.map((lineId, line) => (
-            <div
-              key={lineId}
-              className="border-b border-border/60 last:border-b-0"
-            >
-              <ChordLane
-                chords={renderLane(line)}
-                rows={renderRows(line)}
-                columnsPerRow={columnsPerRow}
-                selectedId={selectedId}
-                onSelect={handleChordSelect}
-                onDragStart={setDraggingId}
-                onDragEnd={() => setDraggingId(null)}
-                onPlace={(column) => {
-                  const lineLength = (lines[line] ?? "").length;
-                  const clamped = Math.min(Math.max(column, 0), lineLength);
-                  openAt(line, clamped);
-                }}
-              />
-            </div>
-          ))}
-        </div>
-
         <div
           className="relative"
+          style={{ height: `${textareaHeight}px` }}
           onDragOver={(event) => {
             if (draggingId) event.preventDefault();
           }}
@@ -447,6 +428,41 @@ export function ChordEditor({
             style={{ height: `${textareaHeight}px` }}
             className="chord-grid lyrics-preserve block w-full resize-none overflow-y-auto border-0 bg-transparent p-0 py-2 text-base leading-[1.6] text-foreground outline-none placeholder:text-muted-foreground"
           />
+
+          {/* Invisible chord guide: one clickable strip per visual lyric line,
+              overlaid on the lyric text so it shares the textarea's exact
+              height and never adds space above the first line. The overlay is
+              pointer-transparent; only the chord buttons and the thin guide
+              strip above each line capture clicks, so the lyric textarea keeps
+              receiving clicks on the text itself. */}
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0"
+            style={{ height: `${textareaHeight}px` }}
+          >
+            {lineIds.map((lineId, line) => (
+              <div
+                key={lineId}
+                className="pointer-events-none"
+                style={{ height: `${renderRows(line) * LINE_HEIGHT}px` }}
+              >
+                <ChordLane
+                  chords={renderLane(line)}
+                  rows={renderRows(line)}
+                  columnsPerRow={columnsPerRow}
+                  lineHeight={LINE_HEIGHT}
+                  selectedId={selectedId}
+                  onSelect={handleChordSelect}
+                  onDragStart={setDraggingId}
+                  onDragEnd={() => setDraggingId(null)}
+                  onPlace={(column) => {
+                    const lineLength = (lines[line] ?? "").length;
+                    const clamped = Math.min(Math.max(column, 0), lineLength);
+                    openAt(line, clamped);
+                  }}
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -465,8 +481,7 @@ export function ChordEditor({
               htmlFor="chord-symbol-input"
               className="text-sm font-medium text-foreground"
             >
-              {target.chordId ? "Edit chord" : "Place chord"} at line{" "}
-              {target.line + 1}, column {target.column + 1}
+              Chord
             </label>
             <Input
               id="chord-symbol-input"
@@ -486,7 +501,6 @@ export function ChordEditor({
                   closeEditor();
                 }
               }}
-              placeholder="C, Am, G7, D/F#"
               autoComplete="off"
               spellCheck={false}
               aria-invalid={rejection ? true : undefined}

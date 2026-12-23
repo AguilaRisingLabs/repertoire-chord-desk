@@ -22,6 +22,24 @@
       ],
       "last": "passed"
     },
+    "editor-space-and-chord-placement": {
+      "plan": [
+        "10668fb7795c1d4e",
+        "12ee6db1b5620abd",
+        "3474701d30514d34",
+        "44976687cc6fc477",
+        "44c74f255bc3f485",
+        "5910000b054ba5b5",
+        "659993fc12abed2c",
+        "743efb40d18141c6",
+        "8a502357f0761082",
+        "8c21a6db9399eb34",
+        "8ced2237e894a95f",
+        "c2c375f4fff2e397",
+        "f789459f5a77ad96"
+      ],
+      "last": "passed"
+    },
     "empty-title-blocked": {
       "plan": [
         "b9838e395949697f",
@@ -70,6 +88,15 @@
       ],
       "last": "passed"
     },
+    "reopen-song-keeps-chord": {
+      "plan": [
+        "44976687cc6fc477",
+        "8a502357f0761082",
+        "8c21a6db9399eb34",
+        "8ced2237e894a95f"
+      ],
+      "last": "failed"
+    },
     "second-account-sees-only-its-own-songs": {
       "plan": [
         "b9838e395949697f",
@@ -93,8 +120,10 @@
     "multiline-paste-save-reopen",
     "enter-newline-and-blank-line",
     "existing-songs-unchanged",
-    "second-account-sees-only-its-own-songs",
     "anchor-second-vuelve",
-    "multiline-blank-line-fidelity"
+    "multiline-blank-line-fidelity",
+    "second-account-sees-only-its-own-songs",
+    "editor-space-and-chord-placement",
+    "reopen-song-keeps-chord"
   ]
 }

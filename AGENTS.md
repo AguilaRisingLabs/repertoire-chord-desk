@@ -14,6 +14,10 @@
 - Report observed behavior and the smallest proposed fix for any failure, then wait for approval before fixing.
 - Keep editor changes scoped to the editor and preserve existing song records.
 - Keep builds in draft; do not publish without explicit approval.
+- Keep fixes in the draft preview; do not publish or modify live song data.
+- Preserve intentional blank lyric lines and existing chord placements when changing the editor.
+- Keep editor fixes in the draft; do not publish or touch live song data.
+- Verify editor changes with a disposable song in the draft preview.
 
 ## Accepted Requirements
 
@@ -27,12 +31,6 @@
 
 ## Learnings
 
-- Candid enums such as Language are generated values: import them from @/backend and use Language.english, never a string literal.
-- Lyrics fidelity: store Motoko Text verbatim (never trim or normalise) and render with a lyrics-preserve utility (white-space: pre-wrap).
-- Chord anchoring stores line/column/anchorText per chord and re-searches anchorText on lyric edits; wrap and resize are pure layout so chords never move.
-- Autosave serializes saves with a monotonic client sequence so only the newest response sets Saved; the backend baseVersion rejects stale writes with #staleVersion.
-- OQL auto-derivation of a record with an array field needs a top-level module exporting `_toRow : [T] -> Value`; a per-element `_toRow` alone fails M0230.
-- Backend stale-version is a trap (message 'This song was changed elsewhere'); wrap updateSong in try/catch to surface a distinguishable SongSaveError.
 - Enhanced Migration: a new stable field needs both a new migration head file and the main.mo stable declaration; never edit an already-deployed migration file.
 - The v2 chord editor is a monospace character grid: click a lyric position (or arrow-key and Enter) to open an inline chord input, then press Place; chords render in a lane above each lyric line.
 - Editor toolbar strings: 'Undo', 'Redo', 'Transpose' with − / + and a semitone offset readout; autosave status shows 'Saving…', 'Saved' or 'Save failed — please try again.' with a 'Retry' button.
@@ -52,3 +50,9 @@
 - The saved e2e spec tests/e2e/specs/anchor-second-vuelve.json is the source of truth for the generated tests/e2e/anchor-second-vuelve.e2e.ts; a build cannot hand-edit either file, so the only correction path is restating the flow's steps/checks through pre_commit_checks mainFlowHints.
 - A test-only change makes the local preflight skip the browser run with skipped_no_production_change, so the position assertions cannot be confirmed by a browser run in that build; report that honestly instead of claiming the test passed.
 - Source QA reads the saved spec on disk, which the runtime rewrites only at local deploy, so a restated flow still shows the old checks to a pre-deploy review.
+- ChordLane guide rows must be sized in px from the textarea's LINE_HEIGHT (25.6px, leading-[1.6] at 16px), never em, or the guide block drifts from the lyric block and guides stack as lines grow.
+- The chord lane stack is a separate flex column above the single lyrics textarea; keep one lane row per lyric line and derive lane height from the same line-height constant as the textarea.
+- Chord guide must be a pointer-events-none overlay pinned to the textarea's own height; only the thin guide strip and chord buttons take pointer events, so clicking the lyrics still focuses the textarea.
+- Placed chords must render as buttons with aria-label exactly "Chord <symbol>"; an aria-hidden overlay hides them from role queries and breaks saved flows.
+- The Place chord toolbar button must always open a fresh empty placement; editing an existing chord stays on the selected-chord panel's Edit symbol button.
+- Chord input: plain "Chord" label, no placeholder and no example chords in the rejection message; validation, edit and transpose unchanged.

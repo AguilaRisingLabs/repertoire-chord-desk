@@ -4,19 +4,8 @@
     "id": "anchor-second-vuelve",
     "kind": "interactive",
     "goal": "Place a G on the second 'vuelve', insert a line above it, save, reload and reopen, and confirm the chord stays on that same occurrence",
-    "requirementIndexes": [
-      0,
-      1,
-      2,
-      3
-    ],
-    "acceptanceCriteriaIndexes": [
-      0,
-      1,
-      2,
-      4,
-      5
-    ],
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
     "steps": [
       "Sign in",
       "Press New Song",

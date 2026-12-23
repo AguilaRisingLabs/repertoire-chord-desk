@@ -645,6 +645,9 @@ video {
 .pointer-events-none {
   pointer-events: none;
 }
+.pointer-events-auto {
+  pointer-events: auto;
+}
 .visible {
   visibility: visible;
 }
@@ -1504,9 +1507,6 @@ video {
 .border-border\/50 {
   border-color: oklch(var(--border) / 0.5);
 }
-.border-border\/60 {
-  border-color: oklch(var(--border) / 0.6);
-}
 .border-chord-flag\/50 {
   border-color: oklch(var(--chord-flag) / 0.5);
 }
@@ -2174,6 +2174,8 @@ video {
     letter-spacing: 0;
   }
 
+  /* Chord guide surface: an invisible clickable overlay on the lyric grid.
+     No borders or fills are drawn, so no horizontal rules appear. */
   .chord-lane {
   --tw-text-opacity: 1;
   color: oklch(var(--chord-symbol) / var(--tw-text-opacity, 1));
@@ -2183,6 +2185,8 @@ video {
       -o-tab-size: 4;
          tab-size: 4;
     letter-spacing: 0;
+    border: 0;
+    background: transparent;
 }
 
   @keyframes caret-blink {
@@ -2379,10 +2383,6 @@ video {
 .hover\:bg-accent:hover {
   --tw-bg-opacity: 1;
   background-color: oklch(var(--accent) / var(--tw-bg-opacity, 1));
-}
-
-.hover\:bg-chord-lane\/60:hover {
-  background-color: oklch(var(--chord-lane) / 0.6);
 }
 
 .hover\:bg-destructive\/90:hover {

@@ -177,8 +177,12 @@
     letter-spacing: 0;
   }
 
+  /* Chord guide surface: an invisible clickable overlay on the lyric grid.
+     No borders or fills are drawn, so no horizontal rules appear. */
   .chord-lane {
     @apply chord-grid text-chord-symbol;
+    border: 0;
+    background: transparent;
   }
 
   .chord-caret {

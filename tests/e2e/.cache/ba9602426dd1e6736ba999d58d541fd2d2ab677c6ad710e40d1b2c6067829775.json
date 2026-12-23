@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-22T20:45:52.403Z",
+  "createdAt": "2026-12-22T22:22:54.625Z",
   "payload": {
     "actions": [
       {
@@ -29,7 +29,7 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Signed in with Internet Identity via the \"Sign in with Internet Identity\" button. The app now shows the Library page with a \"Sign out\" control and 2 songs listed.",
+    "summary": "Sign-in completed: the library page shows the signed-in state with a \"Sign out\" button and the user's songs (\"Your songs · 5\"). No further action taken.",
     "startPath": "/",
     "endPath": "/",
     "endAnchors": [
@@ -41,7 +41,7 @@
         "name": "Sign out"
       },
       {
-        "text": "Your songs · 2"
+        "text": "Your songs · 5"
       },
       {
         "role": "heading",
@@ -78,7 +78,7 @@
         "name": "Sign in"
       }
     ],
-    "endWaitMs": 18880,
+    "endWaitMs": 10133,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

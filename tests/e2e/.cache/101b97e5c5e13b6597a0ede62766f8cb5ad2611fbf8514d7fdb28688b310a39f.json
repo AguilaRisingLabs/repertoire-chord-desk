@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-22T20:49:33.160Z",
+  "createdAt": "2026-12-22T22:19:28.140Z",
   "payload": {
     "actions": [
       {
@@ -60,7 +60,7 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Inserted a new first lyric line: lyrics now read \"Vuela el viento\" / \"Vuelve, vuelve a casa.\" The G chord moved with the text to line 2, column 23 (above the second \"vuelve\"), shown in the chord lane. Save not pressed.",
+    "summary": "The Lyrics field now reads \"Vuela el viento\" on line 1 and \"Vuelve, vuelve a casa.\" on line 2, and the G chord was moved down to line 2, column 7 (above the second \"vuelve\"). Save not pressed.",
     "startPath": "/songs/new",
     "endPath": "/songs/new",
     "endAnchors": [
@@ -72,7 +72,7 @@
         "value": "Vuela el viento Vuelve, vuelve a casa."
       },
       {
-        "text": "line 2, column 23"
+        "text": "line 2, column 7"
       }
     ],
     "goneAnchors": [
@@ -84,10 +84,10 @@
         "value": "Vuelve, vuelve a casa."
       },
       {
-        "text": "line 1, column 23"
+        "text": "line 1, column 7"
       }
     ],
-    "endWaitMs": 10938,
+    "endWaitMs": 10137,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

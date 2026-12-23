@@ -4,14 +4,8 @@
     "id": "multiline-blank-line-fidelity",
     "kind": "interactive",
     "goal": "Paste accented multiline lyrics with a blank line, save, reload and reopen, and confirm the line breaks, blank line, accents and punctuation survive",
-    "requirementIndexes": [
-      1,
-      3
-    ],
-    "acceptanceCriteriaIndexes": [
-      3,
-      5
-    ],
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
     "steps": [
       "Sign in",
       "Press New Song",

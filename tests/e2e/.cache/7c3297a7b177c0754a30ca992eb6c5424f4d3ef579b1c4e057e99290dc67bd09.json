@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-22T22:23:14.950Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"G\" into textbox \"Chord\"",
+        "target": {
+          "role": "textbox",
+          "name": "Chord"
+        },
+        "value": "G"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Place\"",
+        "target": {
+          "role": "button",
+          "name": "Place"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "editor-space-and-chord-placement.e2e.ts::editor-space-and-chord-placement",
+      "targetId": "web",
+      "instructionDigest": "4dbeaa7945053656cd75bbb048bdbe7954e0b80aa82b8ae79af5970bf80ffaee",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Typed \"G\" into the Chord field and pressed Place. The chord was placed: a \"Chord G\" marker now appears at line 1, column 12, with Edit symbol/Move/Remove controls, and the placement panel closed.",
+    "startPath": "/songs/new",
+    "endPath": "/songs/new",
+    "endAnchors": [
+      {
+        "role": "button",
+        "name": "Chord G",
+        "text": "G",
+        "states": [
+          "pressed"
+        ]
+      },
+      {
+        "text": "G"
+      },
+      {
+        "text": "line 1, column 12"
+      },
+      {
+        "role": "button",
+        "name": "Edit symbol"
+      },
+      {
+        "role": "button",
+        "name": "Move chord left"
+      },
+      {
+        "role": "button",
+        "name": "Move chord right"
+      },
+      {
+        "role": "button",
+        "name": "Move chord up a line"
+      },
+      {
+        "role": "button",
+        "name": "Move chord down a line"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Chord"
+      },
+      {
+        "role": "textbox",
+        "name": "Chord"
+      },
+      {
+        "role": "button",
+        "name": "Place"
+      },
+      {
+        "role": "button",
+        "name": "Cancel"
+      },
+      {
+        "text": "Song saved."
+      }
+    ],
+    "endWaitMs": 10693,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

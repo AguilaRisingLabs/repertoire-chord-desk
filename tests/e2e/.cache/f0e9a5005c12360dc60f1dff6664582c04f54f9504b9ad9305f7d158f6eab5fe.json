@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-22T20:45:34.412Z",
+  "createdAt": "2026-12-22T21:45:30.998Z",
   "payload": {
     "actions": [
       {
@@ -29,7 +29,7 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Signed in with Internet Identity; the app now shows the Library page with a Sign out button, \"Your songs · 0\", and New Song links.",
+    "summary": "Sign-in completed: the app now shows the signed-in library with a \"Sign out\" button, \"Your songs · 3\" and the song list (Luna Azul, Cielo Rojo, Cielo Rojo (En Vivo)).",
     "startPath": "/",
     "endPath": "/",
     "endAnchors": [
@@ -41,7 +41,7 @@
         "name": "Sign out"
       },
       {
-        "text": "Your songs · 0"
+        "text": "Your songs · 3"
       },
       {
         "role": "heading",
@@ -52,15 +52,13 @@
         "name": "New Song"
       },
       {
-        "text": "No songs yet. Add your first song."
+        "text": "Luna Azul"
       },
       {
-        "role": "link",
-        "name": "caffeine.ai"
+        "text": "Marta Ruiz"
       },
       {
-        "role": "link",
-        "name": "Repertoire Desk"
+        "text": "English"
       }
     ],
     "goneAnchors": [
@@ -80,7 +78,7 @@
         "name": "Sign in"
       }
     ],
-    "endWaitMs": 21551,
+    "endWaitMs": 10130,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

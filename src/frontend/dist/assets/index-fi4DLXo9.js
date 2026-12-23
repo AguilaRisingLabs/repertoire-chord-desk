@@ -41451,14 +41451,19 @@ function LibraryPage() {
 * The chord lane above one lyric line. Chords are absolutely positioned on the
 * same monospace `ch` grid as the lyric text, so a chord stays above its
 * syllable through wrapping and resizing. Each chord is a real button for
-* keyboard and pointer selection, and is draggable to a new position. Clicking
-* an empty spot in the lane opens the chord popover at that lyric column.
+* keyboard and pointer selection, and is draggable to a new position.
+*
+* The lane itself is pointer-transparent so the lyric textarea underneath keeps
+* receiving clicks. Only the chord buttons and a thin guide strip at the top of
+* each visual row (the space above the lyric text) capture pointer events, so
+* clicking above a word still opens the chord popover at that lyric column.
 */
-function ChordLane({ chords, rows, columnsPerRow, selectedId, onSelect, onDragStart, onDragEnd, onPlace }) {
+function ChordLane({ chords, rows, columnsPerRow, lineHeight, selectedId, onSelect, onDragStart, onDragEnd, onPlace }) {
+	const guideHeight = Math.max(8, Math.round(lineHeight * .4));
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "chord-lane relative select-none",
+		className: "chord-lane pointer-events-none relative select-none",
 		style: {
-			height: `${rows}em`,
+			height: `${rows * lineHeight}px`,
 			width: `${columnsPerRow}ch`
 		},
 		children: [Array.from({ length: rows }, (_, row) => `lane-row-${row}`).map((rowId, row) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -41472,10 +41477,10 @@ function ChordLane({ chords, rows, columnsPerRow, selectedId, onSelect, onDragSt
 				const column = row * columnsPerRow + Math.round((event.clientX - rect.left) / cellWidth);
 				onPlace(Math.max(0, column));
 			},
-			className: "absolute inset-x-0 cursor-text rounded-sm transition-smooth hover:bg-chord-lane/60",
+			className: "pointer-events-auto absolute inset-x-0 cursor-text rounded-sm",
 			style: {
-				top: `${row}em`,
-				height: "1em"
+				top: `${row * lineHeight}px`,
+				height: `${guideHeight}px`
 			}
 		}, rowId)), chords.map(({ chord, row, column }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 			type: "button",
@@ -41493,9 +41498,9 @@ function ChordLane({ chords, rows, columnsPerRow, selectedId, onSelect, onDragSt
 				onDragStart(chord.id);
 			},
 			onDragEnd,
-			className: cn("absolute cursor-grab whitespace-nowrap rounded-sm px-0.5 text-left font-semibold leading-none transition-smooth hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:cursor-grabbing", selectedId === chord.id && "chord-selected", chord.orphaned && "chord-flagged animate-flag-pulse"),
+			className: cn("pointer-events-auto absolute cursor-grab whitespace-nowrap rounded-sm px-0.5 text-left font-semibold leading-none transition-smooth hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:cursor-grabbing", selectedId === chord.id && "chord-selected", chord.orphaned && "chord-flagged animate-flag-pulse"),
 			style: {
-				top: `${row}em`,
+				top: `${row * lineHeight}px`,
 				left: `${column}ch`
 			},
 			children: chord.symbol
@@ -42042,7 +42047,7 @@ function ChordEditor({ document, onChange, onTranspose, transposeOffset, canUndo
 		if (!target) return;
 		const normalized = normalizeChordSymbol(symbolInput);
 		if (normalized === "" || !isValidChordSymbol(normalized)) {
-			setRejection(`“${symbolInput.trim() || "…"}” isn't a chord. Try C, Am, G7 or D/F#.`);
+			setRejection(`“${symbolInput.trim() || "…"}” isn't a valid chord. Check the spelling and try again.`);
 			return;
 		}
 		if (target.chordId) {
@@ -42079,7 +42084,11 @@ function ChordEditor({ document, onChange, onTranspose, transposeOffset, canUndo
 	}
 	function handlePlaceAtCaret() {
 		const caret = readCaret();
-		openAt(caret.line, caret.column);
+		openEditor({
+			line: caret.line,
+			column: caret.column,
+			chordId: null
+		}, "");
 	}
 	function handleChordSelect(id) {
 		if (!document.chords.find((item) => item.id === id)) return;
@@ -42186,22 +42195,48 @@ function ChordEditor({ document, onChange, onTranspose, transposeOffset, canUndo
 				ref: containerRef,
 				"data-ocid": "chord_editor.editor",
 				className: "relative rounded-lg border border-border bg-chord-surface p-4 shadow-subtle",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						ref: measureRef,
-						"aria-hidden": "true",
-						className: "chord-grid invisible absolute top-0 left-0 h-0",
-						style: { width: "1ch" },
-						children: "0"
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "flex flex-col",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					ref: measureRef,
+					"aria-hidden": "true",
+					className: "chord-grid invisible absolute top-0 left-0 h-0",
+					style: { width: "1ch" },
+					children: "0"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "relative",
+					style: { height: `${textareaHeight}px` },
+					onDragOver: (event) => {
+						if (draggingId) event.preventDefault();
+					},
+					onDrop: (event) => {
+						const rect = event.currentTarget.getBoundingClientRect();
+						handleDrop(event, Math.min(Math.max(Math.floor((event.clientY - rect.top - TEXTAREA_PAD_Y) / LINE_HEIGHT), 0), lines.length - 1));
+					},
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+						ref: textareaRef,
+						value: document.lyrics,
+						"aria-label": "Lyrics",
+						"data-ocid": "chord_editor.lyrics",
+						onChange: handleLyricsChange,
+						onSelect: handleLyricsSelect,
+						onClick: handleLyricsSelect,
+						onKeyUp: handleLyricsSelect,
+						onKeyDown: handleLyricsKeyDown,
+						spellCheck: false,
+						autoComplete: "off",
+						placeholder: "Type or paste the lyrics here…",
+						style: { height: `${textareaHeight}px` },
+						className: "chord-grid lyrics-preserve block w-full resize-none overflow-y-auto border-0 bg-transparent p-0 py-2 text-base leading-[1.6] text-foreground outline-none placeholder:text-muted-foreground"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "pointer-events-none absolute inset-x-0 top-0",
+						style: { height: `${textareaHeight}px` },
 						children: lineIds.map((lineId, line) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "border-b border-border/60 last:border-b-0",
+							className: "pointer-events-none",
+							style: { height: `${renderRows(line) * LINE_HEIGHT}px` },
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChordLane, {
 								chords: renderLane(line),
 								rows: renderRows(line),
 								columnsPerRow,
+								lineHeight: LINE_HEIGHT,
 								selectedId,
 								onSelect: handleChordSelect,
 								onDragStart: setDraggingId,
@@ -42212,34 +42247,8 @@ function ChordEditor({ document, onChange, onTranspose, transposeOffset, canUndo
 								}
 							})
 						}, lineId))
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "relative",
-						onDragOver: (event) => {
-							if (draggingId) event.preventDefault();
-						},
-						onDrop: (event) => {
-							const rect = event.currentTarget.getBoundingClientRect();
-							handleDrop(event, Math.min(Math.max(Math.floor((event.clientY - rect.top - TEXTAREA_PAD_Y) / LINE_HEIGHT), 0), lines.length - 1));
-						},
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
-							ref: textareaRef,
-							value: document.lyrics,
-							"aria-label": "Lyrics",
-							"data-ocid": "chord_editor.lyrics",
-							onChange: handleLyricsChange,
-							onSelect: handleLyricsSelect,
-							onClick: handleLyricsSelect,
-							onKeyUp: handleLyricsSelect,
-							onKeyDown: handleLyricsKeyDown,
-							spellCheck: false,
-							autoComplete: "off",
-							placeholder: "Type or paste the lyrics here…",
-							style: { height: `${textareaHeight}px` },
-							className: "chord-grid lyrics-preserve block w-full resize-none overflow-y-auto border-0 bg-transparent p-0 py-2 text-base leading-[1.6] text-foreground outline-none placeholder:text-muted-foreground"
-						})
-					})
-				]
+					})]
+				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "text-xs text-muted-foreground",
@@ -42251,17 +42260,10 @@ function ChordEditor({ document, onChange, onTranspose, transposeOffset, canUndo
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex flex-wrap items-center gap-2",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
 							htmlFor: "chord-symbol-input",
 							className: "text-sm font-medium text-foreground",
-							children: [
-								target.chordId ? "Edit chord" : "Place chord",
-								" at line",
-								" ",
-								target.line + 1,
-								", column ",
-								target.column + 1
-							]
+							children: "Chord"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
 							id: "chord-symbol-input",
@@ -42281,7 +42283,6 @@ function ChordEditor({ document, onChange, onTranspose, transposeOffset, canUndo
 									closeEditor();
 								}
 							},
-							placeholder: "C, Am, G7, D/F#",
 							autoComplete: "off",
 							spellCheck: false,
 							"aria-invalid": rejection ? true : void 0,
