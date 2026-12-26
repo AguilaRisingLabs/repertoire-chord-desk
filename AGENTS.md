@@ -23,6 +23,15 @@
 - Existing songs must keep their lyrics, blank lines and chord placements across every change.
 - Place chord must still open with an empty field and no suggestions.
 - Keep changes scoped to what was asked; do not start the next stage of work without an explicit request.
+- Keep the warm parchment editorial look: Fraunces headings, General Sans body, Geist Mono chord grid, pine-green primary, terracotta accent.
+- Keep all builds in a draft; never publish or touch the live app's song data.
+- Use explicit Save actions with clear saved or failed status text.
+- Keep the update in the draft for review; do not publish to live.
+- Use disposable songs for deletion tests.
+- Keep Remove from setlist as a separate action that removes only that entry.
+- Leave PDF export, automatic capo or chord-shape conversion, sharing, and Premium for later.
+- Place chord must appear both above and below the lyrics, and the chord field must open empty beside the selected lyric line.
+- After placing or canceling a chord the active lyric line must stay in view so consecutive chords need no scrolling back to a form.
 
 ## Accepted Requirements
 
@@ -30,34 +39,34 @@
 
 ## Verified Commands
 
-- **typecheck**: `pnpm typecheck`
-- **fix**: `pnpm fix`
-- **build**: `pnpm build`
+- **typecheck**: `mops check && pnpm typecheck`
+- **fix**: `mops check --fix && pnpm fix`
+- **build**: `mops build && pnpm build`
 
 ## Learnings
 
-- A repeated-word e2e spec must assert the chord's exact line/column readout, not just that the chord symbol is visible.
-- Chord lane buttons expose aria-label 'Chord <symbol>'; a text check for 'Chord G' fails because the visible text is only 'G' — use expectRole button with that name.
-- The selected-chord panel readout is 1-based: 'line {line+1}, column {column+1}'.
-- The saved e2e specs under tests/e2e/** are write-denied by an explicit permission rule in this project, so a build cannot edit or regenerate them; report that as a blocker instead of retrying.
-- ChordLane gives every chord the same 'Chord <symbol>' aria-label, so only the selected-chord readout in ChordEditor ('line N, column M', 1-based) distinguishes which occurrence of a repeated word a chord is anchored to.
-- The saved e2e spec tests/e2e/specs/anchor-second-vuelve.json is the source of truth for the generated tests/e2e/anchor-second-vuelve.e2e.ts; a build cannot hand-edit either file, so the only correction path is restating the flow's steps/checks through pre_commit_checks mainFlowHints.
-- A test-only change makes the local preflight skip the browser run with skipped_no_production_change, so the position assertions cannot be confirmed by a browser run in that build; report that honestly instead of claiming the test passed.
-- Source QA reads the saved spec on disk, which the runtime rewrites only at local deploy, so a restated flow still shows the old checks to a pre-deploy review.
-- ChordLane guide rows must be sized in px from the textarea's LINE_HEIGHT (25.6px, leading-[1.6] at 16px), never em, or the guide block drifts from the lyric block and guides stack as lines grow.
-- The chord lane stack is a separate flex column above the single lyrics textarea; keep one lane row per lyric line and derive lane height from the same line-height constant as the textarea.
-- Chord guide must be a pointer-events-none overlay pinned to the textarea's own height; only the thin guide strip and chord buttons take pointer events, so clicking the lyrics still focuses the textarea.
-- Placed chords must render as buttons with aria-label exactly "Chord <symbol>"; an aria-hidden overlay hides them from role queries and breaks saved flows.
-- The Place chord toolbar button must always open a fresh empty placement; editing an existing chord stays on the selected-chord panel's Edit symbol button.
-- Chord input: plain "Chord" label, no placeholder and no example chords in the rejection message; validation, edit and transpose unchanged.
-- Stage 3 added readiness (#learning/#rehearsing/#readyToPerform, default Learning) and ordered technique notes ({id,text,kind,stageCue}) to Song/SongInput; migration 20261223_000000.mo maps Stage-2 songs to readiness=#learning, notes=[] while copying lyrics, chords and version unchanged.
-- Adding a field to Song requires a new migration head, a matching stable declaration in main.mo, and pnpm bindgen; never edit an existing migration file.
-- OQL auto-derive needs a top-level <Type>Value import per non-primitive field (ReadinessValue.mo, NoteListValue.mo follow LanguageValue.mo).
-- Never nest a <form> inside SongForm's outer form: an inner submit also submits the outer form and resets the draft. Use a div plus a type=button onClick handler.
-- Practice View reuses the editor's measured monospace grid: each lyric block is CHORD_ROW_HEIGHT + rows*LINE_HEIGHT with the lyric at top=CHORD_ROW_HEIGHT, so no space accumulates above the first line.
-- Library rows are no longer a single link: the title link, the Practice link and the readiness badge are siblings, since nested interactive elements inside one link are invalid.
-- Saved e2e specs under tests/e2e are write-denied; new flows are added through pre_commit_checks mainFlowHints.
-- Tailwind opacity variants such as text-primary/80 emit no CSS rule when the colour token lacks an /<alpha-value> entry; use the plain token (text-primary) for cue text.
-- The Practice View cue strip is src/frontend/src/components/practice/PracticeNotes.tsx; .cue-strip is defined in src/frontend/src/index.css with cue-surface background and cue-foreground text.
 - Saved e2e specs under tests/e2e are write-denied; changed browser flows are restated through pre_commit_checks mainFlowHints, not by hand-editing spec files.
 - Technique notes editor labels: 'Note' input, 'Kind' select, 'Add note', per-note 'Edit'/'Remove', 'Stage cue' switch, edit mode 'Edit note'/'Save note'/'Cancel'; save confirmation is exactly 'Song saved.'.
+- Setlist storage is Map<Principal, Map<Nat, Setlist>> with per-caller id counters; every lib function keys off the caller principal so ownership is structural.
+- Setlist entry notes live only on SetlistEntry.note; updateSetlist replaces name and entries and never touches songStore.
+- A rename action must call updateSetlist with the current draft entries and the loaded version as baseVersion, then refresh the setlists list query.
+- Entry-note inputs need a visible label and full-width field; an aria-label alone is not discoverable in a narrow row.
+- New backend state needs a new migration file with a later timestamp; never edit an existing migration.
+- OQL newScoped needs an explicit _toRow when a record has a nested array field such as [SetlistEntry].
+- Setlist updatedAt is a nanosecond bigint; divide by 1_000_000n before constructing a Date.
+- Song deletion is a single backend call: songs-api.mo deletes the song then calls SetlistsLib.removeSongEntries, so setlists are only cleaned up when the delete succeeds.
+- Setlist entry add/remove/reorder are client-side edits to the entries array sent through updateSetlist; there are no per-entry backend methods.
+- The setlist entry remove control is labeled 'Remove' in SetlistEntryRow.tsx.
+- TechniqueNotes.tsx renders two 'Add note' trigger buttons (top and bottom) sharing one openEnd state and one parent-owned notes array; the inline form's commit button reads 'Save note' so it never submits the outer song form.
+- Note ids are derived from array position (index + 1) in buildSongInput, so appending notes from either end is safe.
+- AlertDialog primitives in components/ui/alert-dialog.tsx are used for the song delete confirmation; AlertDialogAction closes on click, so preventDefault plus a manual mutate keeps the dialog open to show an inline error.
+- Song and setlist record shapes did not change for delete or the second Add note button, so no new migration was needed.
+- Library refresh after mutations uses queryClient.invalidateQueries; a song delete also invalidates setlistKeys because setlist entries change.
+- E2E specs under tests/e2e are write-denied; new flows are added through pre_commit_checks mainFlowHints.
+- A test-only request leaves the app tree identical to the deployed version, so pre_commit_checks records the browser check as done by a waiver (skipped_no_production_change) and no browser runs; report that honestly instead of claiming a pass.
+- The Technique notes flow is a runtime pre_commit_checks mainFlowHints argument, not a tree file; verify it against the real UI copy it drives.
+- TechniqueNotes handleAdd scrolls the used end's button into view after save, so the top or bottom Add note button stays visible without scrolling back.
+- Chord lane clicks must resolve the column from the textarea content box plus the measured cell width, not the lane's own ch width, or a mis-sized lane clamps the chord to the end of the line.
+- The lyrics textarea grows to its full content height, so keepLineInView must scroll the page ancestor rather than textarea.scrollTop, and must sum renderRows(i)*LINE_HEIGHT for prior lines to account for wrapped rows.
+- Manual Save and the debounced autosave must share one serialized promise chain that reads baseVersion at send time (SongFormPage.tsx), otherwise a Save right after an autosave sends a stale version and traps on staleVersion.
+- A first-recording e2e check that expects the app name after a reload can fail because the reload lands back on the Edit Song page; check a screen title the app actually shows at that point instead.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-23T22:54:54.287Z",
+  "createdAt": "2026-12-26T01:29:31.307Z",
   "payload": {
     "actions": [
       {
@@ -13,14 +13,14 @@
       },
       {
         "name": "tap",
-        "summary": "tap link \"Practice\" in \"Cielo Rojo\" (1 of 2)",
+        "summary": "tap link \"Practice\" in \"Cielo Rojo\" (1 of 3)",
         "target": {
           "role": "link",
           "name": "Practice",
           "within": "Cielo Rojo",
           "position": {
             "index": 0,
-            "of": 2
+            "of": 3
           }
         }
       }
@@ -41,9 +41,9 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Pressed Practice on the Cielo Rojo (Los Temerarios) row in the library; the Practice View for Cielo Rojo opened at /songs/2/practice, showing Stage cues with \"Watch the tempo\" and a \"Show all notes\" button.",
-    "startPath": "/songs/2",
-    "endPath": "/songs/2/practice",
+    "summary": "Pressed Practice on the Cielo Rojo (Los Temerarios) row in the Library; the app opened the practice page /songs/12/practice showing \"Cielo Rojo\", \"Los Temerarios\", Autoscroll controls, and the Stage cues list with \"Intro: fingerpick softly\".",
+    "startPath": "/songs/12",
+    "endPath": "/songs/12/practice",
     "endAnchors": [
       {
         "text": "Autoscroll"
@@ -111,7 +111,7 @@
         "text": "English"
       }
     ],
-    "endWaitMs": 10659,
+    "endWaitMs": 10770,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

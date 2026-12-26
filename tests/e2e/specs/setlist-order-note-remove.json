@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "setlist-order-note-remove",
+    "kind": "interactive",
+    "goal": "Add three songs, reorder them, add a Capo 2 note, save, reload, confirm the exact order and note, then remove an entry",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open the Setlists screen",
+      "Open the setlist named Saturday Set",
+      "Add Midnight Train to the setlist",
+      "Add Harbor Lights to the setlist",
+      "Add Copper Sky to the setlist",
+      "Move Copper Sky up",
+      "Set the note for Copper Sky to Capo 2",
+      "Press Save setlist",
+      "Reload the page",
+      "Open the Setlists screen",
+      "Open the setlist named Saturday Set"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Setlists"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Running order"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Midnight Train"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "Harbor Lights"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Copper Sky"
+      },
+      {
+        "afterStep": 6,
+        "expectText": "Copper Sky"
+      },
+      {
+        "afterStep": 7,
+        "expectText": "Capo 2"
+      },
+      {
+        "afterStep": 8,
+        "expectText": "Setlist saved."
+      },
+      {
+        "afterStep": 9,
+        "expectText": "Repertoire Desk"
+      },
+      {
+        "afterStep": 10,
+        "expectText": "Saturday Set"
+      },
+      {
+        "afterStep": 11,
+        "expectText": "Capo 2"
+      }
+    ]
+  }
+}

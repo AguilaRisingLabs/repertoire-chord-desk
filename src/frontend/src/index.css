@@ -85,6 +85,12 @@
     --cue-border: 0.72 0.1 55;
     --cue-foreground: 0.34 0.07 48;
 
+    /* Stage 4A — setlist entry note chip + position gutter */
+    --entry-note-surface: 0.95 0.03 55;
+    --entry-note-border: 0.7 0.09 48;
+    --entry-note-foreground: 0.4 0.08 48;
+    --position-gutter: 0.5 0.02 70;
+
     --sidebar: 0.95 0.012 78;
     --sidebar-foreground: 0.23 0.018 68;
     --sidebar-primary: 0.42 0.07 160;
@@ -151,6 +157,12 @@
     --cue-surface: 0.28 0.04 55;
     --cue-border: 0.6 0.1 55;
     --cue-foreground: 0.9 0.03 70;
+
+    /* Stage 4A — setlist entry note chip + position gutter */
+    --entry-note-surface: 0.3 0.03 52;
+    --entry-note-border: 0.58 0.09 50;
+    --entry-note-foreground: 0.9 0.04 60;
+    --position-gutter: 0.62 0.014 72;
 
     --sidebar: 0.21 0.014 68;
     --sidebar-foreground: 0.92 0.01 78;
@@ -230,6 +242,20 @@
   .cue-chip {
     background-color: oklch(var(--cue-border));
     color: oklch(var(--cue-surface));
+  }
+
+  /* Stage 4A: setlist entry-note chip — quiet terracotta tag beside a song */
+  .entry-note-chip {
+    @apply inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold;
+    background-color: oklch(var(--entry-note-surface));
+    border-color: oklch(var(--entry-note-border));
+    color: oklch(var(--entry-note-foreground));
+  }
+
+  /* Stage 4A: mono position number in the setlist entry gutter */
+  .position-index {
+    @apply chord-grid tabular-nums text-sm font-semibold;
+    color: oklch(var(--position-gutter));
   }
 
   /* Readiness pills — three distinct treatments, one per value */

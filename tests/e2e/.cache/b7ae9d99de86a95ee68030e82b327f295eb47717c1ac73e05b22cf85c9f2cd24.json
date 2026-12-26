@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-26T01:17:47.187Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"Bottom note\" into textbox \"Note\"",
+        "target": {
+          "role": "textbox",
+          "name": "Note",
+          "placeholder": "e.g. Palm-mute the verse, open up on the chorus"
+        },
+        "value": "Bottom note"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Save note\"",
+        "target": {
+          "role": "button",
+          "name": "Save note"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "add-notes-from-both-ends.e2e.ts::add-notes-from-both-ends",
+      "targetId": "web",
+      "instructionDigest": "65c7697678be909702cbad396003028900e48a81c2d72cb3df0a408d5ab9f7d5",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Typed \"Bottom note\" into the bottom note form and pressed Save note. The form closed and the Technique notes list now shows both \"Top note\" and \"Bottom note\" (Kind: Other) entries.",
+    "startPath": "/songs/0",
+    "endPath": "/songs/0",
+    "endAnchors": [
+      {
+        "text": "Bottom note"
+      },
+      {
+        "role": "listitem",
+        "name": "Bottom note Other Edit Remove Stage cue"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Saved"
+      },
+      {
+        "role": "button",
+        "name": "Add note",
+        "states": [
+          "expanded"
+        ]
+      },
+      {
+        "text": "Note"
+      },
+      {
+        "role": "textbox",
+        "name": "Note",
+        "placeholder": "e.g. Palm-mute the verse, open up on the chorus"
+      },
+      {
+        "text": "Kind"
+      },
+      {
+        "role": "button",
+        "name": "Save note"
+      },
+      {
+        "role": "button",
+        "name": "Cancel"
+      },
+      {
+        "role": "combobox",
+        "name": "Kind"
+      }
+    ],
+    "endWaitMs": 10662,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

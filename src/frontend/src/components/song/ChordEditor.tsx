@@ -39,6 +39,10 @@ const MIN_WIDTH = 320;
 const LINE_HEIGHT = 25.6;
 /** Vertical padding of the lyric textarea, in pixels (matches py-2). */
 const TEXTAREA_PAD_Y = 8;
+/** Approximate height of the inline chord panel, in pixels (used to flip it). */
+const PANEL_HEIGHT = 64;
+/** Gap between the active lyric line and the inline chord panel, in pixels. */
+const PANEL_GAP = 6;
 
 interface ChordEditorProps {
   document: ChordDocument;
@@ -116,6 +120,8 @@ export function ChordEditor({
   const measureRef = useRef<HTMLSpanElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const symbolRef = useRef<HTMLInputElement>(null);
+  const surfaceRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   const [columnsPerRow, setColumnsPerRow] = useState(72);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -159,9 +165,16 @@ export function ChordEditor({
     return () => observer.disconnect();
   }, []);
 
-  // Focus the inline chord input whenever it opens.
+  // Focus the inline chord input whenever it opens, and make sure the panel
+  // (which is pinned to the active lyric line inside the editor surface) is
+  // scrolled into view so the field is never opened off-screen on a long song.
   useEffect(() => {
-    if (target) symbolRef.current?.focus();
+    if (!target) return;
+    symbolRef.current?.focus();
+    const panel = panelRef.current;
+    if (panel) {
+      panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
   }, [target]);
 
   function openEditor(next: EditorTarget, initial: string) {
@@ -174,6 +187,85 @@ export function ChordEditor({
     setTarget(null);
     setSymbolInput("");
     setRejection(null);
+  }
+
+  /**
+   * Scroll the editor so the given lyric line sits comfortably in view. The
+   * line's vertical position is measured from the rendered chord-lane rows
+   * (which already account for wrapped lines) rather than assuming one row per
+   * line, and the correct scroller is chosen: the lyric textarea's own
+   * `scrollTop` when the textarea is the scroller, otherwise the nearest
+   * genuinely scrollable ancestor. The textarea caret and focus are left
+   * untouched.
+   */
+  function keepLineInView(line: number) {
+    const surface = surfaceRef.current;
+    if (!surface) return;
+
+    // Vertical offset of the line's top inside the editor surface, derived from
+    // the rendered rows above it so wrapped lines are measured correctly.
+    let lineTop = TEXTAREA_PAD_Y;
+    for (let index = 0; index < line; index += 1) {
+      lineTop += renderRows(index) * LINE_HEIGHT;
+    }
+    const lineHeight = renderRows(line) * LINE_HEIGHT;
+
+    const textarea = textareaRef.current;
+    const textareaScrolls =
+      !!textarea && textarea.scrollHeight > textarea.clientHeight + 1;
+
+    if (textareaScrolls && textarea) {
+      // The textarea is the scroller: scroll its own scrollTop so the line is
+      // centered, clamped to its scrollable range.
+      const viewTop = textarea.scrollTop;
+      const viewBottom = viewTop + textarea.clientHeight;
+      const margin = LINE_HEIGHT * 2;
+      if (
+        lineTop >= viewTop + margin &&
+        lineTop + lineHeight <= viewBottom - margin
+      ) {
+        return;
+      }
+      const desired = lineTop - textarea.clientHeight / 2 + lineHeight / 2;
+      const maxTop = textarea.scrollHeight - textarea.clientHeight;
+      textarea.scrollTo({
+        top: Math.min(Math.max(0, desired), Math.max(0, maxTop)),
+        behavior: "smooth",
+      });
+      return;
+    }
+
+    // Otherwise scroll the nearest genuinely scrollable ancestor of the surface.
+    let scroller: HTMLElement | null = surface.parentElement;
+    while (scroller) {
+      const style = globalThis.getComputedStyle(scroller);
+      const scrollable =
+        /(auto|scroll)/.test(style.overflowY) &&
+        scroller.scrollHeight > scroller.clientHeight + 1;
+      if (scrollable) break;
+      scroller = scroller.parentElement;
+    }
+    if (!scroller) {
+      surface.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      return;
+    }
+    const scrollerRect = scroller.getBoundingClientRect();
+    const surfaceRect = surface.getBoundingClientRect();
+    const lineTopInScroller =
+      surfaceRect.top - scrollerRect.top + scroller.scrollTop + lineTop;
+    const lineBottomInScroller = lineTopInScroller + lineHeight;
+    const viewTop = scroller.scrollTop;
+    const viewBottom = viewTop + scroller.clientHeight;
+    const margin = LINE_HEIGHT * 2;
+    if (
+      lineTopInScroller >= viewTop + margin &&
+      lineBottomInScroller <= viewBottom - margin
+    ) {
+      return;
+    }
+    const desired =
+      lineTopInScroller - scroller.clientHeight / 2 + lineHeight / 2;
+    scroller.scrollTo({ top: Math.max(0, desired), behavior: "smooth" });
   }
 
   function openAt(line: number, column: number) {
@@ -196,6 +288,7 @@ export function ChordEditor({
       );
       return;
     }
+    const activeLine = target.line;
     if (target.chordId) {
       onChange(editChord(document, target.chordId, normalized), {
         coalesce: false,
@@ -213,6 +306,18 @@ export function ChordEditor({
       );
     }
     closeEditor();
+    // Keep the active lyric line in view so the next chord can be placed
+    // without scrolling back to a form.
+    requestAnimationFrame(() => keepLineInView(activeLine));
+  }
+
+  /** Cancel the inline chord panel, keeping the active line in view. */
+  function cancelEditor() {
+    const activeLine = target?.line ?? null;
+    closeEditor();
+    if (activeLine !== null) {
+      requestAnimationFrame(() => keepLineInView(activeLine));
+    }
   }
 
   /** Read the caret's line/column from the textarea's selection start. */
@@ -238,7 +343,7 @@ export function ChordEditor({
       return;
     }
     if (event.key === "Escape") {
-      closeEditor();
+      cancelEditor();
     }
   }
 
@@ -311,6 +416,33 @@ export function ChordEditor({
     setDraggingId(null);
   }
 
+  /**
+   * Resolve a pointer's `clientX` on a lyric line to the character column under
+   * it. The column is measured against the textarea's own content box and the
+   * measured monospace cell width, so it matches the rendered chord grid even
+   * when the textarea is scrolled horizontally or the line is wrapped. The
+   * result is clamped to the line length so a click past the end of the text
+   * lands on the last character rather than an out-of-range column.
+   */
+  function columnFromClientX(line: number, clientX: number): number {
+    const textarea = textareaRef.current;
+    const lineLength = (lines[line] ?? "").length;
+    if (!textarea) return 0;
+    const rect = textarea.getBoundingClientRect();
+    const style = globalThis.getComputedStyle(textarea);
+    const padLeft = Number.parseFloat(style.paddingLeft) || 0;
+    const borderLeft = Number.parseFloat(style.borderLeftWidth) || 0;
+    const cellWidth =
+      measureRef.current && measureRef.current.offsetWidth > 0
+        ? measureRef.current.offsetWidth
+        : FALLBACK_CELL_WIDTH;
+    // Content-box left edge in viewport coordinates, then account for the
+    // textarea's own horizontal scroll so a scrolled line still maps correctly.
+    const contentLeft = rect.left + borderLeft + padLeft - textarea.scrollLeft;
+    const column = Math.round((clientX - contentLeft) / cellWidth);
+    return Math.min(Math.max(column, 0), lineLength);
+  }
+
   function renderLane(line: number): LaneChord[] {
     return chordsForLine(document, line).map((chord) => {
       const position = layoutPosition(
@@ -333,6 +465,18 @@ export function ChordEditor({
   // are added and removed.
   const textareaHeight =
     Math.max(lines.length, 1) * LINE_HEIGHT + TEXTAREA_PAD_Y * 2;
+
+  // Vertical offset of the active line inside the editor surface, used to pin
+  // the inline chord panel right under (or above) the line being edited.
+  const activeLineTop = target ? TEXTAREA_PAD_Y + target.line * LINE_HEIGHT : 0;
+  const activeLineBottom = activeLineTop + LINE_HEIGHT;
+  // Flip the panel above the line when it would run past the surface bottom.
+  const panelAbove = target
+    ? activeLineBottom + PANEL_GAP + PANEL_HEIGHT > textareaHeight
+    : false;
+  const panelTop = panelAbove
+    ? Math.max(0, activeLineTop - PANEL_GAP - PANEL_HEIGHT)
+    : activeLineBottom + PANEL_GAP;
 
   return (
     <div className="flex flex-col gap-4">
@@ -393,6 +537,7 @@ export function ChordEditor({
         </span>
 
         <div
+          ref={surfaceRef}
           className="relative"
           style={{ height: `${textareaHeight}px` }}
           onDragOver={(event) => {
@@ -454,93 +599,112 @@ export function ChordEditor({
                   onSelect={handleChordSelect}
                   onDragStart={setDraggingId}
                   onDragEnd={() => setDraggingId(null)}
-                  onPlace={(column) => {
-                    const lineLength = (lines[line] ?? "").length;
-                    const clamped = Math.min(Math.max(column, 0), lineLength);
-                    openAt(line, clamped);
+                  onPlace={(_row, clientX) => {
+                    openAt(line, columnFromClientX(line, clientX));
                   }}
                 />
               </div>
             ))}
           </div>
+
+          {/* Inline chord panel, pinned near the active lyric line so the field
+              opens right where the chord is being placed. It sits inside the
+              editor surface, clamped to the surface's horizontal bounds, and
+              flips above the line when it would run past the bottom. */}
+          {target ? (
+            <div
+              ref={panelRef}
+              data-ocid="chord_editor.inline_input_panel"
+              className="absolute inset-x-0 z-20 flex flex-col gap-2 rounded-md border border-accent/40 bg-card p-3 shadow-subtle"
+              style={{ top: `${panelTop}px` }}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <label
+                  htmlFor="chord-symbol-input"
+                  className="text-sm font-medium text-foreground"
+                >
+                  Chord
+                </label>
+                <Input
+                  id="chord-symbol-input"
+                  ref={symbolRef}
+                  data-ocid="chord_editor.chord_input"
+                  value={symbolInput}
+                  onChange={(event) => {
+                    setSymbolInput(event.target.value);
+                    if (rejection) setRejection(null);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") {
+                      event.preventDefault();
+                      commitSymbol();
+                    } else if (event.key === "Escape") {
+                      event.preventDefault();
+                      cancelEditor();
+                    }
+                  }}
+                  autoComplete="off"
+                  spellCheck={false}
+                  aria-invalid={rejection ? true : undefined}
+                  aria-describedby={
+                    rejection ? "chord-symbol-error" : undefined
+                  }
+                  className="chord-grid h-9 w-40 rounded-md border-input bg-card text-base shadow-xs"
+                />
+                <Button
+                  type="button"
+                  size="sm"
+                  data-ocid="chord_editor.place_button"
+                  onClick={commitSymbol}
+                  className="h-9 rounded-md"
+                >
+                  <Check className="size-4" aria-hidden="true" />
+                  {target.chordId ? "Update" : "Place"}
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  data-ocid="chord_editor.cancel_button"
+                  onClick={cancelEditor}
+                  className="h-9 rounded-md"
+                >
+                  <X className="size-4" aria-hidden="true" />
+                  Cancel
+                </Button>
+              </div>
+              {rejection ? (
+                <p
+                  id="chord-symbol-error"
+                  data-ocid="chord_editor.rejection_message"
+                  role="alert"
+                  className="text-sm font-medium text-destructive"
+                >
+                  {rejection}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
         </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          data-ocid="chord_editor.place_chord_button_bottom"
+          onClick={handlePlaceAtCaret}
+          className="h-9 rounded-md"
+        >
+          Place chord
+        </Button>
       </div>
 
       <p className="text-xs text-muted-foreground">
         Type or paste the lyrics — Enter adds a line break. Click the chord lane
         above a word, or press ⌘/Ctrl+Enter at the caret, to place a chord.
       </p>
-
-      {target ? (
-        <div
-          data-ocid="chord_editor.inline_input_panel"
-          className="flex flex-col gap-2 rounded-md border border-accent/40 bg-card p-3 shadow-subtle"
-        >
-          <div className="flex flex-wrap items-center gap-2">
-            <label
-              htmlFor="chord-symbol-input"
-              className="text-sm font-medium text-foreground"
-            >
-              Chord
-            </label>
-            <Input
-              id="chord-symbol-input"
-              ref={symbolRef}
-              data-ocid="chord_editor.symbol_input"
-              value={symbolInput}
-              onChange={(event) => {
-                setSymbolInput(event.target.value);
-                if (rejection) setRejection(null);
-              }}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  event.preventDefault();
-                  commitSymbol();
-                } else if (event.key === "Escape") {
-                  event.preventDefault();
-                  closeEditor();
-                }
-              }}
-              autoComplete="off"
-              spellCheck={false}
-              aria-invalid={rejection ? true : undefined}
-              aria-describedby={rejection ? "chord-symbol-error" : undefined}
-              className="chord-grid h-9 w-40 rounded-md border-input bg-card text-base shadow-xs"
-            />
-            <Button
-              type="button"
-              size="sm"
-              data-ocid="chord_editor.place_button"
-              onClick={commitSymbol}
-              className="h-9 rounded-md"
-            >
-              <Check className="size-4" aria-hidden="true" />
-              {target.chordId ? "Update" : "Place"}
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              data-ocid="chord_editor.cancel_button"
-              onClick={closeEditor}
-              className="h-9 rounded-md"
-            >
-              <X className="size-4" aria-hidden="true" />
-              Cancel
-            </Button>
-          </div>
-          {rejection ? (
-            <p
-              id="chord-symbol-error"
-              data-ocid="chord_editor.rejection_message"
-              role="alert"
-              className="text-sm font-medium text-destructive"
-            >
-              {rejection}
-            </p>
-          ) : null}
-        </div>
-      ) : null}
 
       {selectedChord ? (
         <div

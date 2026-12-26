@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-25T23:32:07.179Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"Friday Night\" into textbox \"Name\"",
+        "target": {
+          "role": "textbox",
+          "name": "Name",
+          "placeholder": "Friday night set"
+        },
+        "value": "Friday Night"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Create Setlist\"",
+        "target": {
+          "role": "button",
+          "name": "Create Setlist"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "setlist-create-rename.e2e.ts::setlist-create-rename",
+      "targetId": "web",
+      "instructionDigest": "7969c68e4a1e52c42f61086b1d34be890ed28bcbd238e73ea60c0c3fbd840c6a",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Typed \"Friday Night\" into the Name field and pressed Create Setlist. The form closed and the Setlists screen now shows \"Your setlists · 1\" with a list item \"Friday Night\" (link /setlists/0, \"No songs\").",
+    "startPath": "/setlists",
+    "endPath": "/setlists",
+    "endAnchors": [
+      {
+        "text": "Your setlists · 1"
+      },
+      {
+        "text": "Friday Night"
+      },
+      {
+        "text": "No songs"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Your setlists · 0"
+      },
+      {
+        "text": "Name"
+      },
+      {
+        "role": "textbox",
+        "name": "Name",
+        "placeholder": "Friday night set"
+      },
+      {
+        "role": "button",
+        "name": "Create Setlist"
+      },
+      {
+        "role": "button",
+        "name": "Cancel"
+      },
+      {
+        "text": "No setlists yet. Create your first setlist."
+      }
+    ],
+    "endWaitMs": 11224,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -17,12 +17,14 @@ import {
   noteKindLabel,
 } from "@/lib/songs";
 import { Check, Pencil, Plus, Trash2, X } from "lucide-react";
-import { type KeyboardEvent, useState } from "react";
+import { type KeyboardEvent, useRef, useState } from "react";
 
 interface TechniqueNotesProps {
   notes: TechniqueNoteDraft[];
   onChange: (notes: TechniqueNoteDraft[]) => void;
 }
+
+type AddEnd = "top" | "bottom";
 
 const FIELD_CLASS =
   "h-11 rounded-md border-input bg-card text-base shadow-xs focus-visible:ring-ring/40";
@@ -31,28 +33,68 @@ const FIELD_CLASS =
  * Technique notes for a song: short free-text notes with a kind label and a
  * Stage cue toggle. Notes keep the order they were added and stable ids across
  * edits; text is trimmed only at its edges and otherwise kept verbatim.
+ *
+ * An Add note button sits at both the top and the bottom of the section. The
+ * inline form opens next to the button used, and after save or cancel the view
+ * stays near that end so another note can be added without scrolling back.
  */
 export function TechniqueNotes({ notes, onChange }: TechniqueNotesProps) {
   const [draftText, setDraftText] = useState("");
   const [draftKind, setDraftKind] = useState<NoteKind>(NoteKind.other);
+  const [openEnd, setOpenEnd] = useState<AddEnd | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editText, setEditText] = useState("");
   const [editKind, setEditKind] = useState<NoteKind>(NoteKind.other);
 
-  function handleAdd() {
+  const topButtonRef = useRef<HTMLButtonElement | null>(null);
+  const bottomButtonRef = useRef<HTMLButtonElement | null>(null);
+  const topFormRef = useRef<HTMLDivElement | null>(null);
+  const bottomFormRef = useRef<HTMLDivElement | null>(null);
+
+  function scrollToEnd(end: AddEnd) {
+    const target = end === "top" ? topFormRef.current : bottomFormRef.current;
+    target?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function openForm(end: AddEnd) {
+    setOpenEnd(end);
+    // Keep the used end in view once the form mounts.
+    requestAnimationFrame(() => scrollToEnd(end));
+  }
+
+  function closeForm(end: AddEnd) {
+    setOpenEnd(null);
+    // Return focus and view to the button that was used.
+    const button =
+      end === "top" ? topButtonRef.current : bottomButtonRef.current;
+    button?.focus({ preventScroll: true });
+    button?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function handleAdd(end: AddEnd) {
     const text = draftText.trim();
     if (text === "") return;
     const id = `note-${Date.now()}-${notes.length}`;
     onChange([...notes, { id, text, kind: draftKind, stageCue: false }]);
     setDraftText("");
     setDraftKind(NoteKind.other);
+    setOpenEnd(null);
+    // Stay near the end the note was added from so another can follow.
+    requestAnimationFrame(() => {
+      const button =
+        end === "top" ? topButtonRef.current : bottomButtonRef.current;
+      button?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
   }
 
-  function handleNoteKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+  function handleNoteKeyDown(
+    event: KeyboardEvent<HTMLInputElement>,
+    end: AddEnd,
+  ) {
     if (event.key !== "Enter") return;
     // Never let Enter submit the surrounding song form.
     event.preventDefault();
-    handleAdd();
+    handleAdd(end);
   }
 
   function handleRemove(id: string) {
@@ -89,6 +131,100 @@ export function TechniqueNotes({ notes, onChange }: TechniqueNotesProps) {
     setEditText("");
   }
 
+  function renderAddForm(end: AddEnd) {
+    const isTop = end === "top";
+    const formRef = isTop ? topFormRef : bottomFormRef;
+    const textId = isTop ? "note-text-top" : "note-text";
+    const kindId = isTop ? "note-kind-top" : "note-kind";
+    return (
+      <div
+        ref={formRef}
+        data-ocid={
+          isTop ? "technique_notes.add_form_top" : "technique_notes.add_form"
+        }
+        className="flex flex-col gap-3 rounded-md border border-border bg-background p-3"
+      >
+        <div className="flex flex-col gap-2">
+          <Label htmlFor={textId} className="text-sm font-medium">
+            Note
+          </Label>
+          <Input
+            id={textId}
+            data-ocid={
+              isTop
+                ? "technique_notes.note_input_top"
+                : "technique_notes.note_input"
+            }
+            value={draftText}
+            onChange={(event) => setDraftText(event.target.value)}
+            onKeyDown={(event) => handleNoteKeyDown(event, end)}
+            placeholder="e.g. Palm-mute the verse, open up on the chorus"
+            autoComplete="off"
+            className={FIELD_CLASS}
+          />
+        </div>
+        <div className="flex flex-wrap items-end gap-3">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor={kindId} className="text-sm font-medium">
+              Kind
+            </Label>
+            <Select
+              value={draftKind}
+              onValueChange={(next) => setDraftKind(next as NoteKind)}
+            >
+              <SelectTrigger
+                id={kindId}
+                data-ocid={
+                  isTop
+                    ? "technique_notes.kind_select_top"
+                    : "technique_notes.kind_select"
+                }
+                className="h-11 w-44 rounded-md border-input bg-card text-base shadow-xs"
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {NOTE_KIND_OPTIONS.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <Button
+            type="button"
+            data-ocid={
+              isTop
+                ? "technique_notes.save_note_button_top"
+                : "technique_notes.save_note_button"
+            }
+            onClick={() => handleAdd(end)}
+            disabled={draftText.trim() === ""}
+            className="h-11 rounded-md px-5"
+          >
+            <Check className="size-4" aria-hidden="true" />
+            Save note
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            data-ocid={
+              isTop
+                ? "technique_notes.cancel_add_button_top"
+                : "technique_notes.cancel_add_button"
+            }
+            onClick={() => closeForm(end)}
+            className="h-11 rounded-md"
+          >
+            <X className="size-4" aria-hidden="true" />
+            Cancel
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <section
       data-ocid="technique_notes.section"
@@ -102,6 +238,24 @@ export function TechniqueNotes({ notes, onChange }: TechniqueNotesProps) {
           Short reminders for strumming, arpeggios or performance. Mark the ones
           you want pinned as Stage cues in Practice View.
         </p>
+      </div>
+
+      <div className="flex flex-col gap-3">
+        <div>
+          <Button
+            ref={topButtonRef}
+            type="button"
+            variant="outline"
+            data-ocid="technique_notes.add_button_top"
+            onClick={() => openForm("top")}
+            aria-expanded={openEnd === "top"}
+            className="h-10 rounded-md"
+          >
+            <Plus className="size-4" aria-hidden="true" />
+            Add note
+          </Button>
+        </div>
+        {openEnd === "top" ? renderAddForm("top") : null}
       </div>
 
       {notes.length === 0 ? (
@@ -233,61 +387,22 @@ export function TechniqueNotes({ notes, onChange }: TechniqueNotesProps) {
         </ul>
       )}
 
-      <div
-        data-ocid="technique_notes.add_form"
-        className="flex flex-col gap-3 border-t border-border pt-4"
-      >
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="note-text" className="text-sm font-medium">
-            Note
-          </Label>
-          <Input
-            id="note-text"
-            data-ocid="technique_notes.note_input"
-            value={draftText}
-            onChange={(event) => setDraftText(event.target.value)}
-            onKeyDown={handleNoteKeyDown}
-            placeholder="e.g. Palm-mute the verse, open up on the chorus"
-            autoComplete="off"
-            className={FIELD_CLASS}
-          />
-        </div>
-        <div className="flex flex-wrap items-end gap-3">
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="note-kind" className="text-sm font-medium">
-              Kind
-            </Label>
-            <Select
-              value={draftKind}
-              onValueChange={(next) => setDraftKind(next as NoteKind)}
-            >
-              <SelectTrigger
-                id="note-kind"
-                data-ocid="technique_notes.kind_select"
-                className="h-11 w-44 rounded-md border-input bg-card text-base shadow-xs"
-              >
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {NOTE_KIND_OPTIONS.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+      <div className="flex flex-col gap-3 border-t border-border pt-4">
+        <div>
           <Button
+            ref={bottomButtonRef}
             type="button"
-            data-ocid="technique_notes.add_button"
-            onClick={handleAdd}
-            disabled={draftText.trim() === ""}
-            className="h-11 rounded-md px-5"
+            variant="outline"
+            data-ocid="technique_notes.add_button_bottom"
+            onClick={() => openForm("bottom")}
+            aria-expanded={openEnd === "bottom"}
+            className="h-10 rounded-md"
           >
             <Plus className="size-4" aria-hidden="true" />
             Add note
           </Button>
         </div>
+        {openEnd === "bottom" ? renderAddForm("bottom") : null}
       </div>
     </section>
   );

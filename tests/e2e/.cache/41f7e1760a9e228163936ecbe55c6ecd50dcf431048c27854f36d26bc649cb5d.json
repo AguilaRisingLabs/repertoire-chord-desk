@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-26T02:23:58.092Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"C\" into textbox \"Chord\"",
+        "target": {
+          "role": "textbox",
+          "name": "Chord"
+        },
+        "value": "C"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Place\"",
+        "target": {
+          "role": "button",
+          "name": "Place"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "place-chords-top-and-bottom.e2e.ts::place-chords-top-and-bottom",
+      "targetId": "web",
+      "instructionDigest": "087e846b3ac7d9f5eefdb75d5f3ddabb4e9c8384b4555686c6c21cd1670afb65",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Typed \"C\" into the Chord field and pressed Place; the chord was placed (a \"Chord C\" marker now shows at line 24, column 37) and the placement panel closed. Title remains \"Long Road Home\".",
+    "startPath": "/songs/new",
+    "endPath": "/songs/new",
+    "endAnchors": [
+      {
+        "role": "button",
+        "name": "Chord C",
+        "text": "C",
+        "states": [
+          "pressed"
+        ]
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "line 24, column 37"
+      },
+      {
+        "role": "button",
+        "name": "Edit symbol"
+      },
+      {
+        "role": "button",
+        "name": "Move chord left"
+      },
+      {
+        "role": "button",
+        "name": "Move chord right"
+      },
+      {
+        "role": "button",
+        "name": "Move chord up a line"
+      },
+      {
+        "role": "button",
+        "name": "Move chord down a line"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Chord"
+      },
+      {
+        "role": "textbox",
+        "name": "Chord"
+      },
+      {
+        "role": "button",
+        "name": "Place"
+      },
+      {
+        "role": "button",
+        "name": "Cancel"
+      }
+    ],
+    "endWaitMs": 10980,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

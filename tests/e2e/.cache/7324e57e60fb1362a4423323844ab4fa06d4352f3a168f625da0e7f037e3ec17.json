@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-26T02:44:34.754Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Harbor Lights June Vale\" in \"Harbor Lights\"",
+        "target": {
+          "role": "link",
+          "name": "Harbor Lights June Vale",
+          "within": "Harbor Lights"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "add-notes-from-both-ends.e2e.ts::add-notes-from-both-ends",
+      "targetId": "web",
+      "instructionDigest": "dd02e424228336423007a42d69850c87af318d9dbe05e5528a8d5cb8b708a17d",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Opened Harbor Lights (June Vale) from the library; the Edit Song page at /songs/14 is shown with Title \"Harbor Lights\", Artist \"June Vale\", Language English, Readiness Learning, Lyrics & Chords editor, Technique notes section with two \"Add note\" buttons, Save and Delete song.",
+    "startPath": "/",
+    "endPath": "/songs/14",
+    "endAnchors": [
+      {
+        "text": "Refine this entry"
+      },
+      {
+        "role": "heading",
+        "name": "Edit Song"
+      },
+      {
+        "text": "*"
+      },
+      {
+        "role": "textbox",
+        "name": "Title *",
+        "placeholder": "e.g. Hallelujah",
+        "value": "Harbor Lights"
+      },
+      {
+        "text": "Artist or Composer"
+      },
+      {
+        "role": "textbox",
+        "name": "Artist or Composer",
+        "placeholder": "e.g. Leonard Cohen",
+        "value": "June Vale"
+      },
+      {
+        "text": "Language"
+      },
+      {
+        "text": "Lyrics & Chords"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Your songs · 16"
+      },
+      {
+        "role": "heading",
+        "name": "Library"
+      },
+      {
+        "role": "link",
+        "name": "New Song"
+      },
+      {
+        "role": "button",
+        "name": "All",
+        "states": [
+          "pressed"
+        ]
+      },
+      {
+        "role": "button",
+        "name": "Learning"
+      },
+      {
+        "role": "button",
+        "name": "Rehearsing"
+      },
+      {
+        "role": "button",
+        "name": "Ready to perform"
+      },
+      {
+        "text": "Copper Sky"
+      }
+    ],
+    "endWaitMs": 10802,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

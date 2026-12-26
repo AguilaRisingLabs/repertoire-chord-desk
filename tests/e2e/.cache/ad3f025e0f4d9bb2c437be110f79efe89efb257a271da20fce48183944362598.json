@@ -1,14 +1,18 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-22T22:11:29.563Z",
+  "createdAt": "2026-12-26T02:14:28.959Z",
   "payload": {
     "actions": [
       {
         "name": "tap",
-        "summary": "tap button \"Place chord\"",
+        "summary": "tap button \"Place chord\" (1 of 2)",
         "target": {
           "role": "button",
-          "name": "Place chord"
+          "name": "Place chord",
+          "position": {
+            "index": 0,
+            "of": 2
+          }
         }
       }
     ],
@@ -28,7 +32,7 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Pressed Place chord; a chord placement panel appeared with a Chord textbox, Place and Cancel buttons.",
+    "summary": "Pressed \"Place chord\" in the Lyrics & Chords editor; a chord placement popover opened with a Chord textbox, Place and Cancel buttons. No chord typed yet.",
     "startPath": "/songs/new",
     "endPath": "/songs/new",
     "endAnchors": [
@@ -48,7 +52,7 @@
         "name": "Cancel"
       }
     ],
-    "endWaitMs": 10613,
+    "endWaitMs": 10844,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

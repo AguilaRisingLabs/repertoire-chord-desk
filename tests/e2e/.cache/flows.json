@@ -1,11 +1,72 @@
 {
   "version": 1,
   "flows": {
+    "add-notes-from-both-ends": {
+      "flowId": "add-notes-from-both-ends",
+      "specDigest": "9fd3ad122b84a6775d58e5779d6a8c573ebe26f2884eaaa7088a422db806caa1",
+      "status": "recorded",
+      "recordedAt": "2026-12-26T03:10:51.310Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "a76ee7d41e0375c218552252dbe4d41499df676547aebf2b0d3bbb0421732e7d.json",
+        "7324e57e60fb1362a4423323844ab4fa06d4352f3a168f625da0e7f037e3ec17.json",
+        "c13ad4cd105566a0e009fe4ed4eed2dd493e0b7710e32b75b7c884410a215b73.json",
+        "35d222c21dc6702dce16668fa5ce8a2d8433a1ca2d579242f09cfed96a521795.json",
+        "e8aecbf5d09afe4df5b3f398625997f9990de01746ec7f23814ec3f6d5da565d.json",
+        "c8922403c79b4557380822aa32dbf4f15dff6f67ea09c4f9202723f7d91450e3.json",
+        "299b31dee2c69109f356a1852067a0286482667d2f99b0c3ea909ffcb067cc4f.json"
+      ],
+      "noChangeSteps": [
+        8
+      ],
+      "ranAfter": [
+        "anchor-second-vuelve",
+        "cancel-delete-keeps-song",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "practice-view-preserved",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "setlist-create-rename",
+        "setlist-order-note-remove",
+        "setlist-remove-keeps-library",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ],
+      "ranWith": [
+        "anchor-second-vuelve",
+        "cancel-delete-keeps-song",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "practice-view-preserved",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "setlist-create-rename",
+        "setlist-order-note-remove",
+        "setlist-remove-keeps-library",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ]
+    },
     "anchor-second-vuelve": {
       "flowId": "anchor-second-vuelve",
       "specDigest": "5c03b6a6b11ea3af2125343b86b5ad48789322682d0e9864aca22ac73207d7c0",
       "status": "recorded",
-      "recordedAt": "2026-12-23T23:36:09.291Z",
+      "recordedAt": "2026-12-26T03:10:51.220Z",
       "recordedBy": "deepseek-v4.1-flash",
       "entries": [
         "f0e9a5005c12360dc60f1dff6664582c04f54f9504b9ad9305f7d158f6eab5fe.json",
@@ -36,6 +97,108 @@
         "sign-in-and-empty-library"
       ]
     },
+    "cancel-delete-keeps-song": {
+      "flowId": "cancel-delete-keeps-song",
+      "specDigest": "8833996f8598424e63776c9a8f42bd570a64465bc1b0313131c412eed4d28163",
+      "status": "recorded",
+      "recordedAt": "2026-12-26T03:10:51.302Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "b4ddea5203c7a8c4de37c2097d05def7e7dca9cdbf38e57aa6727ec8f6ee21b6.json",
+        "31a6d58e519234bc7367b7e2adaa0f2739651661f0a3c30b798c55c23addb968.json",
+        "9cc0a602acdf13f322d5c95405c3f16c4b6b68ded2cf2d2947395f27c3e4242b.json",
+        "7c21b33cb262464d4ca4003d09d3f003d0d1aa9483e6e02bade874d39f12050d.json"
+      ],
+      "ranAfter": [
+        "anchor-second-vuelve",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "practice-view-preserved",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "setlist-create-rename",
+        "setlist-order-note-remove",
+        "setlist-remove-keeps-library",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ],
+      "ranWith": [
+        "anchor-second-vuelve",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "practice-view-preserved",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "setlist-create-rename",
+        "setlist-order-note-remove",
+        "setlist-remove-keeps-library",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ]
+    },
+    "create-library-songs": {
+      "flowId": "create-library-songs",
+      "specDigest": "db559593dccc7f0a39fda6c85d7858cfb70b285601cb48ca9c39254932b1f62d",
+      "status": "recorded",
+      "recordedAt": "2026-12-26T03:10:51.282Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "a9de2145f82133abce53986015e60a04698d8811d14f0b3e57e8dca026e42132.json",
+        "b6d3d8a57595338c66423b94b1b533c335774044b91df7f37ff8b2b5aec57d4b.json",
+        "c2e68c63a711dcde294cd2fb9acff54280f2feb0cd51eeecee14a7f959419748.json",
+        "65de956f6870a0070c9a659d2af5271e797ff30c198ff19b453e6c1acc757efb.json",
+        "a6676e603c2446aa744f4e7fea1c24f26fa05cc660b58b89c46c1487725af6e9.json",
+        "9fbc5dbdcad6544239cba9faa6d782462f3ef8d224c40109f555b23e1377f86f.json",
+        "6ab7d024443d61946cc10b6921b33635601a5b5a4d50b9d45ab0a57e3de4724c.json",
+        "bb4117932a410aa7923fbb5def4cc2fada4185fcb2d439f2745940b2d9dab250.json",
+        "e0180dd5050d37b17e1799adb52651c652605931130b18584c636ce56bc7b5ad.json",
+        "542b08ed5874aa53078693279b86a6a6b9c851529dc895fc96384442ef61ec63.json"
+      ],
+      "ranAfter": [
+        "anchor-second-vuelve",
+        "create-song-with-lyrics",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ],
+      "ranWith": [
+        "anchor-second-vuelve",
+        "create-song-with-lyrics",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ]
+    },
     "create-song-with-lyrics": {
       "flowId": "create-song-with-lyrics",
       "specDigest": "4ea231c81693a67c954e4711d8ec2f7a6478b53ea9be1653aa804218ce62c827",
@@ -55,18 +218,83 @@
       "ranWith": [
         "sign-in-and-empty-library"
       ],
-      "passedTree": "25e396bc699acee28cca4b1938bda15b55cb2c45",
+      "passedTree": "24b307ec2bf1fe48c881cf796238f04252a2a046",
       "visitedPaths": [
         "/",
         "/songs/new",
         "/songs/0"
       ]
     },
+    "delete-song-with-setlist-cleanup": {
+      "flowId": "delete-song-with-setlist-cleanup",
+      "specDigest": "3100755c6a6463d56b4bf7e44e2d357659c82209acd0f1d097fbb38779ea8d0a",
+      "status": "recorded",
+      "recordedAt": "2026-12-26T03:10:51.314Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "30777a96b4c5f26d1c98fe2d13314ba3b2c9cde33bbcc84af66574094b818be5.json",
+        "581a4b3ff639fd23235f96444d0655c01741657533ee2b1a52104f8879a74c81.json",
+        "4fb606140e24a52414e49143443935207d855a871e244e991bce0add309f6172.json",
+        "6c794e320c756d92a8af3bc3f1378aa1a2ab55e64d2b7e6dc1747cae7afc0eea.json",
+        "cb15a137c46326c92a4c392f2188f66c810ab05f9881699a27a666a8cfe62afd.json",
+        "026bd1bf33b8254d3419cae3e3bf0d6cd134d9d8a38bfb9cd8e2cc192b060173.json",
+        "0a873192aa980638ac783b1b66ef8152b02739c99235b3becb4d8c3f72e61065.json",
+        "24778fbcd25930e6c0a46e9e80db110a4025e67c7f39aaba32782d47edab9ea6.json",
+        "33271d2d42aa8af3f474f383dfc23f94754795d1345d40cb3da6eaec05356eb7.json",
+        "1eccbdba985a4693ab708ae67cd3e3ac52640b38c620995f8f342ffcfdf5b25c.json",
+        "683e7f6a1602213cc2afcbfe67595b2b5f029fac28d2e3948c79d4a2c7d11d03.json",
+        "be955df119dbf4273f8d00a6c825ec0c68aa5eeb4b842f67c86b855edb1d541a.json"
+      ],
+      "ranAfter": [
+        "add-notes-from-both-ends",
+        "anchor-second-vuelve",
+        "cancel-delete-keeps-song",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "practice-view-preserved",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "setlist-create-rename",
+        "setlist-order-note-remove",
+        "setlist-remove-keeps-library",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ],
+      "ranWith": [
+        "add-notes-from-both-ends",
+        "anchor-second-vuelve",
+        "cancel-delete-keeps-song",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "practice-view-preserved",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "setlist-create-rename",
+        "setlist-order-note-remove",
+        "setlist-remove-keeps-library",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ]
+    },
     "editor-space-and-chord-placement": {
       "flowId": "editor-space-and-chord-placement",
       "specDigest": "4ff4172d661544f9620f779dee766af5d5a24e00c875a319fa13c45a3b30015b",
       "status": "recorded",
-      "recordedAt": "2026-12-23T23:36:09.303Z",
+      "recordedAt": "2026-12-26T03:10:51.262Z",
       "recordedBy": "deepseek-v4.1-flash",
       "entries": [
         "afb5e9b146a43c2fef2cfb95c84a8478f1fd9186c634a7a20b54176ead19193f.json",
@@ -110,7 +338,7 @@
       "flowId": "empty-title-blocked",
       "specDigest": "eda70efeb79325f7aa13833b48012ff7e3440ae18b819ab7b43cf8f8f74960e5",
       "status": "recorded",
-      "recordedAt": "2026-12-23T22:38:05.401Z",
+      "recordedAt": "2026-12-25T23:57:51.188Z",
       "recordedBy": "deepseek-v4.1-flash",
       "entries": [
         "8807014bb6df5e7d608788e5b60439fccac5dd15c2d29e81c9caeb764e520206.json",
@@ -127,7 +355,7 @@
         "reopen-edit-resave",
         "sign-in-and-empty-library"
       ],
-      "passedTree": "25e396bc699acee28cca4b1938bda15b55cb2c45",
+      "passedTree": "24b307ec2bf1fe48c881cf796238f04252a2a046",
       "visitedPaths": [
         "/",
         "/songs/new"
@@ -137,7 +365,7 @@
       "flowId": "enter-newline-and-blank-line",
       "specDigest": "a53870beb6269e0e32202d55883999938d3d7847825ee82c440c2cb684b5ebce",
       "status": "recorded",
-      "recordedAt": "2026-12-23T23:36:09.274Z",
+      "recordedAt": "2026-12-26T02:48:53.886Z",
       "recordedBy": "deepseek-v4.1-flash",
       "entries": [
         "1802a8693c6e594e025906f0a6ead3ea80413deda906059d680f57d0a7edf231.json",
@@ -159,40 +387,19 @@
         "multiline-paste-save-reopen",
         "reopen-edit-resave",
         "sign-in-and-empty-library"
+      ],
+      "passedTree": "24b307ec2bf1fe48c881cf796238f04252a2a046",
+      "visitedPaths": [
+        "/",
+        "/songs/new",
+        "/songs/2"
       ]
-    },
-    "existing-song-intact-and-place-chord": {
-      "flowId": "existing-song-intact-and-place-chord",
-      "specDigest": "b5f38e8788568e1f087a94fbe874db8ce393c15e03c8c79e00200ec28e21c424",
-      "status": "recorded",
-      "recordedAt": "2026-12-23T22:57:40.317Z",
-      "recordedBy": "deepseek-v4.1-flash",
-      "entries": [
-        "ace6f5972cddf5f2bb41e7459b1d35d126a3e6b4b14da2168efcbbd75c3698d0.json",
-        "96de3fd254b34b0d844a80450ab825772cf7def6148cacfe3456edc61b9d267f.json",
-        "0425004e244a7b698257cc48bfb18b7514b5cd4430cd20f4541371a3438927db.json",
-        "32e8d8d7c9232bcf0967ad9154afbf336ea58603a1d954d5b090b8eaf9cac6b2.json"
-      ],
-      "ranAfter": [
-        "practice-view-and-autoscroll",
-        "readiness-and-library-filter",
-        "technique-notes-and-cues"
-      ],
-      "ranWith": [
-        "practice-view-and-autoscroll",
-        "readiness-and-library-filter",
-        "technique-notes-and-cues"
-      ],
-      "unconfirmed": {
-        "updates": 1,
-        "update": "cfdea2d5840d4e7a6c5b2f811580aaa405af26fc"
-      }
     },
     "existing-songs-unchanged": {
       "flowId": "existing-songs-unchanged",
       "specDigest": "7977f6f9d529aec6293899cef830064f2691f4e320282e6198943f44da94b1de",
       "status": "recorded",
-      "recordedAt": "2026-12-23T23:36:09.277Z",
+      "recordedAt": "2026-12-26T02:48:53.889Z",
       "recordedBy": "deepseek-v4.1-flash",
       "entries": [
         "5841f83c1974dd6b1b39c2d6cd78a426763da95105ed7ffb533d6f091cf6b88b.json",
@@ -213,13 +420,18 @@
         "multiline-paste-save-reopen",
         "reopen-edit-resave",
         "sign-in-and-empty-library"
+      ],
+      "passedTree": "24b307ec2bf1fe48c881cf796238f04252a2a046",
+      "visitedPaths": [
+        "/",
+        "/songs/1"
       ]
     },
     "multiline-blank-line-fidelity": {
       "flowId": "multiline-blank-line-fidelity",
       "specDigest": "c8de0b50a026c56e3dcee1372f75fc9b90f79f5d5af12da4137c822348ad0edb",
       "status": "recorded",
-      "recordedAt": "2026-12-23T23:36:09.294Z",
+      "recordedAt": "2026-12-26T03:10:51.238Z",
       "recordedBy": "deepseek-v4.1-flash",
       "entries": [
         "ba9602426dd1e6736ba999d58d541fd2d2ab677c6ad710e40d1b2c6067829775.json",
@@ -253,7 +465,7 @@
       "flowId": "multiline-paste-save-reopen",
       "specDigest": "92ab4de76ac0711775ee14e4d5288e4abd2e8d8d493747bea6342637ffc63538",
       "status": "recorded",
-      "recordedAt": "2026-12-23T22:38:05.403Z",
+      "recordedAt": "2026-12-26T01:18:00.853Z",
       "recordedBy": "deepseek-v4.1-flash",
       "entries": [
         "18c2eac0533438c8484fab5470b815759f92239372d2e6582c78fe6987717aec.json",
@@ -274,18 +486,43 @@
         "reopen-edit-resave",
         "sign-in-and-empty-library"
       ],
-      "passedTree": "25e396bc699acee28cca4b1938bda15b55cb2c45",
+      "passedTree": "24b307ec2bf1fe48c881cf796238f04252a2a046",
       "visitedPaths": [
         "/",
         "/songs/new",
         "/songs/1"
       ]
     },
+    "place-chords-top-and-bottom": {
+      "flowId": "place-chords-top-and-bottom",
+      "specDigest": "0e2ccceea9f92b5e6e6b079ed5df2e131860864c98274568c49b8b47831eb0c3",
+      "status": "recorded",
+      "recordedAt": "2026-12-26T02:48:53.986Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "7cda16e96455241ade50e22fa2b2e046a799fb09e6680bad445780c752dcb832.json",
+        "3e7a60377669c590afdff7f5aec4f292ef21e52882ead7d6580f44999d0db3b1.json",
+        "daade2332021a8e1730b1f5fc077d2892b8c9ed03c04ce6516ac3d84cf1a1580.json",
+        "3b76c0a4381e016bcd5650823544dd95248a512a1b457597a30a599f212e9dbd.json",
+        "952d24b924fa0d9dd79547f169f2099542682793b630c6d6c20a4b1a24a5c203.json",
+        "41f7e1760a9e228163936ecbe55c6ecd50dcf431048c27854f36d26bc649cb5d.json",
+        "42a495f4791ed6a8551dbfa81c1f5ae35a1fa1a8a57d52092dbd2ad3df33f3db.json",
+        "55293e0f2001ef504334ebb9dee937ce76ad541e8a47ec72cddf011df46165b9.json",
+        "b347503285d2ebf9a221c38d44581a08a7e2cd839952e1c0d8b5358c83fe25d7.json"
+      ],
+      "ranAfter": [],
+      "ranWith": [],
+      "passedTree": "24b307ec2bf1fe48c881cf796238f04252a2a046",
+      "visitedPaths": [
+        "/",
+        "/songs/new"
+      ]
+    },
     "practice-view-and-autoscroll": {
       "flowId": "practice-view-and-autoscroll",
       "specDigest": "3ef12ed01c8e7f7b4cb0ebeb0b8eaf90520dc9c0b2d6da191afe661b9919cd85",
       "status": "recorded",
-      "recordedAt": "2026-12-23T23:36:09.306Z",
+      "recordedAt": "2026-12-26T03:10:51.265Z",
       "recordedBy": "deepseek-v4.1-flash",
       "entries": [
         "019839faf59e05cb1f843205a66c2c0c84cccc3bd85f777e6aeb9969ea82e2bb.json",
@@ -319,11 +556,61 @@
         "sign-in-and-empty-library"
       ]
     },
+    "practice-view-preserved": {
+      "flowId": "practice-view-preserved",
+      "specDigest": "d0727c77ff82ffb3370445a11f13aacb217499b83cb9ac605e8a58dfc4bb1a95",
+      "status": "recorded",
+      "recordedAt": "2026-12-26T03:10:51.299Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "8ed519635f0b09956875e23f0ca5ac49a141788065daf3a35788e42594711b81.json",
+        "1add5fc552dfb4189f5b7f134ada6de97c868da463efa7b3ae1f71b6b0124f28.json",
+        "b49230888ec74f56876b527bbcddb764a8ee0be03f7630dbff8d756f8688f49b.json"
+      ],
+      "ranAfter": [
+        "anchor-second-vuelve",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "setlist-create-rename",
+        "setlist-order-note-remove",
+        "setlist-remove-keeps-library",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ],
+      "ranWith": [
+        "anchor-second-vuelve",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "setlist-create-rename",
+        "setlist-order-note-remove",
+        "setlist-remove-keeps-library",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ]
+    },
     "readiness-and-library-filter": {
       "flowId": "readiness-and-library-filter",
       "specDigest": "5404c9aab333569d5df95a015f833a5e288e2ff8589d4b5d2b3e3f5b288fae37",
       "status": "recorded",
-      "recordedAt": "2026-12-23T23:36:09.309Z",
+      "recordedAt": "2026-12-26T03:10:51.268Z",
       "recordedBy": "deepseek-v4.1-flash",
       "entries": [
         "2095041851913c3743820c52ff967238732e7f793ad589f128f1ec9e98387f0f.json",
@@ -365,7 +652,7 @@
       "flowId": "reopen-edit-resave",
       "specDigest": "753f3a7f83ef45d639af2eacd3c75994efb64ed5a13235a52cbf822fbe1f43e3",
       "status": "recorded",
-      "recordedAt": "2026-12-23T22:38:05.394Z",
+      "recordedAt": "2026-12-25T23:57:51.177Z",
       "recordedBy": "deepseek-v4.1-flash",
       "entries": [
         "7b4c3fa1305a8c6e4b60db591cb3f90475612909516fa556eaf9d32f08755431.json",
@@ -381,10 +668,99 @@
         "create-song-with-lyrics",
         "sign-in-and-empty-library"
       ],
-      "passedTree": "25e396bc699acee28cca4b1938bda15b55cb2c45",
+      "passedTree": "24b307ec2bf1fe48c881cf796238f04252a2a046",
       "visitedPaths": [
         "/",
         "/songs/0"
+      ]
+    },
+    "reopen-keeps-chord-positions": {
+      "flowId": "reopen-keeps-chord-positions",
+      "specDigest": "65b251318d876737d58b79e16fa518210b693637a2fa971c2416dccdb84818ac",
+      "status": "recorded",
+      "recordedAt": "2026-12-26T03:10:51.317Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "98439939fd0f36083cd81b42c621238edfe8e4f986193a128236669ff7cce914.json",
+        "4bed6bb63f2ab2e3fc4f0bdaf2c97f6796ca37e0f218cb55168fb15b040874dd.json",
+        "868eb17642bf51fc67701400c5d15b99f619bed6b229f42f2327e9b7ef7281d6.json",
+        "34719fb1f97cb1843094171ba29cf4c86b411eb903b671b51ee635b0cb99bc00.json",
+        "d74305747ca114b6d8b6f6338655652d506922fdf3fe2bc77f301852df5093c7.json"
+      ],
+      "noChangeSteps": [
+        6
+      ],
+      "ranAfter": [
+        "place-chords-top-and-bottom"
+      ],
+      "ranWith": [
+        "place-chords-top-and-bottom"
+      ]
+    },
+    "second-account-privacy": {
+      "flowId": "second-account-privacy",
+      "specDigest": "5229410eb4bc468b5fa31c5541874931dc527910dae5276128f4f4d989db9fcb",
+      "status": "recorded",
+      "recordedAt": "2026-12-25T23:33:19.917Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "ed289d66d7fe5d17d6ab04774cd8b6cb88f1929efcafa7b7c4332ba3185bc0f8.json",
+        "d26ee0ee0676b759ddc395d51794b3ecc33904a6a165e505b28c85941cb26db6.json"
+      ],
+      "ranAfter": [
+        "add-notes-from-both-ends",
+        "anchor-second-vuelve",
+        "cancel-delete-keeps-song",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "delete-song-with-setlist-cleanup",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "practice-view-preserved",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "second-account-sees-only-its-own-songs",
+        "setlist-create-rename",
+        "setlist-keeps-other-songs-after-delete",
+        "setlist-order-note-remove",
+        "setlist-remove-keeps-library",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ],
+      "ranWith": [
+        "add-notes-from-both-ends",
+        "anchor-second-vuelve",
+        "cancel-delete-keeps-song",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "delete-song-with-setlist-cleanup",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "practice-view-preserved",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "second-account-sees-only-its-own-songs",
+        "setlist-create-rename",
+        "setlist-keeps-other-songs-after-delete",
+        "setlist-order-note-remove",
+        "setlist-remove-keeps-library",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ],
+      "passedTree": "24b307ec2bf1fe48c881cf796238f04252a2a046",
+      "visitedPaths": [
+        "/",
+        "/setlists"
       ]
     },
     "second-account-sees-only-its-own-songs": {
@@ -395,6 +771,377 @@
       "recordedBy": "deepseek-v4.1-flash",
       "entries": [
         "19aef195a2e9feb7913e33fec0859a62215d445f6e9316934d6c4d20d6de4bf2.json"
+      ],
+      "ranAfter": [
+        "add-notes-from-both-ends",
+        "anchor-second-vuelve",
+        "cancel-delete-keeps-song",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "delete-song-with-setlist-cleanup",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "practice-view-preserved",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "setlist-create-rename",
+        "setlist-keeps-other-songs-after-delete",
+        "setlist-order-note-remove",
+        "setlist-remove-keeps-library",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ],
+      "ranWith": [
+        "add-notes-from-both-ends",
+        "anchor-second-vuelve",
+        "cancel-delete-keeps-song",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "delete-song-with-setlist-cleanup",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "practice-view-preserved",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "setlist-create-rename",
+        "setlist-keeps-other-songs-after-delete",
+        "setlist-order-note-remove",
+        "setlist-remove-keeps-library",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ],
+      "passedTree": "24b307ec2bf1fe48c881cf796238f04252a2a046",
+      "visitedPaths": [
+        "/"
+      ]
+    },
+    "second-user-cannot-delete-others-songs": {
+      "flowId": "second-user-cannot-delete-others-songs",
+      "specDigest": "6013def98b7cb151b761f1b658c99c9c5e7b8209243a0c0c052fd5c85c82915b",
+      "status": "recorded",
+      "recordedAt": "2026-12-26T00:43:03.187Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "cd9d6639524f647e984124684bba6064eb3d9384f1630a67a43b99b9630a9bde.json"
+      ],
+      "noChangeSteps": [
+        1
+      ],
+      "ranAfter": [
+        "add-notes-from-both-ends",
+        "anchor-second-vuelve",
+        "cancel-delete-keeps-song",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "delete-song-with-setlist-cleanup",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "practice-view-preserved",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "second-account-privacy",
+        "second-account-sees-only-its-own-songs",
+        "setlist-create-rename",
+        "setlist-keeps-other-songs-after-delete",
+        "setlist-order-note-remove",
+        "setlist-remove-keeps-library",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ],
+      "ranWith": [
+        "add-notes-from-both-ends",
+        "anchor-second-vuelve",
+        "cancel-delete-keeps-song",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "delete-song-with-setlist-cleanup",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "practice-view-preserved",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "second-account-privacy",
+        "second-account-sees-only-its-own-songs",
+        "setlist-create-rename",
+        "setlist-keeps-other-songs-after-delete",
+        "setlist-order-note-remove",
+        "setlist-remove-keeps-library",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ],
+      "passedTree": "24b307ec2bf1fe48c881cf796238f04252a2a046",
+      "visitedPaths": [
+        "/"
+      ]
+    },
+    "setlist-create-rename": {
+      "flowId": "setlist-create-rename",
+      "specDigest": "5a7a031eabf33ab27df008ebbcbd09267bac36bee671c310727fefaa6587d968",
+      "status": "recorded",
+      "recordedAt": "2026-12-26T03:10:51.286Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "f114464f1ad40be01915feeec4c3592c6aa9b4d65551cf8df4b49226620d4a89.json",
+        "36cda0cbf2b4656e8243f6fbe29f132f0c2746dba06cf57522534081060b9192.json",
+        "77931b824b96b9f1206a42bca47d3247586ca7bfe6235eee5245089848a19fad.json",
+        "452cc7ebc12f28537d2b394ed2fff07abc5013831762b5314ed597041f5ee111.json",
+        "bc7f6dc6601c4db270334cdb2b40c7b986736b31a6fa6dfd75310c30660b6f4b.json",
+        "6ba729bcef96224c4a1961b75dfe1e1c23d47bb2ffd7f1d38f86a16612524b70.json",
+        "13a5e45c1ac4aa16c9ced781124151262b8e56976a24f55804467a13a122aa90.json",
+        "0ea68d883eb7cc8869d7f1363999e0ca0d2a91927583211ff72160b3692d90f2.json"
+      ],
+      "ranAfter": [
+        "anchor-second-vuelve",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ],
+      "ranWith": [
+        "anchor-second-vuelve",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ]
+    },
+    "setlist-keeps-other-songs-after-delete": {
+      "flowId": "setlist-keeps-other-songs-after-delete",
+      "specDigest": "63dca01248f83d56436d2e82ff54451e551c8c0fd9c6b94cbcbca5fcfb49b078",
+      "status": "recorded",
+      "recordedAt": "2026-12-26T03:10:51.316Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "14f52fa775ec0876afa8656c35277d8d00db17b64f8dcf450e605549101d652e.json",
+        "55fce264a2bb0896b6bef86e5d2094164356e64e43a612d30ffa462c98403dc0.json",
+        "564eebd811d4b8129d72f6da040dcb3b45aeb44aad732fc9031061d15061f325.json"
+      ],
+      "ranAfter": [
+        "add-notes-from-both-ends",
+        "anchor-second-vuelve",
+        "cancel-delete-keeps-song",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "delete-song-with-setlist-cleanup",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "practice-view-preserved",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "setlist-create-rename",
+        "setlist-order-note-remove",
+        "setlist-remove-keeps-library",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ],
+      "ranWith": [
+        "add-notes-from-both-ends",
+        "anchor-second-vuelve",
+        "cancel-delete-keeps-song",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "delete-song-with-setlist-cleanup",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "practice-view-preserved",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "setlist-create-rename",
+        "setlist-order-note-remove",
+        "setlist-remove-keeps-library",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ]
+    },
+    "setlist-order-note-remove": {
+      "flowId": "setlist-order-note-remove",
+      "specDigest": "0ec3e8bf05e60fcedddb2211dfaa54603b69dd1569d93debce04d4ee4b610355",
+      "status": "recorded",
+      "recordedAt": "2026-12-26T03:10:51.295Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "09ddfb5115d3e0bedffd93e4d32bc4a13ef9d244f6e4859e32029231676c8ecc.json",
+        "148c80331e7e7a98f589dac78caa66e359324cb396059b8200a57f988ae53f35.json",
+        "79250815a128d8ed00f7327287388c8592e9c02ce04a1830d3ecd584c7000234.json",
+        "daf715e70567a9163c533796e9230ad6c54ff874f957dd1e9d2cbbbeb0416fc0.json",
+        "48abf662c2b47799685a96e8439f301af5652eb3a0b79e263dc675201a9ae66b.json",
+        "d9e3b82cf25365ee3b30c3c88e35f51af37b15f186ac368ac5ecc74e44f30245.json",
+        "b54a9aff6b79ecaf01fab6eae399831ce472018f72a28f6faf0fe5fb6986f756.json",
+        "38ee3a073f285ef7be3816c6b224ecd1b09e60733d664830c65f3288c8e3605c.json",
+        "e86527d646631e10adb2c6f2b16655e19dec5d35416510ef91805504fba13cf8.json",
+        "68033f439894f35ec8cf7a4defa574b1ef2d955aa198aa4553cece8f50f99108.json"
+      ],
+      "noChangeSteps": [
+        6
+      ],
+      "ranAfter": [
+        "anchor-second-vuelve",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "setlist-create-rename",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ],
+      "ranWith": [
+        "anchor-second-vuelve",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "setlist-create-rename",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ]
+    },
+    "setlist-remove-keeps-library": {
+      "flowId": "setlist-remove-keeps-library",
+      "specDigest": "545e2c136bf4289178109c557540cb643523149a0aeb2ba233557235dae07df6",
+      "status": "recorded",
+      "recordedAt": "2026-12-26T03:10:51.298Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "8df5d400dda33bf6d0735d3ddf63248628595189bc9b649e320dd555aedc622a.json",
+        "24add02273f20ed58d328c4c0983a4ed6402fbf01c52daa7b8a64e6d4b827392.json",
+        "5a75b798c96608f285a12cbea7f51a4157c5836f2ead3da428eb1cd3eb4010f5.json",
+        "d27ea2ee9826e8d514c9c893333dd0f8c2954efd49bf53c9c96a0f6998b9d3cd.json",
+        "d24c889965c6f48a9cdb7c705b208b4f1820d6c406dc94505ea0a43b40c4b166.json",
+        "a91e6a85442d2380f278c40963f21922ffe8d7e4de4759d067c40a987b707ef2.json"
+      ],
+      "ranAfter": [
+        "anchor-second-vuelve",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "setlist-create-rename",
+        "setlist-order-note-remove",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ],
+      "ranWith": [
+        "anchor-second-vuelve",
+        "create-library-songs",
+        "create-song-with-lyrics",
+        "editor-space-and-chord-placement",
+        "empty-title-blocked",
+        "enter-newline-and-blank-line",
+        "existing-songs-unchanged",
+        "multiline-blank-line-fidelity",
+        "multiline-paste-save-reopen",
+        "practice-view-and-autoscroll",
+        "readiness-and-library-filter",
+        "reopen-edit-resave",
+        "setlist-create-rename",
+        "setlist-order-note-remove",
+        "sign-in-and-empty-library",
+        "technique-notes-and-cues"
+      ]
+    },
+    "sign-in-and-empty-library": {
+      "flowId": "sign-in-and-empty-library",
+      "specDigest": "d8dd523ca8efd0842efbf704e0d7cfaabfbc9c8b816b510ce6b92a290b909f06",
+      "status": "recorded",
+      "recordedAt": "2026-12-25T23:44:54.827Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "7a95634d6bc78b73123d9e12c6157e984c2e36eaea975791f7abd899ea638c38.json",
+        "84d949aede5b61f62646baba4082fe5df99c5b81aac1854efa1c35e91cd89e5e.json"
+      ],
+      "ranAfter": [],
+      "ranWith": [],
+      "passedTree": "24b307ec2bf1fe48c881cf796238f04252a2a046",
+      "visitedPaths": [
+        "/"
+      ]
+    },
+    "technique-notes-and-cues": {
+      "flowId": "technique-notes-and-cues",
+      "specDigest": "5b5a1947f049f6410fe4f67946bcee56f2f552f23ad4930e9454d3f5cbca131d",
+      "status": "recorded",
+      "recordedAt": "2026-12-26T03:10:51.278Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "764d3a51d687a2bdfab41b4d669cd09e6e84f11750add615d4ba10d7085e0a57.json",
+        "697a07d38f8bfd1c2e07bdde4e902b1ebe977a2cb22cced3acb6839275a5eaa4.json",
+        "9ca04d806c74e6776366e4667b4d6aa25acb7ce3fbdb76eff51059580707b20a.json",
+        "0e8b8da1795fcd4cfb95abaec1b0837ee83cee403732774b2207131475e17b05.json",
+        "7a1085adbd500ce56bacc41f82b2a6a3733a93e4ac786f27918598474a7e7d5c.json",
+        "d0479a0e661d8a5d62419f1ae3ab4390869b6490362d6182190b1ea0850b4d53.json",
+        "a13ceafaf7377ec54f0c7b369e125cd4c8ca8d510e86b88467c367a68fa5c6d1.json",
+        "8445be2cc855c0aa3ad0583314dc802feba8e72f1cbd3023013daf96d3c19490.json",
+        "47848c2ec1158d82a973907680b3a718349693d6a21632385a68a6fb7e4855d2.json",
+        "7271747391af09fdcfdd9cf239429932391900dd82929cf37589b072bc7e47fa.json"
       ],
       "ranAfter": [
         "anchor-second-vuelve",
@@ -416,7 +1163,6 @@
         "editor-space-and-chord-placement",
         "empty-title-blocked",
         "enter-newline-and-blank-line",
-        "existing-song-intact-and-place-chord",
         "existing-songs-unchanged",
         "multiline-blank-line-fidelity",
         "multiline-paste-save-reopen",
@@ -424,48 +1170,7 @@
         "readiness-and-library-filter",
         "reopen-edit-resave",
         "sign-in-and-empty-library"
-      ],
-      "passedTree": "25e396bc699acee28cca4b1938bda15b55cb2c45",
-      "visitedPaths": [
-        "/"
       ]
-    },
-    "sign-in-and-empty-library": {
-      "flowId": "sign-in-and-empty-library",
-      "specDigest": "d8dd523ca8efd0842efbf704e0d7cfaabfbc9c8b816b510ce6b92a290b909f06",
-      "status": "recorded",
-      "recordedAt": "2026-12-22T00:11:17.866Z",
-      "recordedBy": "deepseek-v4.1-flash",
-      "entries": [
-        "7a95634d6bc78b73123d9e12c6157e984c2e36eaea975791f7abd899ea638c38.json",
-        "84d949aede5b61f62646baba4082fe5df99c5b81aac1854efa1c35e91cd89e5e.json"
-      ],
-      "ranAfter": [],
-      "ranWith": [],
-      "passedTree": "25e396bc699acee28cca4b1938bda15b55cb2c45",
-      "visitedPaths": [
-        "/"
-      ]
-    },
-    "technique-notes-and-cues": {
-      "flowId": "technique-notes-and-cues",
-      "specDigest": "5b5a1947f049f6410fe4f67946bcee56f2f552f23ad4930e9454d3f5cbca131d",
-      "status": "recorded",
-      "recordedAt": "2026-12-23T23:36:09.322Z",
-      "recordedBy": "deepseek-v4.1-flash",
-      "entries": [
-        "764d3a51d687a2bdfab41b4d669cd09e6e84f11750add615d4ba10d7085e0a57.json",
-        "697a07d38f8bfd1c2e07bdde4e902b1ebe977a2cb22cced3acb6839275a5eaa4.json",
-        "9ca04d806c74e6776366e4667b4d6aa25acb7ce3fbdb76eff51059580707b20a.json",
-        "0e8b8da1795fcd4cfb95abaec1b0837ee83cee403732774b2207131475e17b05.json",
-        "7a1085adbd500ce56bacc41f82b2a6a3733a93e4ac786f27918598474a7e7d5c.json",
-        "d0479a0e661d8a5d62419f1ae3ab4390869b6490362d6182190b1ea0850b4d53.json",
-        "a13ceafaf7377ec54f0c7b369e125cd4c8ca8d510e86b88467c367a68fa5c6d1.json",
-        "8445be2cc855c0aa3ad0583314dc802feba8e72f1cbd3023013daf96d3c19490.json",
-        "7271747391af09fdcfdd9cf239429932391900dd82929cf37589b072bc7e47fa.json"
-      ],
-      "ranAfter": [],
-      "ranWith": []
     }
   }
 }

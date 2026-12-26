@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-23T22:57:21.299Z",
+  "createdAt": "2026-12-26T02:39:01.299Z",
   "payload": {
     "actions": [
       {
@@ -29,7 +29,7 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Sign-in completed: the app now shows the signed-in Library page with a \"Sign out\" button, 3 songs listed, and readiness filters (All, Learning, Rehearsing, Ready to perform).",
+    "summary": "Sign-in completed: the library page shows a \"Sign out\" button and the user's songs (9 songs listed), so the app is signed in.",
     "startPath": "/",
     "endPath": "/",
     "endAnchors": [
@@ -37,11 +37,15 @@
         "text": "Repertoire Desk"
       },
       {
+        "role": "link",
+        "name": "Setlists"
+      },
+      {
         "role": "button",
         "name": "Sign out"
       },
       {
-        "text": "Your songs · 3"
+        "text": "Your songs · 9"
       },
       {
         "role": "heading",
@@ -60,10 +64,6 @@
         "states": [
           "pressed"
         ]
-      },
-      {
-        "role": "button",
-        "name": "Learning"
       }
     ],
     "goneAnchors": [
@@ -83,7 +83,7 @@
         "name": "Sign in"
       }
     ],
-    "endWaitMs": 10132,
+    "endWaitMs": 10173,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

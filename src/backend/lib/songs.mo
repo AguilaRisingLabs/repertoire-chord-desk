@@ -119,4 +119,23 @@ module {
   public func getSong(store : SongStore, caller : Principal, id : Nat) : ?Types.Song {
     songsOf(store, caller).get(id);
   };
+
+  /// Delete the caller's own song `id`. Returns `#err(#notFound)` when the
+  /// caller has no song with `id` (including another principal's song) and
+  /// changes nothing; otherwise removes the song from the caller's own map and
+  /// returns `#ok(())`. The per-caller id counter is left untouched so ids are
+  /// never reused. Setlist cleanup is the caller's responsibility (see
+  /// `SetlistsLib.removeSongEntries`).
+  public func deleteSong(
+    store : SongStore,
+    caller : Principal,
+    id : Nat,
+  ) : { #ok : (); #err : Types.SongError } {
+    let songs = songsOf(store, caller);
+    if (not songs.containsKey(id)) {
+      return #err(#notFound);
+    };
+    songs.remove(id);
+    #ok(());
+  };
 };

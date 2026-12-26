@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-23T23:36:09.189Z",
+  "createdAt": "2026-12-26T02:39:23.640Z",
   "payload": {
     "actions": [
       {
@@ -29,7 +29,7 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Sign-in completed: the app now shows the signed-in library page with a \"Sign out\" button, heading \"Library\", and \"Your songs · 0\" (no songs yet).",
+    "summary": "Sign-in succeeded: the library page now shows a \"Sign out\" control and the user's songs (11 songs listed). Ready for the next step to create the song.",
     "startPath": "/",
     "endPath": "/",
     "endAnchors": [
@@ -37,11 +37,15 @@
         "text": "Repertoire Desk"
       },
       {
+        "role": "link",
+        "name": "Setlists"
+      },
+      {
         "role": "button",
         "name": "Sign out"
       },
       {
-        "text": "Your songs · 0"
+        "text": "Your songs · 11"
       },
       {
         "role": "heading",
@@ -52,15 +56,14 @@
         "name": "New Song"
       },
       {
-        "text": "No songs yet. Add your first song."
+        "text": "Readiness"
       },
       {
-        "role": "link",
-        "name": "caffeine.ai"
-      },
-      {
-        "role": "link",
-        "name": "Repertoire Desk"
+        "role": "button",
+        "name": "All",
+        "states": [
+          "pressed"
+        ]
       }
     ],
     "goneAnchors": [
@@ -80,7 +83,7 @@
         "name": "Sign in"
       }
     ],
-    "endWaitMs": 10118,
+    "endWaitMs": 10184,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

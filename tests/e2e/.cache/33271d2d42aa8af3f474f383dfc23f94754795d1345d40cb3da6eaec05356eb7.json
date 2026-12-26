@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-26T03:03:27.930Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Add\" in \"Paper Moon\"",
+        "target": {
+          "role": "button",
+          "name": "Add",
+          "within": "Paper Moon"
+        }
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Save setlist\"",
+        "target": {
+          "role": "button",
+          "name": "Save setlist"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "delete-song-with-setlist-cleanup.e2e.ts::delete-song-with-setlist-cleanup",
+      "targetId": "web",
+      "instructionDigest": "7444b27578c2353c0f99b5b74044d570daedf5957b379d7289d72bdb1392a231",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Paper Moon is now in Saturday Set's running order (3 songs: Harbor Lights, Night Drive, Paper Moon), the setlist shows \"Setlist saved.\" and Save setlist is disabled. Paper Moon no longer appears in the available list (4 available).",
+    "startPath": "/setlists/0",
+    "endPath": "/setlists/0",
+    "endAnchors": [
+      {
+        "text": "3 songs"
+      },
+      {
+        "role": "link",
+        "name": "Paper Moon"
+      },
+      {
+        "role": "textbox",
+        "name": "Note for Paper Moon",
+        "placeholder": "Note (e.g. Capo 2)"
+      },
+      {
+        "text": "4 available"
+      },
+      {
+        "role": "listitem",
+        "name": "Paper Moon No artist or composer Move up Move down Remove Note"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "2 songs"
+      },
+      {
+        "text": "5 available"
+      },
+      {
+        "text": "Paper Moon"
+      },
+      {
+        "role": "listitem",
+        "name": "Paper Moon No artist or composer Add"
+      }
+    ],
+    "endWaitMs": 10138,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

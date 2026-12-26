@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-23T23:31:16.922Z",
+  "createdAt": "2026-12-26T03:07:30.348Z",
   "payload": {
     "actions": [
       {
@@ -28,12 +28,12 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "The app is on the Library page (path /) showing \"Your songs · 3\" with the Vuelve, Cielo Rojo and Cielo Rojo (En Vivo) rows, so the Back to Library navigation took effect.",
-    "startPath": "/songs/2/practice",
+    "summary": "The Back to Library action took effect: the app is now on the Library page (/) showing \"Your songs · 9\" with the Vuelve row (Silvio Rodriguez, Learning) listed, and the practice view is gone.",
+    "startPath": "/songs/8/practice",
     "endPath": "/",
     "endAnchors": [
       {
-        "text": "Your songs · 3"
+        "text": "Your songs · 9"
       },
       {
         "role": "heading",
@@ -101,7 +101,7 @@
         "name": "Fast"
       }
     ],
-    "endWaitMs": 10126,
+    "endWaitMs": 10155,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

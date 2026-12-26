@@ -30,7 +30,14 @@ import {
   RotateCw,
   TriangleAlert,
 } from "lucide-react";
-import { type FormEvent, useCallback, useMemo, useRef, useState } from "react";
+import {
+  type FormEvent,
+  type ReactNode,
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 export type SaveStatus = "idle" | "success" | "error";
 
@@ -45,6 +52,8 @@ interface SongFormProps {
   onAutosave?: (document: ChordDocument, draft: SongDraft) => Promise<void>;
   /** True once the song exists on the backend and autosave may run. */
   autosaveEnabled?: boolean;
+  /** Optional destructive action (e.g. Delete song) shown in the footer. */
+  deleteAction?: ReactNode;
 }
 
 const FIELD_CLASS =
@@ -84,6 +93,7 @@ export function SongForm({
   onEdit,
   onAutosave,
   autosaveEnabled = false,
+  deleteAction,
 }: SongFormProps) {
   const [title, setTitle] = useState(initialDraft.title);
   const [artist, setArtist] = useState(initialDraft.artist);
@@ -388,6 +398,8 @@ export function SongForm({
           <ArrowLeft className="size-4" aria-hidden="true" />
           Back to Library
         </Link>
+
+        {deleteAction ? <div className="ml-2">{deleteAction}</div> : null}
       </div>
     </form>
   );

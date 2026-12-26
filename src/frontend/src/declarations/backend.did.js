@@ -35,6 +35,24 @@ export const UserRole = IDL.Variant({
   'user' : IDL.Null,
   'guest' : IDL.Null,
 });
+export const SetlistEntry = IDL.Record({
+  'songId' : IDL.Nat,
+  'note' : IDL.Text,
+});
+export const SetlistInput = IDL.Record({
+  'name' : IDL.Text,
+  'entries' : IDL.Vec(SetlistEntry),
+  'baseVersion' : IDL.Opt(IDL.Nat),
+});
+export const Setlist = IDL.Record({
+  'id' : IDL.Nat,
+  'owner' : IDL.Principal,
+  'name' : IDL.Text,
+  'createdAt' : IDL.Int,
+  'entries' : IDL.Vec(SetlistEntry),
+  'version' : IDL.Nat,
+  'updatedAt' : IDL.Int,
+});
 export const Language = IDL.Variant({
   'other' : IDL.Null,
   'portuguese' : IDL.Null,
@@ -110,14 +128,19 @@ export const idlService = IDL.Service({
   '_internet_identity_sign_in_finish' : IDL.Func([], [Result__1], []),
   '_internet_identity_sign_in_start' : IDL.Func([], [IDL.Vec(IDL.Nat8)], []),
   'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
+  'createSetlist' : IDL.Func([SetlistInput], [Setlist], []),
   'createSong' : IDL.Func([SongInput], [Song], []),
+  'deleteSong' : IDL.Func([IDL.Nat], [], []),
   'execute' : IDL.Func([IDL.Text], [Result], ['query']),
   'getApiDoc' : IDL.Func([], [IDL.Text], ['query']),
   'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
+  'getSetlist' : IDL.Func([IDL.Nat], [IDL.Opt(Setlist)], ['query']),
   'getSong' : IDL.Func([IDL.Nat], [IDL.Opt(Song)], ['query']),
   'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
+  'listSetlists' : IDL.Func([], [IDL.Vec(Setlist)], ['query']),
   'listSongs' : IDL.Func([], [IDL.Vec(Song)], ['query']),
   'schema' : IDL.Func([], [IDL.Text], ['query']),
+  'updateSetlist' : IDL.Func([IDL.Nat, SetlistInput], [Setlist], []),
   'updateSong' : IDL.Func([IDL.Nat, SongInput], [Song], []),
 });
 
@@ -150,6 +173,21 @@ export const idlFactory = ({ IDL }) => {
     'admin' : IDL.Null,
     'user' : IDL.Null,
     'guest' : IDL.Null,
+  });
+  const SetlistEntry = IDL.Record({ 'songId' : IDL.Nat, 'note' : IDL.Text });
+  const SetlistInput = IDL.Record({
+    'name' : IDL.Text,
+    'entries' : IDL.Vec(SetlistEntry),
+    'baseVersion' : IDL.Opt(IDL.Nat),
+  });
+  const Setlist = IDL.Record({
+    'id' : IDL.Nat,
+    'owner' : IDL.Principal,
+    'name' : IDL.Text,
+    'createdAt' : IDL.Int,
+    'entries' : IDL.Vec(SetlistEntry),
+    'version' : IDL.Nat,
+    'updatedAt' : IDL.Int,
   });
   const Language = IDL.Variant({
     'other' : IDL.Null,
@@ -226,14 +264,19 @@ export const idlFactory = ({ IDL }) => {
     '_internet_identity_sign_in_finish' : IDL.Func([], [Result__1], []),
     '_internet_identity_sign_in_start' : IDL.Func([], [IDL.Vec(IDL.Nat8)], []),
     'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
+    'createSetlist' : IDL.Func([SetlistInput], [Setlist], []),
     'createSong' : IDL.Func([SongInput], [Song], []),
+    'deleteSong' : IDL.Func([IDL.Nat], [], []),
     'execute' : IDL.Func([IDL.Text], [Result], ['query']),
     'getApiDoc' : IDL.Func([], [IDL.Text], ['query']),
     'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
+    'getSetlist' : IDL.Func([IDL.Nat], [IDL.Opt(Setlist)], ['query']),
     'getSong' : IDL.Func([IDL.Nat], [IDL.Opt(Song)], ['query']),
     'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
+    'listSetlists' : IDL.Func([], [IDL.Vec(Setlist)], ['query']),
     'listSongs' : IDL.Func([], [IDL.Vec(Song)], ['query']),
     'schema' : IDL.Func([], [IDL.Text], ['query']),
+    'updateSetlist' : IDL.Func([IDL.Nat, SetlistInput], [Setlist], []),
     'updateSong' : IDL.Func([IDL.Nat, SongInput], [Song], []),
   });
 };

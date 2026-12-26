@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-22T22:22:54.625Z",
+  "createdAt": "2026-12-26T02:37:08.681Z",
   "payload": {
     "actions": [
       {
@@ -29,12 +29,16 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Sign-in completed: the library page shows the signed-in state with a \"Sign out\" button and the user's songs (\"Your songs · 5\"). No further action taken.",
+    "summary": "Sign-in completed: the library page shows the song list (\"Your songs · 5\") with a \"Sign out\" button in the header, confirming a signed-in session.",
     "startPath": "/",
     "endPath": "/",
     "endAnchors": [
       {
         "text": "Repertoire Desk"
+      },
+      {
+        "role": "link",
+        "name": "Setlists"
       },
       {
         "role": "button",
@@ -52,13 +56,14 @@
         "name": "New Song"
       },
       {
-        "text": "Vuelve Test"
+        "text": "Readiness"
       },
       {
-        "text": "Ana Paz"
-      },
-      {
-        "text": "English"
+        "role": "button",
+        "name": "All",
+        "states": [
+          "pressed"
+        ]
       }
     ],
     "goneAnchors": [
@@ -78,7 +83,7 @@
         "name": "Sign in"
       }
     ],
-    "endWaitMs": 10133,
+    "endWaitMs": 10156,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

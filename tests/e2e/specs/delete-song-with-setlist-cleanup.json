@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "delete-song-with-setlist-cleanup",
+    "kind": "interactive",
+    "goal": "Delete a disposable song after confirming, and see its entries removed from a setlist while the other songs stay in order",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Create a song titled Harbor Lights and press Save",
+      "Create a song titled Night Drive and press Save",
+      "Create a song titled Paper Moon and press Save",
+      "Open the Setlists page",
+      "Create a setlist named Saturday Set and press Create Setlist",
+      "Add Harbor Lights to the setlist",
+      "Add Night Drive to the setlist",
+      "Add Paper Moon to the setlist",
+      "Open the song Paper Moon for editing",
+      "Press Delete song",
+      "Press Delete song in the confirmation"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Harbor Lights"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Night Drive"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Paper Moon"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "New Setlist"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Saturday Set"
+      },
+      {
+        "afterStep": 6,
+        "expectText": "Harbor Lights"
+      },
+      {
+        "afterStep": 7,
+        "expectText": "Night Drive"
+      },
+      {
+        "afterStep": 8,
+        "expectText": "Paper Moon"
+      },
+      {
+        "afterStep": 9,
+        "expectText": "Delete song"
+      },
+      {
+        "afterStep": 10,
+        "expectText": "This also removes it from any setlists that use it. This cannot be undone."
+      },
+      {
+        "afterStep": 11,
+        "expectNoText": "Paper Moon"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "reopen-keeps-chord-positions",
+    "kind": "interactive",
+    "goal": "Reopen the long song and confirm the chords placed near the top and bottom are still shown above their words",
+    "requirementIndexes": [
+      3
+    ],
+    "acceptanceCriteriaIndexes": [
+      3
+    ],
+    "steps": [
+      "Sign in",
+      "Open Long Road Home",
+      "Press Place chord",
+      "Type G into the Chord field and press Place",
+      "Press Save",
+      "Reload the page",
+      "Open Long Road Home"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Long Road Home"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Long Road Home"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Chord"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Chord"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "Song saved."
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Edit Song"
+      },
+      {
+        "afterStep": 6,
+        "expectText": "Long Road Home"
+      }
+    ]
+  }
+}

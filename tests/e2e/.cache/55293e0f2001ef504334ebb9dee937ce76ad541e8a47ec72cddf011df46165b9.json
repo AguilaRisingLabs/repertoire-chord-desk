@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-26T02:23:58.095Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"F\" into textbox \"Chord\"",
+        "target": {
+          "role": "textbox",
+          "name": "Chord"
+        },
+        "value": "F"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Place\"",
+        "target": {
+          "role": "button",
+          "name": "Place"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "place-chords-top-and-bottom.e2e.ts::place-chords-top-and-bottom",
+      "targetId": "web",
+      "instructionDigest": "5d41affcca0c8b614ba0e7aefcb7f55dc8d4b6c62ba035b2987691085a5adfc6",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Typed \"F\" into the Chord field and pressed Place; the chord was placed (marker now reads \"Chord F\" at line 24, column 37) and the placement panel closed. Title remains \"Long Road Home\". Save not pressed.",
+    "startPath": "/songs/new",
+    "endPath": "/songs/new",
+    "endAnchors": [
+      {
+        "role": "button",
+        "name": "Chord F",
+        "text": "F",
+        "states": [
+          "pressed"
+        ]
+      },
+      {
+        "text": "F"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "button",
+        "name": "Chord C",
+        "text": "C",
+        "states": [
+          "pressed"
+        ]
+      },
+      {
+        "text": "Chord"
+      },
+      {
+        "role": "textbox",
+        "name": "Chord"
+      },
+      {
+        "role": "button",
+        "name": "Place"
+      },
+      {
+        "role": "button",
+        "name": "Cancel"
+      },
+      {
+        "text": "C"
+      }
+    ],
+    "endWaitMs": 10683,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

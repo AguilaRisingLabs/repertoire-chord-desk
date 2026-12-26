@@ -4,20 +4,8 @@
     "id": "technique-notes-and-cues",
     "kind": "interactive",
     "goal": "Add two technique notes, cue only one, edit that cue, remove the other, save, reload, reopen the song and see the exact edited cue text in Practice View",
-    "requirementIndexes": [
-      0,
-      1
-    ],
-    "acceptanceCriteriaIndexes": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-    ],
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
     "steps": [
       "Sign in",
       "Create a song titled Cielo Rojo by Los Temerarios and press Save",

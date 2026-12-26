@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-26T02:23:58.090Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"I left my home on a cold grey morning\\nW…\" into textbox \"Lyrics\"",
+        "target": {
+          "role": "textbox",
+          "name": "Lyrics",
+          "placeholder": "Type or paste the lyrics here…"
+        },
+        "value": "I left my home on a cold grey morning\nWith a suitcase and a pocket full of rain\nThe road was long and the sky was turning\nAnd I knew I would not be back again\n\nOh the long road home keeps calling me\nThrough the valleys and the fields of green\nEvery mile I walk is a memory\nOf the places that I have not seen\n\nI met a stranger by the riverside\nHe told me stories of the years gone by\nHe said the road will always be your guide\nIf you keep your head up to the sky\n\nOh the long road home keeps calling me\nThrough the valleys and the fields of green\nEvery mile I walk is a memory\nOf the places that I have not seen\n\nAnd when the evening light begins to fade\nI will sing this song until the break of day\nFor every heart that ever went astray\nThe long road home will show the way"
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "place-chords-top-and-bottom.e2e.ts::place-chords-top-and-bottom",
+      "targetId": "web",
+      "instructionDigest": "11b9cac088afc96c3a3f584fef0f44e79c8c33c302b6b98e72b9205800c3aa6a",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Typed a long multi-stanza song text into the Lyrics textbox on the New Song form; the field now holds the full lyrics (value shows all stanzas with line breaks) and Undo became enabled. Title remains \"Long Road Home\".",
+    "startPath": "/songs/new",
+    "endPath": "/songs/new",
+    "endAnchors": [
+      {
+        "role": "textbox",
+        "name": "Lyrics",
+        "text": "I left my home on a cold grey morning With a suitcase and a pocket full of rain The road was long and the sky was turning And I knew I would not be back again Oh the long road home keeps calling me Through the valleys and the fields of green Every mile I walk is a memory Of the places that I have n…",
+        "placeholder": "Type or paste the lyrics here…",
+        "value": "I left my home on a cold grey morning With a suitcase and a pocket full of rain The road was long and the sky was turning And I knew I would not be back again Oh the long road home keeps calling me Through the valleys and the fields of green Every mile I walk is a memory Of the places that I have n…"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "textbox",
+        "name": "Lyrics",
+        "placeholder": "Type or paste the lyrics here…"
+      }
+    ],
+    "endWaitMs": 10712,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

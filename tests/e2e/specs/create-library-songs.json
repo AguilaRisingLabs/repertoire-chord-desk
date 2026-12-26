@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "create-library-songs",
+    "kind": "interactive",
+    "goal": "Add three songs to the library so setlists have songs to use",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Press New Song",
+      "Add a song titled Midnight Train by The Ramblers and press Save",
+      "Press Back to Library",
+      "Press New Song",
+      "Add a song titled Harbor Lights by June Vale and press Save",
+      "Press Back to Library",
+      "Press New Song",
+      "Add a song titled Copper Sky by Ada Reed and press Save",
+      "Press Back to Library"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "assert": "The screen shows \"New Song\""
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Song saved."
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Midnight Train"
+      },
+      {
+        "afterStep": 4,
+        "assert": "The screen shows \"New Song\""
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Song saved."
+      },
+      {
+        "afterStep": 6,
+        "expectText": "Harbor Lights"
+      },
+      {
+        "afterStep": 7,
+        "assert": "The screen shows \"New Song\""
+      },
+      {
+        "afterStep": 8,
+        "expectText": "Song saved."
+      },
+      {
+        "afterStep": 9,
+        "expectText": "Copper Sky"
+      }
+    ]
+  }
+}

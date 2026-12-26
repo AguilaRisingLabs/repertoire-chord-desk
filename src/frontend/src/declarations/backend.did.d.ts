@@ -49,6 +49,21 @@ export type Readiness = { 'rehearsing' : null } |
 export interface Result { 'hasMore' : boolean, 'rows' : Array<Array<Cell>> }
 export type Result__1 = { 'ok' : null } |
   { 'err' : Error };
+export interface Setlist {
+  'id' : bigint,
+  'owner' : Principal,
+  'name' : string,
+  'createdAt' : bigint,
+  'entries' : Array<SetlistEntry>,
+  'version' : bigint,
+  'updatedAt' : bigint,
+}
+export interface SetlistEntry { 'songId' : bigint, 'note' : string }
+export interface SetlistInput {
+  'name' : string,
+  'entries' : Array<SetlistEntry>,
+  'baseVersion' : [] | [bigint],
+}
 export interface Song {
   'id' : bigint,
   'title' : string,
@@ -93,14 +108,25 @@ export interface _SERVICE {
   '_internet_identity_sign_in_finish' : ActorMethod<[], Result__1>,
   '_internet_identity_sign_in_start' : ActorMethod<[], Uint8Array>,
   'assignCallerUserRole' : ActorMethod<[Principal, UserRole], undefined>,
+  'createSetlist' : ActorMethod<[SetlistInput], Setlist>,
   'createSong' : ActorMethod<[SongInput], Song>,
+  /**
+   * / Delete the caller's own song `id` and, in the same operation, remove its
+   * / entries from every setlist the caller owns. Traps with `Song not found`
+   * / when the caller has no song with that id (including another principal's
+   * / song), changing nothing.
+   */
+  'deleteSong' : ActorMethod<[bigint], undefined>,
   'execute' : ActorMethod<[string], Result>,
   'getApiDoc' : ActorMethod<[], string>,
   'getCallerUserRole' : ActorMethod<[], UserRole>,
+  'getSetlist' : ActorMethod<[bigint], [] | [Setlist]>,
   'getSong' : ActorMethod<[bigint], [] | [Song]>,
   'isCallerAdmin' : ActorMethod<[], boolean>,
+  'listSetlists' : ActorMethod<[], Array<Setlist>>,
   'listSongs' : ActorMethod<[], Array<Song>>,
   'schema' : ActorMethod<[], string>,
+  'updateSetlist' : ActorMethod<[bigint, SetlistInput], Setlist>,
   'updateSong' : ActorMethod<[bigint, SongInput], Song>,
 }
 export declare const idlService: IDL.ServiceClass;

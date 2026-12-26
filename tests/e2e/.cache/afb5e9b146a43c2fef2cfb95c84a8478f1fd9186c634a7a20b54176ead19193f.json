@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-23T22:35:58.874Z",
+  "createdAt": "2026-12-26T02:37:35.170Z",
   "payload": {
     "actions": [
       {
@@ -29,12 +29,16 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Sign-in completed: the library page shows \"Your songs · 6\" with a Sign out button, confirming a signed-in session.",
+    "summary": "Sign-in completed: the library page shows the signed-in state with a \"Sign out\" button, the song list (\"Your songs · 6\"), and the New Song link.",
     "startPath": "/",
     "endPath": "/",
     "endAnchors": [
       {
         "text": "Repertoire Desk"
+      },
+      {
+        "role": "link",
+        "name": "Setlists"
       },
       {
         "role": "button",
@@ -60,10 +64,6 @@
         "states": [
           "pressed"
         ]
-      },
-      {
-        "role": "button",
-        "name": "Learning"
       }
     ],
     "goneAnchors": [
@@ -83,7 +83,7 @@
         "name": "Sign in"
       }
     ],
-    "endWaitMs": 10147,
+    "endWaitMs": 10158,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

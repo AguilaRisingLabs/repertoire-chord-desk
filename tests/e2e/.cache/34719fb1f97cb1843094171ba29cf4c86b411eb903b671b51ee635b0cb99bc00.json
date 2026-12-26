@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-26T02:24:32.953Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"G\" into textbox \"Chord\"",
+        "target": {
+          "role": "textbox",
+          "name": "Chord"
+        },
+        "value": "G"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Place\"",
+        "target": {
+          "role": "button",
+          "name": "Place"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "reopen-keeps-chord-positions.e2e.ts::reopen-keeps-chord-positions",
+      "targetId": "web",
+      "instructionDigest": "b251dd7599ff64289084bd6977ce23fb9ec13fcf329c7c975abb744d04f4bfcb",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Typed \"G\" into the Chord field and pressed Place. The panel closed and a chord marker \"Chord G\" was placed at line 1, column 1 (with Edit symbol/Move/Remove controls); Undo is now enabled. Save not pressed.",
+    "startPath": "/songs/0",
+    "endPath": "/songs/0",
+    "endAnchors": [
+      {
+        "role": "button",
+        "name": "Chord G",
+        "text": "G",
+        "states": [
+          "pressed"
+        ]
+      },
+      {
+        "text": "G"
+      },
+      {
+        "text": "line 1, column 1"
+      },
+      {
+        "role": "button",
+        "name": "Edit symbol"
+      },
+      {
+        "role": "button",
+        "name": "Move chord left"
+      },
+      {
+        "role": "button",
+        "name": "Move chord right"
+      },
+      {
+        "role": "button",
+        "name": "Move chord up a line"
+      },
+      {
+        "role": "button",
+        "name": "Move chord down a line"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Chord"
+      },
+      {
+        "role": "textbox",
+        "name": "Chord"
+      },
+      {
+        "role": "button",
+        "name": "Place"
+      },
+      {
+        "role": "button",
+        "name": "Cancel"
+      }
+    ],
+    "endWaitMs": 10701,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -13,6 +13,15 @@ type Chord__28594828 =
     orphaned : Bool;
     symbol : Text
   };
+type Chord__448969633 =
+  {
+    anchorText : Text;
+    column : Nat;
+    id : Nat;
+    line : Nat;
+    orphaned : Bool;
+    symbol : Text
+  };
 type Chord__511709646 =
   {
     anchorText : Text;
@@ -40,6 +49,7 @@ type Language__1036654522 =
 type Language__22065978 = {#english; #french; #other; #portuguese; #spanish};
 type Language__32080163 = {#english; #french; #other; #portuguese; #spanish};
 type Language__879487106 = {#english; #french; #other; #portuguese; #spanish};
+type Language__980146447 = {#english; #french; #other; #portuguese; #spanish};
 type Leaf__980843946<K, V> = {data : Data__788600287<K, V>};
 type Map__708614415<K, V> = Map__971250969<K, V>;
 type Map__89396485<K, V> =
@@ -67,6 +77,16 @@ type NewActor__883842177 =
     songIdCounters : Map__708614415<Principal, Nat>;
     songStore :
       Map__708614415<Principal, Map__708614415<Nat, NewSong__88768371>>
+  };
+type NewActor__977365953 =
+  {
+    accessControlState : AccessControlState__204832294;
+    setlistIdCounters : Map__708614415<Principal, Nat>;
+    setlistStore :
+      Map__708614415<Principal, Map__708614415<Nat, Setlist__893204389>>;
+    songIdCounters : Map__708614415<Principal, Nat>;
+    songStore :
+      Map__708614415<Principal, Map__708614415<Nat, Song__1006234423>>
   };
 type NewSong__578319822 =
   {
@@ -99,7 +119,15 @@ type NewSong__88768371 =
 type Node__431649168<K, V> =
   {#internal : Internal__490304972<K, V>; #leaf : Leaf__980843946<K, V>};
 type NoteKind__318868113 = {#arpeggio; #other; #reminder; #strumming};
+type NoteKind__620136024 = {#arpeggio; #other; #reminder; #strumming};
 type NoteKind__639815864 = {#arpeggio; #other; #reminder; #strumming};
+type OldActor__472746355 =
+  {
+    accessControlState : AccessControlState__204832294;
+    songIdCounters : Map__708614415<Principal, Nat>;
+    songStore :
+      Map__708614415<Principal, Map__708614415<Nat, Song__1006234423>>
+  };
 type OldActor__512397517 = {};
 type OldActor__596083101 =
   {
@@ -140,7 +168,45 @@ type OldSong__664757551 =
     updatedAt : Int
   };
 type Readiness__29542848 = {#learning; #readyToPerform; #rehearsing};
+type Readiness__771075984 = {#learning; #readyToPerform; #rehearsing};
 type Readiness__814227757 = {#learning; #readyToPerform; #rehearsing};
+type SetlistEntry__1064776009 = {note : Text; songId : Nat};
+type SetlistEntry__546636165 = {note : Text; songId : Nat};
+type Setlist__221493050 =
+  {
+    createdAt : Int;
+    entries : [SetlistEntry__1064776009];
+    id : Nat;
+    name : Text;
+    owner : Principal;
+    updatedAt : Int;
+    version : Nat
+  };
+type Setlist__893204389 =
+  {
+    createdAt : Int;
+    entries : [SetlistEntry__546636165];
+    id : Nat;
+    name : Text;
+    owner : Principal;
+    updatedAt : Int;
+    version : Nat
+  };
+type Song__1006234423 =
+  {
+    artist : Text;
+    chords : [Chord__448969633];
+    createdAt : Int;
+    id : Nat;
+    language : Language__980146447;
+    lyrics : Text;
+    notes : [TechniqueNote__262438219];
+    owner : Principal;
+    readiness : Readiness__771075984;
+    title : Text;
+    updatedAt : Int;
+    version : Nat
+  };
 type Song__1053014628 =
   {
     artist : Text;
@@ -169,19 +235,30 @@ type Song__231481214 =
   };
 type TechniqueNote__164109297 =
   {id : Nat; kind : NoteKind__318868113; stageCue : Bool; text : Text};
+type TechniqueNote__262438219 =
+  {id : Nat; kind : NoteKind__620136024; stageCue : Bool; text : Text};
 type TechniqueNote__279701054 =
   {id : Nat; kind : NoteKind__639815864; stageCue : Bool; text : Text};
 type UserRole__256279894 = {#admin; #guest; #user};
 {
   "00000000_000000" : OldActor__512397517 -> NewActor__769816496;
   "20261222_000000" : (old : OldActor__596083101) -> NewActor__810617156;
-  "20261223_000000" : (old : OldActor__864070022) -> NewActor__883842177
+  "20261223_000000" : (old : OldActor__864070022) -> NewActor__883842177;
+  "20261225_000000" : (old : OldActor__472746355) -> NewActor__977365953
 }
 actor  {
   stable accessControlState :
     {
       var adminAssigned : Bool;
       userRoles : Map__708614415<Principal, UserRole__256279894>
+    };
+  stable setlistIdCounters :
+    {var root : Node__431649168<Principal, Nat>; var size : Nat__402453670};
+  stable setlistStore :
+    {
+      var root :
+        Node__431649168<Principal, Map__708614415<Nat, Setlist__221493050>>;
+      var size : Nat__402453670
     };
   stable songIdCounters :
     {var root : Node__431649168<Principal, Nat>; var size : Nat__402453670};

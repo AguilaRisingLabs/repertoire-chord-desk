@@ -1,100 +1,28 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-22T22:19:28.138Z",
+  "createdAt": "2026-12-26T02:36:49.318Z",
   "payload": {
     "actions": [
       {
-        "name": "tap",
-        "summary": "tap button \"Place chord\"",
-        "target": {
-          "role": "button",
-          "name": "Place chord"
-        }
-      },
-      {
-        "name": "type",
-        "summary": "type \"G\" into textbox \"Chord\"",
+        "name": "scrollTo",
+        "summary": "scroll textbox \"Lyrics\" into view",
         "target": {
           "role": "textbox",
-          "name": "Chord"
-        },
-        "value": "G"
-      },
-      {
-        "name": "tap",
-        "summary": "tap button \"Place\"",
-        "target": {
-          "role": "button",
-          "name": "Place"
+          "name": "Lyrics",
+          "text": "Vuelve, vuelve a casa.",
+          "placeholder": "Type or paste the lyrics here…"
         }
       },
       {
-        "name": "tap",
-        "summary": "tap button \"Remove\"",
-        "target": {
-          "role": "button",
-          "name": "Remove"
-        }
+        "name": "scroll",
+        "summary": "scroll up",
+        "direction": "up",
+        "times": 2
       },
       {
-        "name": "tapAt",
-        "summary": "tap the point (500, 383) on textbox \"Lyrics\"",
-        "point": {
-          "x": 500,
-          "y": 383
-        },
-        "viewport": {
-          "width": 1280,
-          "height": 720
-        },
-        "within": {
-          "target": {
-            "role": "textbox",
-            "name": "Lyrics",
-            "text": "Vuelve, vuelve a casa.",
-            "placeholder": "Type or paste the lyrics here…"
-          },
-          "fx": 0.2806,
-          "fy": 0.4087
-        }
-      },
-      {
-        "name": "tap",
-        "summary": "tap button \"Place chord\"",
-        "target": {
-          "role": "button",
-          "name": "Place chord"
-        }
-      },
-      {
-        "name": "tap",
-        "summary": "tap button \"Cancel\"",
-        "target": {
-          "role": "button",
-          "name": "Cancel"
-        }
-      },
-      {
-        "name": "tapAt",
-        "summary": "tap the point (500, 383) on textbox \"Lyrics\"",
-        "point": {
-          "x": 500,
-          "y": 383
-        },
-        "viewport": {
-          "width": 1280,
-          "height": 720
-        },
-        "within": {
-          "target": {
-            "role": "textbox",
-            "name": "Lyrics",
-            "text": "Vuelve, vuelve a casa.",
-            "placeholder": "Type or paste the lyrics here…"
-          },
-          "fx": 0.2806,
-          "fy": 0.4087
-        }
+        "name": "scroll",
+        "summary": "scroll down",
+        "direction": "down"
       },
       {
         "name": "tap",
@@ -107,28 +35,33 @@
         }
       },
       {
-        "name": "press",
-        "summary": "press \"End\" on textbox \"Lyrics\"",
-        "target": {
-          "role": "textbox",
-          "name": "Lyrics",
-          "text": "Vuelve, vuelve a casa.",
-          "placeholder": "Type or paste the lyrics here…"
+        "name": "tapAt",
+        "summary": "tap the point (500, 197) on textbox \"Lyrics\"",
+        "point": {
+          "x": 500,
+          "y": 197
         },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "within": {
+          "target": {
+            "role": "textbox",
+            "name": "Lyrics",
+            "text": "Vuelve, vuelve a casa.",
+            "placeholder": "Type or paste the lyrics here…"
+          },
+          "fx": 0.2806,
+          "fy": 0.4568
+        }
+      },
+      {
+        "name": "pressKey",
+        "summary": "press \"End\" on the focused field",
         "key": "End"
       },
       {
-        "name": "press",
-        "summary": "press \"ArrowLeft\" on textbox \"Lyrics\"",
-        "target": {
-          "role": "textbox",
-          "name": "Lyrics",
-          "text": "Vuelve, vuelve a casa.",
-          "placeholder": "Type or paste the lyrics here…"
-        },
-        "key": "ArrowLeft"
-      },
-      {
         "name": "pressKey",
         "summary": "press \"ArrowLeft\" on the focused field",
         "key": "ArrowLeft"
@@ -165,73 +98,7 @@
       },
       {
         "name": "pressKey",
-        "summary": "press \"ArrowLeft\" on the focused field",
-        "key": "ArrowLeft"
-      },
-      {
-        "name": "pressKey",
-        "summary": "press \"ArrowLeft\" on the focused field",
-        "key": "ArrowLeft"
-      },
-      {
-        "name": "pressKey",
-        "summary": "press \"ArrowLeft\" on the focused field",
-        "key": "ArrowLeft"
-      },
-      {
-        "name": "pressKey",
-        "summary": "press \"ArrowLeft\" on the focused field",
-        "key": "ArrowLeft"
-      },
-      {
-        "name": "pressKey",
-        "summary": "press \"ArrowLeft\" on the focused field",
-        "key": "ArrowLeft"
-      },
-      {
-        "name": "pressKey",
-        "summary": "press \"ArrowLeft\" on the focused field",
-        "key": "ArrowLeft"
-      },
-      {
-        "name": "pressKey",
-        "summary": "press \"ArrowLeft\" on the focused field",
-        "key": "ArrowLeft"
-      },
-      {
-        "name": "pressKey",
-        "summary": "press \"ArrowLeft\" on the focused field",
-        "key": "ArrowLeft"
-      },
-      {
-        "name": "pressKey",
-        "summary": "press \"ArrowLeft\" on the focused field",
-        "key": "ArrowLeft"
-      },
-      {
-        "name": "pressKey",
-        "summary": "press \"ArrowLeft\" on the focused field",
-        "key": "ArrowLeft"
-      },
-      {
-        "name": "pressKey",
-        "summary": "press \"ArrowLeft\" on the focused field",
-        "key": "ArrowLeft"
-      },
-      {
-        "name": "pressKey",
-        "summary": "press \"ArrowLeft\" on the focused field",
-        "key": "ArrowLeft"
-      },
-      {
-        "name": "press",
-        "summary": "press \"Control+Enter\" on textbox \"Lyrics\"",
-        "target": {
-          "role": "textbox",
-          "name": "Lyrics",
-          "text": "Vuelve, vuelve a casa.",
-          "placeholder": "Type or paste the lyrics here…"
-        },
+        "summary": "press \"Control+Enter\" on the focused field",
         "key": "Control+Enter"
       },
       {
@@ -249,38 +116,6 @@
         "target": {
           "role": "button",
           "name": "Place"
-        }
-      },
-      {
-        "name": "tap",
-        "summary": "tap button \"Move chord right\"",
-        "target": {
-          "role": "button",
-          "name": "Move chord right"
-        }
-      },
-      {
-        "name": "tap",
-        "summary": "tap button \"Move chord right\"",
-        "target": {
-          "role": "button",
-          "name": "Move chord right"
-        }
-      },
-      {
-        "name": "tap",
-        "summary": "tap button \"Move chord right\"",
-        "target": {
-          "role": "button",
-          "name": "Move chord right"
-        }
-      },
-      {
-        "name": "tap",
-        "summary": "tap button \"Move chord right\"",
-        "target": {
-          "role": "button",
-          "name": "Move chord right"
         }
       }
     ],
@@ -300,7 +135,7 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Placed a G chord in the chord lane above the second \"vuelve\" (now at line 1, column 7, directly over the word \"vuelve\" in \"Vuelve, vuelve a casa.\"). The chord chip \"Chord G\" is shown in the lane; Save not pressed.",
+    "summary": "Placed a G chord above the second \"vuelve\" in the lyrics \"Vuelve, vuelve a casa.\" (chord lane shows G over \"vuelve\"; chord panel reports \"line 1, column 16\" with Edit symbol/Move/Remove controls). Song not saved again; next step is inserting a new lyric line above.",
     "startPath": "/songs/new",
     "endPath": "/songs/new",
     "endAnchors": [
@@ -316,7 +151,7 @@
         "text": "G"
       },
       {
-        "text": "line 1, column 7"
+        "text": "line 1, column 16"
       },
       {
         "role": "button",
@@ -344,7 +179,7 @@
         "text": "Song saved."
       }
     ],
-    "endWaitMs": 11469,
+    "endWaitMs": 43142,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

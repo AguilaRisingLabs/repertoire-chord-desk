@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-25T23:31:42.781Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"New Song\"",
+        "target": {
+          "role": "link",
+          "name": "New Song"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "create-library-songs.e2e.ts::create-library-songs",
+      "targetId": "web",
+      "instructionDigest": "eba70e43edf4a1dfe33a813457541984dec0e6ebc9e0f9f752f9ec604f46c5ef",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Pressed the \"New Song\" link on the Library page; the app navigated to /songs/new and shows the \"New Song\" form with Title, Artist or Composer, Language, Readiness, Lyrics & Chords, Technique notes, and Save / Back to Library controls.",
+    "startPath": "/",
+    "endPath": "/songs/new",
+    "endAnchors": [
+      {
+        "text": "Add to your library"
+      },
+      {
+        "role": "heading",
+        "name": "New Song"
+      },
+      {
+        "text": "*"
+      },
+      {
+        "role": "textbox",
+        "name": "Title *",
+        "placeholder": "e.g. Hallelujah"
+      },
+      {
+        "text": "Artist or Composer"
+      },
+      {
+        "role": "textbox",
+        "name": "Artist or Composer",
+        "placeholder": "e.g. Leonard Cohen"
+      },
+      {
+        "text": "Language"
+      },
+      {
+        "text": "Lyrics & Chords"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Your songs · 2"
+      },
+      {
+        "role": "heading",
+        "name": "Library"
+      },
+      {
+        "role": "link",
+        "name": "New Song"
+      },
+      {
+        "role": "button",
+        "name": "All",
+        "states": [
+          "pressed"
+        ]
+      },
+      {
+        "role": "button",
+        "name": "Learning"
+      },
+      {
+        "role": "button",
+        "name": "Rehearsing"
+      },
+      {
+        "role": "button",
+        "name": "Ready to perform"
+      },
+      {
+        "text": "Harbor Lights"
+      }
+    ],
+    "endWaitMs": 10658,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "second-account-privacy",
+    "kind": "interactive",
+    "goal": "A second account sees only its own setlists and none of the first account's setlists",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "persona": "second-account",
+    "steps": [
+      "Sign in",
+      "Open the Setlists screen"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Setlists"
+      },
+      {
+        "afterStep": 1,
+        "expectNoText": "Saturday Set"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "No setlists yet. Create your first setlist."
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "place-chords-top-and-bottom",
+    "kind": "interactive",
+    "goal": "Place two chords near the top and two near the bottom of a long song, with the chord field opening empty beside the active line and the line staying in view after each placement",
+    "requirementIndexes": [
+      0,
+      1,
+      2
+    ],
+    "acceptanceCriteriaIndexes": [
+      0,
+      1,
+      2
+    ],
+    "steps": [
+      "Sign in",
+      "Press New Song",
+      "Set the title to Long Road Home",
+      "Set the lyrics to the long song text",
+      "Press Place chord",
+      "Type C into the Chord field and press Place",
+      "Press Place chord",
+      "Type F into the Chord field and press Place",
+      "Press Save"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "No songs yet"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Lyrics & Chords"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Long Road Home"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Long Road Home"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "Chord"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Chord"
+      },
+      {
+        "afterStep": 6,
+        "expectText": "Chord"
+      },
+      {
+        "afterStep": 7,
+        "expectText": "Chord"
+      },
+      {
+        "afterStep": 8,
+        "expectText": "Song saved."
+      }
+    ]
+  }
+}

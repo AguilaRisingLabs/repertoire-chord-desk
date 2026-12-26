@@ -2,6 +2,8 @@ import { AuthenticatedApp } from "@/components/InternetIdentity";
 import { Layout } from "@/components/Layout";
 import LibraryPage from "@/pages/LibraryPage";
 import PracticePage from "@/pages/PracticePage";
+import SetlistDetailPage from "@/pages/SetlistDetailPage";
+import SetlistsPage from "@/pages/SetlistsPage";
 import SongFormPage from "@/pages/SongFormPage";
 import {
   Outlet,
@@ -50,11 +52,25 @@ const practiceRoute = createRoute({
   component: PracticePage,
 });
 
+const setlistsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/setlists",
+  component: SetlistsPage,
+});
+
+const setlistDetailRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/setlists/$id",
+  component: SetlistDetailPage,
+});
+
 const routeTree = rootRoute.addChildren([
   libraryRoute,
   newSongRoute,
   editSongRoute,
   practiceRoute,
+  setlistsRoute,
+  setlistDetailRoute,
 ]);
 
 const router = createRouter({ routeTree });

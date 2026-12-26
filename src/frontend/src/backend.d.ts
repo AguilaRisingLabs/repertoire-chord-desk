@@ -74,6 +74,24 @@ export type Result__1 = {
     __kind__: "err";
     err: Error_;
 };
+export interface Setlist {
+    id: bigint;
+    owner: Principal;
+    name: string;
+    createdAt: bigint;
+    entries: Array<SetlistEntry>;
+    version: bigint;
+    updatedAt: bigint;
+}
+export interface SetlistEntry {
+    songId: bigint;
+    note: string;
+}
+export interface SetlistInput {
+    name: string;
+    entries: Array<SetlistEntry>;
+    baseVersion?: bigint;
+}
 export interface Song {
     id: bigint;
     title: string;
@@ -148,13 +166,24 @@ export enum UserRole {
 }
 export interface backendInterface {
     assignCallerUserRole(user: Principal, role: UserRole): Promise<void>;
+    createSetlist(input: SetlistInput): Promise<Setlist>;
     createSong(input: SongInput): Promise<Song>;
+    /**
+     * / Delete the caller's own song `id` and, in the same operation, remove its
+     * / entries from every setlist the caller owns. Traps with `Song not found`
+     * / when the caller has no song with that id (including another principal's
+     * / song), changing nothing.
+     */
+    deleteSong(id: bigint): Promise<void>;
     execute(qJson: string): Promise<Result>;
     getApiDoc(): Promise<string>;
     getCallerUserRole(): Promise<UserRole>;
+    getSetlist(id: bigint): Promise<Setlist | null>;
     getSong(id: bigint): Promise<Song | null>;
     isCallerAdmin(): Promise<boolean>;
+    listSetlists(): Promise<Array<Setlist>>;
     listSongs(): Promise<Array<Song>>;
     schema(): Promise<string>;
+    updateSetlist(id: bigint, input: SetlistInput): Promise<Setlist>;
     updateSong(id: bigint, input: SongInput): Promise<Song>;
 }

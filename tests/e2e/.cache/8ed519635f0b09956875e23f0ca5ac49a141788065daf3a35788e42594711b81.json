@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-26T02:43:21.668Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Sign in with Internet Identity\" in \"Sign in to your library\"",
+        "target": {
+          "role": "button",
+          "name": "Sign in with Internet Identity",
+          "within": "Sign in to your library"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "practice-view-preserved.e2e.ts::practice-view-preserved",
+      "targetId": "web",
+      "instructionDigest": "565137a7830b8ea3e6cc5193887880ffd086b6e5e734fe6cd91d6199db96d72b",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Sign-in completed: the library page shows \"Your songs · 16\" with a \"Sign out\" control in the header, confirming a signed-in session.",
+    "startPath": "/",
+    "endPath": "/",
+    "endAnchors": [
+      {
+        "text": "Repertoire Desk"
+      },
+      {
+        "role": "link",
+        "name": "Setlists"
+      },
+      {
+        "role": "button",
+        "name": "Sign out"
+      },
+      {
+        "text": "Your songs · 16"
+      },
+      {
+        "role": "heading",
+        "name": "Library"
+      },
+      {
+        "role": "link",
+        "name": "New Song"
+      },
+      {
+        "text": "Readiness"
+      },
+      {
+        "role": "button",
+        "name": "All",
+        "states": [
+          "pressed"
+        ]
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "heading",
+        "name": "Sign in to your library"
+      },
+      {
+        "text": "Your songs are private to your Internet Identity."
+      },
+      {
+        "role": "button",
+        "name": "Sign in with Internet Identity"
+      },
+      {
+        "role": "region",
+        "name": "Sign in"
+      }
+    ],
+    "endWaitMs": 10196,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

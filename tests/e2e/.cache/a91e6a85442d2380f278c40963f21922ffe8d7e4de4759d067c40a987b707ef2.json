@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-26T02:42:59.222Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Setlists\"",
+        "target": {
+          "role": "link",
+          "name": "Setlists"
+        }
+      },
+      {
+        "name": "tap",
+        "summary": "tap link \"Repertoire Desk\"",
+        "target": {
+          "role": "link",
+          "name": "Repertoire Desk"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "setlist-remove-keeps-library.e2e.ts::setlist-remove-keeps-library",
+      "targetId": "web",
+      "instructionDigest": "2c4ee92ec2ed6284d089291b491e8eeeef3602cce197b9ac3981ced0c9369d16",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "The Library screen is open at \"/\" showing the \"Library\" heading, \"Your songs · 16\", and 16 songs listed (including Harbor Lights, confirming the removed song is still in the library).",
+    "startPath": "/setlists/0",
+    "endPath": "/",
+    "endAnchors": [
+      {
+        "text": "Your songs · 16"
+      },
+      {
+        "role": "heading",
+        "name": "Library"
+      },
+      {
+        "role": "link",
+        "name": "New Song"
+      },
+      {
+        "text": "Readiness"
+      },
+      {
+        "role": "button",
+        "name": "All",
+        "states": [
+          "pressed"
+        ]
+      },
+      {
+        "role": "button",
+        "name": "Learning"
+      },
+      {
+        "role": "button",
+        "name": "Rehearsing"
+      },
+      {
+        "role": "button",
+        "name": "Ready to perform"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "link",
+        "name": "Back to Setlists"
+      },
+      {
+        "text": "Name"
+      },
+      {
+        "role": "textbox",
+        "name": "Name",
+        "placeholder": "e.g. Sunday Service",
+        "value": "Saturday Set"
+      },
+      {
+        "role": "button",
+        "name": "Rename"
+      },
+      {
+        "role": "heading",
+        "name": "Running order"
+      },
+      {
+        "text": "2 songs"
+      },
+      {
+        "role": "link",
+        "name": "Midnight Train"
+      },
+      {
+        "role": "button",
+        "name": "Move up"
+      }
+    ],
+    "endWaitMs": 10196,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

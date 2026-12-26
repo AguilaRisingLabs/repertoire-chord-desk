@@ -64,6 +64,12 @@ export default {
           DEFAULT: "oklch(var(--warning) / <alpha-value>)",
           foreground: "oklch(var(--warning-foreground) / <alpha-value>)",
         },
+        "entry-note": {
+          surface: "oklch(var(--entry-note-surface) / <alpha-value>)",
+          border: "oklch(var(--entry-note-border) / <alpha-value>)",
+          foreground: "oklch(var(--entry-note-foreground) / <alpha-value>)",
+        },
+        "position-gutter": "oklch(var(--position-gutter) / <alpha-value>)",
         chord: {
           surface: "oklch(var(--chord-surface) / <alpha-value>)",
           lane: "oklch(var(--chord-lane) / <alpha-value>)",

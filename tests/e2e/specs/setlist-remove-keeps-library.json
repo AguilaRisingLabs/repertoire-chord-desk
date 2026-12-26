@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "setlist-remove-keeps-library",
+    "kind": "interactive",
+    "goal": "Remove one setlist entry and confirm the song is still in the Library",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open the Setlists screen",
+      "Open the setlist named Saturday Set",
+      "Remove Harbor Lights from the setlist",
+      "Press Save setlist",
+      "Open the Library screen"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Setlists"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Harbor Lights"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "2 songs"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "Setlist saved."
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Harbor Lights"
+      }
+    ]
+  }
+}

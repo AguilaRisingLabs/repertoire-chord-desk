@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-26T00:41:13.582Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Saturday Set Updated Dec 26, 2026\" in \"Saturday Set\"",
+        "target": {
+          "role": "link",
+          "name": "Saturday Set Updated Dec 26, 2026",
+          "within": "Saturday Set"
+        }
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Add\" in \"Harbor Lights\"",
+        "target": {
+          "role": "button",
+          "name": "Add",
+          "within": "Harbor Lights"
+        }
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Save setlist\"",
+        "target": {
+          "role": "button",
+          "name": "Save setlist"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "delete-song-with-setlist-cleanup.e2e.ts::delete-song-with-setlist-cleanup",
+      "targetId": "web",
+      "instructionDigest": "2c1d378ba77c98f137a6f825bb7b169545ea3f32126110ecc74bcd2f2659d776",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Opened Saturday Set (/setlists/0), tapped Add on Harbor Lights, and saved the setlist. Running order now shows \"1 song\" with Harbor Lights listed; \"2 available\" remain and Save setlist is disabled (saved).",
+    "startPath": "/setlists",
+    "endPath": "/setlists/0",
+    "endAnchors": [
+      {
+        "role": "link",
+        "name": "Back to Setlists"
+      },
+      {
+        "text": "Name"
+      },
+      {
+        "role": "textbox",
+        "name": "Name",
+        "placeholder": "e.g. Sunday Service",
+        "value": "Saturday Set"
+      },
+      {
+        "role": "button",
+        "name": "Rename"
+      },
+      {
+        "role": "heading",
+        "name": "Running order"
+      },
+      {
+        "text": "1 song"
+      },
+      {
+        "role": "link",
+        "name": "Harbor Lights"
+      },
+      {
+        "text": "No artist or composer"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Your setlists · 1"
+      },
+      {
+        "role": "heading",
+        "name": "Setlists"
+      },
+      {
+        "text": "Build running orders for gigs and rehearsals from songs in your library."
+      },
+      {
+        "role": "button",
+        "name": "New Setlist"
+      },
+      {
+        "text": "Saturday Set"
+      },
+      {
+        "text": "No songs"
+      }
+    ],
+    "endWaitMs": 10636,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

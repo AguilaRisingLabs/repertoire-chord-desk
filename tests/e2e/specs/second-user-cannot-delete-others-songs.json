@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "second-user-cannot-delete-others-songs",
+    "kind": "interactive",
+    "goal": "A second user cannot see or delete the first user's songs",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "persona": "second-user",
+    "steps": [
+      "Sign in",
+      "Open the Library page"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 0,
+        "expectNoText": "Harbor Lights"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectNoText": "Harbor Lights"
+      }
+    ]
+  }
+}

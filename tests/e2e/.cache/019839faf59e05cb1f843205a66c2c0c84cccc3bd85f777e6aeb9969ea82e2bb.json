@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-23T23:31:16.918Z",
+  "createdAt": "2026-12-26T03:07:30.344Z",
   "payload": {
     "actions": [
       {
@@ -29,7 +29,7 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Sign-in completed: the app now shows the signed-in Library page with a \"Sign out\" button and 2 songs listed (Cielo Rojo, Cielo Rojo (En Vivo)).",
+    "summary": "Sign-in completed: the library page shows the signed-in state with a \"Sign out\" button and 8 songs listed under \"Your songs\".",
     "startPath": "/",
     "endPath": "/",
     "endAnchors": [
@@ -37,11 +37,15 @@
         "text": "Repertoire Desk"
       },
       {
+        "role": "link",
+        "name": "Setlists"
+      },
+      {
         "role": "button",
         "name": "Sign out"
       },
       {
-        "text": "Your songs · 2"
+        "text": "Your songs · 8"
       },
       {
         "role": "heading",
@@ -60,10 +64,6 @@
         "states": [
           "pressed"
         ]
-      },
-      {
-        "role": "button",
-        "name": "Learning"
       }
     ],
     "goneAnchors": [
@@ -83,7 +83,7 @@
         "name": "Sign in"
       }
     ],
-    "endWaitMs": 10131,
+    "endWaitMs": 10159,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

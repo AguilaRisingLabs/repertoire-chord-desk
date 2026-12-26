@@ -22,8 +22,12 @@ interface ChordLaneProps {
   onSelect: (id: string) => void;
   onDragStart: (id: string) => void;
   onDragEnd: () => void;
-  /** Open the chord popover at a lyric column when the lane is clicked. */
-  onPlace: (column: number) => void;
+  /**
+   * Report a click on the guide strip above a visual row. The parent resolves
+   * the pointer's `clientX` to a lyric column against the textarea's own
+   * geometry, so the column always matches the character under the pointer.
+   */
+  onPlace: (row: number, clientX: number) => void;
 }
 
 /**
@@ -66,12 +70,7 @@ export function ChordLane({
             aria-hidden="true"
             data-ocid={`chord_editor.lane_row.${row + 1}`}
             onClick={(event) => {
-              const rect = event.currentTarget.getBoundingClientRect();
-              const cellWidth = rect.width / columnsPerRow;
-              const column =
-                row * columnsPerRow +
-                Math.round((event.clientX - rect.left) / cellWidth);
-              onPlace(Math.max(0, column));
+              onPlace(row, event.clientX);
             }}
             className="pointer-events-auto absolute inset-x-0 cursor-text rounded-sm"
             style={{ top: `${row * lineHeight}px`, height: `${guideHeight}px` }}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-26T00:56:10.208Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Cancel\"",
+        "target": {
+          "role": "button",
+          "name": "Cancel"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "cancel-delete-keeps-song.e2e.ts::cancel-delete-keeps-song",
+      "targetId": "web",
+      "instructionDigest": "45a021ebe1b644aa1bc2fd66454408a320bb0f8f1976e202d8901bd9df7b6faf",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Pressed Cancel in the \"Delete \\\"Harbor Lights\\\"?\" dialog. The dialog closed and the Edit Song page (/songs/0) remains with Title \"Harbor Lights\" intact, so the song was not deleted.",
+    "startPath": "/songs/0",
+    "endPath": "/songs/0",
+    "endAnchors": [
+      {
+        "text": "Repertoire Desk"
+      },
+      {
+        "role": "link",
+        "name": "Setlists"
+      },
+      {
+        "role": "button",
+        "name": "Sign out"
+      },
+      {
+        "text": "Refine this entry"
+      },
+      {
+        "role": "heading",
+        "name": "Edit Song"
+      },
+      {
+        "text": "*"
+      },
+      {
+        "role": "textbox",
+        "name": "Title *",
+        "placeholder": "e.g. Hallelujah",
+        "value": "Harbor Lights"
+      },
+      {
+        "text": "Artist or Composer"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "alertdialog",
+        "name": "Delete \"Harbor Lights\"?"
+      },
+      {
+        "role": "heading",
+        "name": "Delete \"Harbor Lights\"?"
+      },
+      {
+        "text": "This also removes it from any setlists that use it. This cannot be undone."
+      },
+      {
+        "role": "button",
+        "name": "Cancel"
+      }
+    ],
+    "endWaitMs": 10870,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

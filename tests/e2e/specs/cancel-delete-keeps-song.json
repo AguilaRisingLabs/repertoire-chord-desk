@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "cancel-delete-keeps-song",
+    "kind": "interactive",
+    "goal": "Canceling the delete confirmation leaves the song in the Library",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open the song Harbor Lights for editing",
+      "Press Delete song",
+      "Press Cancel"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Delete song"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "This also removes it from any setlists that use it. This cannot be undone."
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Edit Song"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Delete song"
+      },
+      {
+        "afterStep": 3,
+        "expectNoText": "This cannot be undone."
+      }
+    ]
+  }
+}

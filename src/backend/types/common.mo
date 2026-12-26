@@ -12,6 +12,7 @@
 ///
 ///   createSong(input : SongInput) : async Result.Result<Song, SongError>;
 ///   updateSong(id : Nat, input : SongInput) : async Result.Result<Song, SongError>;
+///   deleteSong(id : Nat) : async Result.Result<(), SongError>;
 ///   listSongs() : async [Song];
 ///   getSong(id : Nat) : async ?Song;
 ///
@@ -31,6 +32,21 @@
 ///   `version`, the write is rejected with `#staleVersion` and nothing changes
 ///   (an earlier save cannot overwrite a newer edit). A null `baseVersion` on
 ///   update is treated as an unconditional write.
+/// - `deleteSong` deletes only a song owned by the caller. It returns `#ok(())`
+///   on success. When the song does not exist in the caller's own library — the
+///   id is unknown, or it belongs to another principal — it returns
+///   `#err(#notFound)` and changes nothing. A non-owner is therefore rejected
+///   exactly like a missing song: the backend never reveals that another user's
+///   song exists. As part of the same operation, `deleteSong` removes every
+///   entry whose `songId` equals the deleted id from every setlist owned by the
+///   caller, preserving each setlist's remaining entries in their existing
+///   order and leaving the setlists themselves (and their other songs) intact.
+///   Setlists that end up with no entries are kept, not deleted. `deleteSong`
+///   reuses the existing `SongError` variants; no new error variant or result
+///   type is introduced for deletion.
+/// - Per-entry removal from a setlist is a separate operation: the client sends
+///   a new `entries` array through `updateSetlist` (see `SetlistInput`). That
+///   action removes only the chosen entry and is unaffected by `deleteSong`.
 /// - `listSongs` returns only the caller's songs.
 /// - `getSong` returns the caller's own song, or `null` when it does not exist
 ///   or is not owned by the caller.
@@ -172,11 +188,73 @@ module {
   };
 
   /// Caller-visible failure reasons for song operations.
+  ///
+  /// `deleteSong` reuses these variants: `#notFound` covers both a missing song
+  /// and a song owned by another principal (never distinguished to the caller).
   public type SongError = {
     #notFound;
     #invalidTitle;
     /// The supplied `baseVersion` does not match the stored `version`: a newer
     /// edit already exists, so this write is rejected.
     #staleVersion;
+  };
+
+  /// One song placed in a setlist, with an optional per-entry note.
+  ///
+  /// The note belongs to this setlist entry only: it never modifies the saved
+  /// song or its chords. `note` is empty `Text` when the user has not added one.
+  /// Entries are ordered — the array order in `Setlist.entries` is the setlist
+  /// order. Ownership is per principal: an entry is only ever part of a setlist
+  /// owned by the caller.
+  public type SetlistEntry = {
+    /// The `Song.id` of a song in the caller's own library.
+    songId : Nat;
+    /// Optional free-text note for this entry (e.g. "Capo 2", "Play in E").
+    /// Empty `Text` when absent. Stored on the entry, never on the song.
+    note : Text;
+  };
+
+  /// A persisted setlist owned by exactly one account.
+  ///
+  /// Entries are ordered: the array order of `entries` is the setlist order.
+  /// Ownership is per principal — a setlist is only ever returned or mutated
+  /// for its owner.
+  public type Setlist = {
+    id : Nat;
+    name : Text;
+    owner : Principal;
+    createdAt : Int;
+    updatedAt : Int;
+    /// Ordered entries; array order is the setlist order.
+    entries : [SetlistEntry];
+    /// Monotonically increasing save version, starting at 0 for a new setlist
+    /// and incremented on every successful update. Used to reject stale writes.
+    version : Nat;
+  };
+
+  /// Editable fields supplied by the client when creating or updating a
+  /// setlist. Used for both create (`baseVersion` null) and update
+  /// (`baseVersion` = the version the client loaded).
+  ///
+  /// `entries` is ordered: array order is the setlist order. Ownership is per
+  /// principal — the backend only accepts songs from the caller's own library.
+  public type SetlistInput = {
+    name : Text;
+    /// Ordered entries; array order is the setlist order.
+    entries : [SetlistEntry];
+    /// The `version` the client last read, for optimistic concurrency on
+    /// update. Null on create; null on update means an unconditional write.
+    baseVersion : ?Nat;
+  };
+
+  /// Caller-visible failure reasons for setlist operations.
+  public type SetlistError = {
+    #notFound;
+    #invalidName;
+    /// The supplied `baseVersion` does not match the stored `version`: a newer
+    /// edit already exists, so this write is rejected.
+    #staleVersion;
+    /// An entry references a song id that is not in the caller's own library.
+    #invalidEntry;
   };
 };

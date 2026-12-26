@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-26T01:30:40.658Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Save\"",
+        "target": {
+          "role": "button",
+          "name": "Save"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "add-notes-from-both-ends.e2e.ts::add-notes-from-both-ends",
+      "targetId": "web",
+      "instructionDigest": "59a6410fcbec0ad186956890a36c9662efe8a4d42f1cadec6af09822d4eee6d0",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Pressed Save on the Harbor Lights Edit Song page; the app showed \"Saved\" and the Save button became disabled. Both notes (Top note, Bottom note) remain listed under Technique notes.",
+    "startPath": "/songs/0",
+    "endPath": "/songs/0",
+    "endAnchors": [
+      {
+        "text": "Saved"
+      },
+      {
+        "text": "Song saved."
+      }
+    ],
+    "endWaitMs": 10663,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

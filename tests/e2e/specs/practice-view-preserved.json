@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "practice-view-preserved",
+    "kind": "interactive",
+    "goal": "Practice View, technique notes, stage cues and readiness still work",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open the song titled Midnight Train",
+      "Open the Practice view for Midnight Train"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Edit Song"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Practice sheet"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Stage cues"
+      }
+    ]
+  }
+}

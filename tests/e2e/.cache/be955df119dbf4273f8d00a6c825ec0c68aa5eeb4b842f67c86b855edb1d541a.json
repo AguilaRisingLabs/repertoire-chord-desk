@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-26T00:41:13.588Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Delete song\"",
+        "target": {
+          "role": "button",
+          "name": "Delete song"
+        }
+      },
+      {
+        "name": "tap",
+        "summary": "tap link \"Setlists\"",
+        "target": {
+          "role": "link",
+          "name": "Setlists"
+        }
+      },
+      {
+        "name": "tap",
+        "summary": "tap link \"Saturday Set Updated Dec 26, 2026\" in \"Saturday Set\"",
+        "target": {
+          "role": "link",
+          "name": "Saturday Set Updated Dec 26, 2026",
+          "within": "Saturday Set"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "delete-song-with-setlist-cleanup.e2e.ts::delete-song-with-setlist-cleanup",
+      "targetId": "web",
+      "instructionDigest": "f6e8f2d95138fd6d917b3a70644d3ebfb3fb7c0a80e183a180159195ec810eae",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Pressed Delete song in the \"Delete \\\"Paper Moon\\\"?\" confirmation; the song was deleted (Library now shows \"Your songs · 2\": Night Drive, Harbor Lights) and the Saturday Set setlist now shows \"2 songs\" (Harbor Lights, Night Drive) with Paper Moon removed.",
+    "startPath": "/songs/2",
+    "endPath": "/setlists/0",
+    "endAnchors": [
+      {
+        "text": "Repertoire Desk"
+      },
+      {
+        "role": "link",
+        "name": "Setlists"
+      },
+      {
+        "role": "button",
+        "name": "Sign out"
+      },
+      {
+        "role": "link",
+        "name": "Back to Setlists"
+      },
+      {
+        "text": "Name"
+      },
+      {
+        "role": "textbox",
+        "name": "Name",
+        "placeholder": "e.g. Sunday Service",
+        "value": "Saturday Set"
+      },
+      {
+        "role": "button",
+        "name": "Rename"
+      },
+      {
+        "role": "heading",
+        "name": "Running order"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "alertdialog",
+        "name": "Delete \"Paper Moon\"?"
+      },
+      {
+        "role": "heading",
+        "name": "Delete \"Paper Moon\"?"
+      },
+      {
+        "text": "This also removes it from any setlists that use it. This cannot be undone."
+      },
+      {
+        "role": "button",
+        "name": "Cancel"
+      },
+      {
+        "role": "button",
+        "name": "Delete song"
+      }
+    ],
+    "endWaitMs": 10691,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

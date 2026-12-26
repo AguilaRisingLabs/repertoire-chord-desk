@@ -1,6 +1,6 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-23T22:57:21.304Z",
+  "createdAt": "2026-12-26T02:39:01.304Z",
   "payload": {
     "actions": [
       {
@@ -28,12 +28,12 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "The app is now on the Library page (path /) showing \"Library\", readiness filters (All pressed, Learning, Rehearsing, Ready to perform) and 5 songs including Luna de Xelaju by Paco Perez. The Back to Library navigation took effect.",
-    "startPath": "/songs/4",
+    "summary": "The Library page is showing at \"/\" with the \"Library\" heading, the Readiness filter buttons (All pressed) and the song list including \"Luna de Xelaju\" (Rehearsing). Back to Library took effect.",
+    "startPath": "/songs/10",
     "endPath": "/",
     "endAnchors": [
       {
-        "text": "Your songs · 5"
+        "text": "Your songs · 11"
       },
       {
         "role": "heading",
@@ -99,7 +99,7 @@
         "text": "Lyrics & Chords"
       }
     ],
-    "endWaitMs": 10138,
+    "endWaitMs": 10170,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

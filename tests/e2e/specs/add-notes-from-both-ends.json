@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "add-notes-from-both-ends",
+    "kind": "interactive",
+    "goal": "Add a technique note from the top and from the bottom of the Technique notes section and keep both after reopening the song",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open the song Harbor Lights for editing",
+      "Press the top Add note button",
+      "Add a note reading Top note and press Save note",
+      "Press the bottom Add note button",
+      "Add a note reading Bottom note and press Save note",
+      "Press Save",
+      "Reload the page",
+      "Open the song Harbor Lights for editing"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Technique notes"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Kind"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Top note"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "Kind"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Bottom note"
+      },
+      {
+        "afterStep": 6,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 7,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 8,
+        "expectText": "Top note"
+      },
+      {
+        "afterStep": 8,
+        "expectText": "Bottom note"
+      }
+    ]
+  }
+}

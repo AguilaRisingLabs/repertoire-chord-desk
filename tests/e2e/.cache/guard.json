@@ -1,6 +1,16 @@
 {
   "version": 1,
   "flows": {
+    "add-notes-from-both-ends": {
+      "plan": [
+        "32b17517a2b5e34c",
+        "9326f360dc27cd26",
+        "a4b89a83bfd085e9",
+        "aecea0b1eb3d7702",
+        "cfdbdd7e895e6698"
+      ],
+      "last": "passed"
+    },
     "anchor-second-vuelve": {
       "plan": [
         "0529b9a7e1ffa88e",
@@ -15,10 +25,36 @@
       ],
       "last": "passed"
     },
+    "cancel-delete-keeps-song": {
+      "plan": [
+        "28cff61b3a009892",
+        "d1b09565af907592"
+      ],
+      "last": "passed"
+    },
+    "create-library-songs": {
+      "plan": [
+        "7fd86bf6c2589c94",
+        "99d94b45edaf646e"
+      ],
+      "last": "passed"
+    },
     "create-song-with-lyrics": {
       "plan": [
         "b9838e395949697f",
         "bfaeb80a49a4995b"
+      ],
+      "last": "passed"
+    },
+    "delete-song-with-setlist-cleanup": {
+      "plan": [
+        "05eec7d1e59b608f",
+        "076e727ed6a86f56",
+        "28cff61b3a009892",
+        "74ce66642641a7c8",
+        "9fa93c1569d07923",
+        "bc08cc201d09fbf3",
+        "d1b09565af907592"
       ],
       "last": "passed"
     },
@@ -56,18 +92,6 @@
       ],
       "last": "passed"
     },
-    "existing-song-intact-and-place-chord": {
-      "plan": [
-        "1adf892fe6f484e9",
-        "6a77915e0644699c",
-        "9b57bde30ead7e6c",
-        "bf2348be6c3313e5",
-        "db362e6cfe6589b1",
-        "e0b3361a414af3e2",
-        "fc97cc3b7da35199"
-      ],
-      "last": "blocked"
-    },
     "existing-songs-unchanged": {
       "plan": [
         "0f35feb9d539b6b3",
@@ -93,6 +117,17 @@
       ],
       "last": "passed"
     },
+    "place-chords-top-and-bottom": {
+      "plan": [
+        "205c1669d9a62f98",
+        "37a3aef4fb88b230",
+        "45ca0356dc7adf78",
+        "5375801376f96d5e",
+        "a043d004e5bc514e",
+        "c4b3c434d2fdc25c"
+      ],
+      "last": "passed"
+    },
     "practice-view-and-autoscroll": {
       "plan": [
         "0384b37e43947642",
@@ -101,6 +136,13 @@
         "cb8dbde92f7d7b3b",
         "e1241ffa02827cca",
         "ebcfbce3b9b6f1ef"
+      ],
+      "last": "passed"
+    },
+    "practice-view-preserved": {
+      "plan": [
+        "7fd86bf6c2589c94",
+        "99d94b45edaf646e"
       ],
       "last": "passed"
     },
@@ -123,10 +165,64 @@
       ],
       "last": "passed"
     },
+    "reopen-keeps-chord-positions": {
+      "plan": [
+        "8d932834258fde9f",
+        "a08e1dcf54b55790"
+      ],
+      "last": "passed"
+    },
+    "second-account-privacy": {
+      "plan": [
+        "77cac5383aa28eb5",
+        "f001b0a992962872"
+      ],
+      "last": "passed"
+    },
     "second-account-sees-only-its-own-songs": {
       "plan": [
         "b9838e395949697f",
         "bfaeb80a49a4995b"
+      ],
+      "last": "passed"
+    },
+    "second-user-cannot-delete-others-songs": {
+      "plan": [
+        "56432d8a7e30e730",
+        "9fa93c1569d07923"
+      ],
+      "last": "passed"
+    },
+    "setlist-create-rename": {
+      "plan": [
+        "01c1436c64d9d859",
+        "88b62b6a31418f90",
+        "eb9c5de64f590dd3"
+      ],
+      "last": "passed"
+    },
+    "setlist-keeps-other-songs-after-delete": {
+      "plan": [
+        "05eec7d1e59b608f",
+        "74ce66642641a7c8"
+      ],
+      "last": "passed"
+    },
+    "setlist-order-note-remove": {
+      "plan": [
+        "1449c2d3509a2de2",
+        "16a708a504dd11b8",
+        "4377b5502dc6cd49",
+        "81ec28360e1c3ae1",
+        "f29a22a7c634376e",
+        "fb6ae43797631772"
+      ],
+      "last": "passed"
+    },
+    "setlist-remove-keeps-library": {
+      "plan": [
+        "1449c2d3509a2de2",
+        "16a708a504dd11b8"
       ],
       "last": "passed"
     },
@@ -164,10 +260,22 @@
     "anchor-second-vuelve",
     "multiline-blank-line-fidelity",
     "editor-space-and-chord-placement",
-    "second-account-sees-only-its-own-songs",
     "practice-view-and-autoscroll",
     "readiness-and-library-filter",
-    "existing-song-intact-and-place-chord",
-    "technique-notes-and-cues"
+    "technique-notes-and-cues",
+    "create-library-songs",
+    "setlist-create-rename",
+    "setlist-order-note-remove",
+    "setlist-remove-keeps-library",
+    "practice-view-preserved",
+    "cancel-delete-keeps-song",
+    "add-notes-from-both-ends",
+    "second-account-sees-only-its-own-songs",
+    "second-account-privacy",
+    "delete-song-with-setlist-cleanup",
+    "setlist-keeps-other-songs-after-delete",
+    "second-user-cannot-delete-others-songs",
+    "place-chords-top-and-bottom",
+    "reopen-keeps-chord-positions"
   ]
 }

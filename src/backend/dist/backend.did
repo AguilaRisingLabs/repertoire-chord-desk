@@ -46,6 +46,27 @@ type Song =
    updatedAt: int;
    version: nat;
  };
+type SetlistInput = 
+ record {
+   baseVersion: opt nat;
+   entries: vec SetlistEntry;
+   name: text;
+ };
+type SetlistEntry = 
+ record {
+   note: text;
+   songId: nat;
+ };
+type Setlist = 
+ record {
+   createdAt: int;
+   entries: vec SetlistEntry;
+   id: nat;
+   name: text;
+   owner: principal;
+   updatedAt: int;
+   version: nat;
+ };
 type Result__1 = 
  variant {
    err: Error;
@@ -118,13 +139,22 @@ service : {
   _internet_identity_sign_in_finish: () -> (Result__1);
   _internet_identity_sign_in_start: () -> (blob);
   assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  createSetlist: (input: SetlistInput) -> (Setlist);
   createSong: (input: SongInput) -> (Song);
+  /// Delete the caller's own song `id` and, in the same operation, remove its
+  /// entries from every setlist the caller owns. Traps with `Song not found`
+  /// when the caller has no song with that id (including another principal's
+  /// song), changing nothing.
+  deleteSong: (id: nat) -> ();
   execute: (qJson: text) -> (Result) query;
   getApiDoc: () -> (text) query;
   getCallerUserRole: () -> (UserRole) query;
+  getSetlist: (id: nat) -> (opt Setlist) query;
   getSong: (id: nat) -> (opt Song) query;
   isCallerAdmin: () -> (bool) query;
+  listSetlists: () -> (vec Setlist) query;
   listSongs: () -> (vec Song) query;
   schema: () -> (text) query;
+  updateSetlist: (id: nat, input: SetlistInput) -> (Setlist);
   updateSong: (id: nat, input: SongInput) -> (Song);
 }

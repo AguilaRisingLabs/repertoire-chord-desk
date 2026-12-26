@@ -1,8 +1,20 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-23T23:36:09.192Z",
+  "createdAt": "2026-12-26T01:10:01.744Z",
   "payload": {
     "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Add note\" (1 of 2)",
+        "target": {
+          "role": "button",
+          "name": "Add note",
+          "position": {
+            "index": 0,
+            "of": 2
+          }
+        }
+      },
       {
         "name": "type",
         "summary": "type \"Intro: arpeggio\" into textbox \"Note\"",
@@ -15,10 +27,10 @@
       },
       {
         "name": "tap",
-        "summary": "tap button \"Add note\"",
+        "summary": "tap button \"Save note\"",
         "target": {
           "role": "button",
-          "name": "Add note"
+          "name": "Save note"
         }
       }
     ],
@@ -38,12 +50,15 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Typed \"Intro: arpeggio\" into the Note field and pressed Add note. The Technique notes list now shows the note \"Intro: arpeggio\" with kind \"Other\", plus Edit, Remove and Stage cue controls; the Note field is cleared and Add note is disabled again.",
+    "summary": "The note form was already open with \"Intro: arpeggio\" typed in the Note field; pressed \"Save note\" (the form's add-note button). The note now appears in the Technique notes list as \"Intro: arpeggio — Other\" with Edit, Remove and a Stage cue switch.",
     "startPath": "/songs/new",
     "endPath": "/songs/new",
     "endAnchors": [
       {
         "text": "Intro: arpeggio"
+      },
+      {
+        "text": "Other"
       },
       {
         "role": "button",
@@ -73,7 +88,7 @@
         "text": "Song saved."
       }
     ],
-    "endWaitMs": 10714,
+    "endWaitMs": 10730,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

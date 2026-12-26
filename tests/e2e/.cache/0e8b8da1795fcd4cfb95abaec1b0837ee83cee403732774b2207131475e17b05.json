@@ -1,8 +1,20 @@
 {
   "schemaVersion": "trace-1",
-  "createdAt": "2026-12-23T23:36:09.193Z",
+  "createdAt": "2026-12-26T01:10:01.745Z",
   "payload": {
     "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Add note\" (2 of 2)",
+        "target": {
+          "role": "button",
+          "name": "Add note",
+          "position": {
+            "index": 1,
+            "of": 2
+          }
+        }
+      },
       {
         "name": "type",
         "summary": "type \"Slow down at the chorus\" into textbox \"Note\"",
@@ -15,10 +27,10 @@
       },
       {
         "name": "tap",
-        "summary": "tap button \"Add note\"",
+        "summary": "tap button \"Save note\"",
         "target": {
           "role": "button",
-          "name": "Add note"
+          "name": "Save note"
         }
       }
     ],
@@ -38,7 +50,7 @@
       "provider": "caffeine-inference.chat",
       "model": "deepseek-v4.1-flash"
     },
-    "summary": "Typed \"Slow down at the chorus\" into the Note field and pressed Add note. The Technique notes list now shows both \"Intro: arpeggio\" and \"Slow down at the chorus\" (kind Other), and the Note field is cleared with Add note disabled again.",
+    "summary": "Pressed \"Save note\" (the form's add-note button) with \"Slow down at the chorus\" in the Note field. The Technique notes list now shows both \"Intro: arpeggio — Other\" and \"Slow down at the chorus — Other\", each with Edit, Remove and a Stage cue switch.",
     "startPath": "/songs/new",
     "endPath": "/songs/new",
     "endAnchors": [
@@ -50,7 +62,7 @@
         "name": "Slow down at the chorus Other Edit Remove Stage cue"
       }
     ],
-    "endWaitMs": 10666,
+    "endWaitMs": 10712,
     "keyedBy": {
       "cacheSchema": "trace-1",
       "policyVersion": "conservative/6",

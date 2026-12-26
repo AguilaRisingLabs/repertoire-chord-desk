@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "setlist-keeps-other-songs-after-delete",
+    "kind": "interactive",
+    "goal": "After a song is deleted, the setlist keeps its other songs in the same order",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open the Setlists page",
+      "Open the setlist Saturday Set"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Saturday Set"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Harbor Lights"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Night Drive"
+      },
+      {
+        "afterStep": 2,
+        "expectNoText": "Paper Moon"
+      }
+    ]
+  }
+}

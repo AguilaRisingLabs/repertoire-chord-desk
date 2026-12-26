@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "setlist-create-rename",
+    "kind": "interactive",
+    "goal": "Create a named setlist, reopen it, rename it and keep the new name after a reload",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open the Setlists screen",
+      "Press New Setlist",
+      "Create a setlist named Friday Night and press Create Setlist",
+      "Open the setlist named Friday Night",
+      "Set the name to Saturday Set and press Rename",
+      "Reload the page",
+      "Open the Setlists screen",
+      "Open the setlist named Saturday Set"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Setlists"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Create Setlist"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Friday Night"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "Running order"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Setlist saved."
+      },
+      {
+        "afterStep": 6,
+        "expectText": "Repertoire Desk"
+      },
+      {
+        "afterStep": 7,
+        "expectText": "Saturday Set"
+      },
+      {
+        "afterStep": 8,
+        "expectText": "Saturday Set"
+      }
+    ]
+  }
+}
